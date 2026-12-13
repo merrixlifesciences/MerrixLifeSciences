@@ -65,7 +65,7 @@ const BOX = "mx-auto w-full max-w-[1188px] px-4 sm:px-6";
 function CrowdSlide() {
   return (
     <div
-      className={`${BOX} grid h-full content-center gap-x-8 gap-y-6 pb-14 pt-10 lg:grid-cols-2`}
+      className={`${BOX} grid h-full content-center gap-x-8 gap-y-4 pb-12 pt-6 lg:grid-cols-2 lg:gap-y-6 lg:pb-14 lg:pt-10`}
     >
       <h1 className="self-end text-[clamp(30px,3.5vw,52px)] font-extrabold uppercase leading-[1.08] tracking-tight text-black">
         <span className="block">Every dose</span>
@@ -77,7 +77,7 @@ function CrowdSlide() {
         </span>
       </h1>
 
-      <div className="relative aspect-[6/5] w-full lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
+      <div className="relative mx-auto aspect-6/5 w-full max-w-[300px] sm:max-w-[420px] lg:max-w-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
         <Image
           src="/images/crowd-caduceus.png"
           alt="People standing together in the shape of a medical symbol with a cross"
@@ -85,14 +85,14 @@ function CrowdSlide() {
           loading="eager"
           fetchPriority="high"
           sizes="(max-width: 1023px) 100vw, 560px"
-          className="object-contain object-right"
+          className="object-contain lg:object-right"
         />
       </div>
 
-      <dl className="flex flex-col gap-3 self-start rounded-3xl bg-[#c9510c] px-5 py-4 text-white sm:flex-row sm:gap-8 sm:justify-self-start sm:rounded-full sm:pl-6 sm:pr-10 lg:col-start-1">
+      <dl className="grid grid-cols-2 gap-3 self-start rounded-2xl bg-[#c9510c] px-4 py-3 text-white sm:flex sm:flex-row sm:gap-8 sm:justify-self-start sm:rounded-full sm:pl-6 sm:pr-10 lg:col-start-1">
         {GLOBAL_STATS.map((stat) => (
-          <div key={stat.label} className="flex items-center gap-3">
-            <RayBadge className="h-12 w-12">
+          <div key={stat.label} className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <RayBadge className="h-9 w-9 shrink-0 sm:h-12 sm:w-12">
               {stat.icon === "pin" ? (
                 <MapPinIcon className="h-5 w-5" />
               ) : (
@@ -100,8 +100,8 @@ function CrowdSlide() {
               )}
             </RayBadge>
             <div className="flex flex-col-reverse font-extrabold uppercase leading-tight">
-              <dt className="text-[13px] xl:text-[15px]">{stat.label}</dt>
-              <dd className="text-[22px] xl:text-[26px]">{stat.value}</dd>
+              <dt className="text-[11px] sm:text-[13px] xl:text-[15px]">{stat.label}</dt>
+              <dd className="text-[17px] sm:text-[22px] xl:text-[26px]">{stat.value}</dd>
             </div>
           </div>
         ))}
@@ -122,24 +122,8 @@ function TextSlide({
     <div className="relative h-full">
       <Swoosh id={id} />
 
-      <div className={`${BOX} relative h-full`}>
-        <div className="absolute right-4 top-8 hidden flex-col items-center leading-none sm:right-6 md:flex">
-          <Image
-            src="/images/merrix-logo.png"
-            alt=""
-            width={112}
-            height={112}
-            className="h-20 w-20 rounded-full object-cover lg:h-28 lg:w-28"
-          />
-          <span className="mt-3 text-2xl font-extrabold tracking-wide text-[#0f2942] lg:text-3xl">
-            {COMPANY.shortName}
-          </span>
-          <span className="mt-1.5 text-[11px] font-semibold tracking-[0.22em] text-[#486581] lg:text-[13px]">
-            {COMPANY.subtitle}
-          </span>
-        </div>
-
-        <div className="relative pt-10 lg:pt-20">
+      <div className={`${BOX} relative flex h-full flex-col`}>
+        <div className="relative pt-8 lg:pt-20">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#b04508] lg:text-lg">
             {slide.eyebrow}
           </p>
@@ -156,6 +140,24 @@ function TextSlide({
             Know More
           </Link>
         </div>
+
+        {/* Phones show the logo under the text, wider screens at the top right. */}
+        <div className="relative mb-16 flex flex-1 flex-col items-center justify-center pt-8 leading-none md:absolute md:right-6 md:top-8 md:mb-0 md:flex-none md:pt-0">
+          <Image
+            src="/images/merrix-logo.png"
+            alt=""
+            width={112}
+            height={112}
+            className="h-28 w-28 rounded-full object-cover md:h-20 md:w-20 lg:h-28 lg:w-28"
+          />
+          <span className="mt-3 text-3xl font-extrabold tracking-wide text-[#0f2942] md:text-2xl lg:text-3xl">
+            {COMPANY.shortName}
+          </span>
+          <span className="mt-1.5 text-[13px] font-semibold tracking-[0.22em] text-[#486581] md:text-[11px] lg:text-[13px]">
+            {COMPANY.subtitle}
+          </span>
+        </div>
+
       </div>
     </div>
   );
