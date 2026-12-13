@@ -1,128 +1,96 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { COMPANY } from "@/data/site";
-import { MailIcon, MapPinIcon, PhoneIcon } from "./Icons";
+
+const FOOTER_COLUMNS = [
+  {
+    title: "About Merrix",
+    links: [
+      { label: "Vision & Values", href: "/about#vision-values" },
+      { label: "Responsibility", href: "/responsibility" },
+    ],
+  },
+  {
+    title: "Operations",
+    links: [
+      { label: "Products", href: "/products" },
+      { label: "Innovation", href: "/rd" },
+      { label: "Quality", href: "/quality" },
+    ],
+  },
+  {
+    title: "Work With Us",
+    links: [
+      { label: "Careers", href: "/careers" },
+      { label: "Current Openings", href: "/careers#openings" },
+    ],
+  },
+  {
+    title: "Quick Links",
+    links: [
+      { label: "Contact Us", href: "/contact" },
+      { label: "Partner with us", href: "/contact" },
+    ],
+  },
+];
+
+const HEADING = "text-lg font-black uppercase text-[#ffab70]";
 
 export function Footer() {
   return (
-    <footer className="bg-[#073a3e] text-white">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-          {/* Brand Column */}
-          <div className="md:col-span-4 space-y-4">
-            <Link href="/" className="inline-flex items-center gap-3">
-              <div className="relative h-12 w-12 rounded-full overflow-hidden bg-white/10 ring-1 ring-white/25">
-                <Image
-                  src="/images/merrix-logo.png"
-                  alt="Merrix Life Sciences Logo"
-                  width={48}
-                  height={48}
-                  className="object-cover"
-                />
-              </div>
-              <div className="flex flex-col leading-none">
-                <span className="text-xl font-extrabold tracking-wide text-white">
-                  {COMPANY.shortName}
-                </span>
-                <span className="mt-1 text-[11px] font-semibold tracking-[0.22em] text-teal-200/85">
-                  {COMPANY.subtitle}
-                </span>
-              </div>
-            </Link>
-            <p className="max-w-xs text-sm leading-relaxed text-teal-100/80">
-              {COMPANY.tagline}
-            </p>
-          </div>
-
-          {/* Quick Links */}
-          <div className="md:col-span-4">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
-              Quick Links
-            </h3>
-            <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-teal-100/80">
-              <Link href="/" className="hover:text-white transition-colors">
-                Home
-              </Link>
-              <Link
-                href="/services"
-                className="hover:text-white transition-colors"
-              >
-                Services
-              </Link>
-              <Link
-                href="/about"
-                className="hover:text-white transition-colors"
-              >
-                About Us
-              </Link>
-              <Link href="/rd" className="hover:text-white transition-colors">
-                R&amp;D
-              </Link>
-              <Link
-                href="/products"
-                className="hover:text-white transition-colors"
-              >
-                Products
-              </Link>
-              <Link
-                href="/careers"
-                className="hover:text-white transition-colors"
-              >
-                Careers
-              </Link>
-              <Link
-                href="/contact"
-                className="hover:text-white transition-colors"
-              >
-                Contact
-              </Link>
+    <footer className="text-white">
+      <div className="bg-[#0f2942]">
+        <div className="mx-auto grid max-w-[1188px] grid-cols-2 gap-x-6 gap-y-10 px-4 py-16 sm:grid-cols-3 sm:px-6 lg:grid-cols-5">
+          {FOOTER_COLUMNS.map((column) => (
+            <div key={column.title}>
+              <h3 className={HEADING}>{column.title}</h3>
+              <ul className="mt-5 space-y-3.5 text-sm">
+                {column.links.map((link) => (
+                  <li key={link.label}>
+                    <Link href={link.href} className="hover:underline">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
+          ))}
 
-          {/* Get in Touch */}
-          <div className="md:col-span-4">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
-              Get in Touch
-            </h3>
-            <ul className="mt-4 space-y-3.5 text-sm text-teal-100/85">
+          <div className="col-span-2 sm:col-span-1">
+            <h3 className={HEADING}>Get in Touch</h3>
+            <ul className="mt-5 space-y-3.5 text-sm">
               <li>
-                <a
-                  href={COMPANY.phoneHref}
-                  className="inline-flex items-center gap-3 hover:text-white transition-colors"
-                >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-teal-300">
-                    <PhoneIcon className="h-3.5 w-3.5" />
-                  </span>
-                  <span className="font-medium">{COMPANY.phone}</span>
+                <a href={COMPANY.phoneHref} className="hover:underline">
+                  {COMPANY.phone}
                 </a>
               </li>
               <li>
                 <a
                   href={`mailto:${COMPANY.email}`}
-                  className="inline-flex items-center gap-3 hover:text-white transition-colors"
+                  className="break-all hover:underline"
                 >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-teal-300">
-                    <MailIcon className="h-3.5 w-3.5" />
-                  </span>
-                  <span>{COMPANY.email}</span>
+                  {COMPANY.email}
                 </a>
               </li>
-              <li className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-teal-300">
-                  <MapPinIcon className="h-3.5 w-3.5" />
-                </span>
-                <span className="leading-relaxed">{COMPANY.addressLine}</span>
-              </li>
+              <li className="leading-relaxed">{COMPANY.addressLine}</li>
             </ul>
           </div>
         </div>
       </div>
 
-      <div className="border-t border-white/10 bg-[#052d30]">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-4 text-xs text-teal-100/75 sm:flex-row sm:px-6 lg:px-8">
+      {/* Extra right padding on small screens keeps text clear of the WhatsApp button. */}
+      <div className="bg-black">
+        <div className="mx-auto flex max-w-[1188px] flex-wrap items-center gap-x-6 gap-y-2 px-4 py-5 pr-20 text-sm sm:px-6">
           <p>{COMPANY.copyright}</p>
-          <p>Okhla Phase-1, New Delhi — 110020</p>
+          <p className="flex gap-2">
+            <Link href="/privacy-policy" className="hover:underline">
+              Privacy Policy
+            </Link>
+            <span aria-hidden="true">|</span>
+            <Link href="/disclaimer" className="hover:underline">
+              Disclaimer
+            </Link>
+          </p>
         </div>
       </div>
     </footer>

@@ -1,74 +1,105 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { PageBanner } from "@/components/PageBanner";
 import { ProductsClient } from "@/components/ProductsClient";
-import { PartnerBadges } from "@/components/PartnerBadges";
+import { CentredHeading } from "@/components/CentredHeading";
+import { PRODUCT_CATEGORIES } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "Explore Merrix Life Sciences pharmaceutical formulations, sterile injectables, nutraceuticals, research reagents, and healthcare products.",
+    "Merrix Life Sciences products: pharmaceuticals, injectables, nutraceuticals and healthcare products.",
 };
 
 export default function ProductsPage() {
   return (
     <>
-      <PageBanner
-        eyebrow="Our Portfolio"
-        title="Trusted Formulations & Life Science Products"
-        description="Explore our WHO-GMP, ISO, and CDSCO-aligned catalog spanning pharmaceuticals, sterile injectables, nutraceuticals, research reagents, and hospital care essentials."
-        breadcrumb="Products"
-        backgroundImage="/images/cat-pharmaceuticals.jpg"
-      />
+      {/* 1. Wide photo, no text on it */}
+      <div className="relative h-[200px] bg-slate-100 sm:h-[320px] lg:h-[440px]">
+        <Image
+          src="/images/products-hero.jpg"
+          alt=""
+          fill
+          loading="eager"
+          fetchPriority="high"
+          sizes="100vw"
+          className="object-cover"
+        />
+      </div>
 
-      <Suspense
-        fallback={
-          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 text-sm text-[#486581]">
-            Loading product portfolio...
-          </div>
-        }
-      >
-        <ProductsClient />
-      </Suspense>
-
-      {/* Bulk / Custom Formulation CTA */}
-      <section className="bg-gradient-to-r from-[#073a3e] via-[#0a6b63] to-[#0d9b8c] py-14 text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
-            <div className="max-w-2xl">
-              <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.18em] text-teal-200">
-                <span className="h-0.5 w-6 bg-teal-200" />
-                <span>Institutional &amp; Export Supply</span>
-              </div>
-              <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
-                Need Bulk Supply, Dossiers, or Custom Formulations?
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-teal-50/90 sm:text-base">
-                Request Certificates of Analysis (COA), regulatory documentation,
-                or tailored contract manufacturing proposals from our New Delhi
-                team.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3.5">
-              <Link
-                href="/contact"
-                className="merrix-3d-btn-light inline-flex items-center justify-center rounded-full bg-white px-7 py-3 text-sm font-bold text-[#073a3e] hover:bg-[#e6f7f5]"
-              >
-                Request Custom Quote
-              </Link>
-              <Link
-                href="/rd"
-                className="inline-flex items-center justify-center rounded-full border border-white/40 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xs transition-colors hover:bg-white/20"
-              >
-                Explore R&amp;D
-              </Link>
-            </div>
-          </div>
-        </div>
+      {/* 2. Heading and introduction */}
+      <section className="bg-white px-5 py-12 sm:px-[4.7vw]">
+        <h1 className="text-center text-3xl sm:text-4xl font-bold text-[#c9510c]">
+          Products
+        </h1>
+        <p className="mx-auto mt-5 max-w-4xl text-center text-base leading-relaxed text-[#111] sm:text-lg">
+          Merrix Life Sciences offers a focused portfolio of pharmaceuticals,
+          injectables, nutraceuticals and healthcare products for hospitals,
+          clinics, pharmacies and distributors.
+        </p>
       </section>
 
-      <PartnerBadges />
+      {/* 3. One row per category, photo side alternating */}
+      {PRODUCT_CATEGORIES.map((category, index) => (
+        <section
+          key={category.id}
+          className="grid grid-cols-1 bg-[#f4efec] lg:grid-cols-2 lg:items-center"
+        >
+          {/* Same shape as the photos (2:1), so no product gets cut off. */}
+          <div
+            className={`relative aspect-2/1 w-full ${
+              index % 2 ? "lg:order-2" : ""
+            }`}
+          >
+            <Image
+              src={category.image}
+              alt=""
+              fill
+              sizes="(max-width: 1023px) 100vw, 50vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="flex flex-col items-start justify-center px-5 py-10 sm:px-[4.7vw]">
+            <h2 className="text-2xl font-bold text-[#c9510c]">
+              {category.label}
+            </h2>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#111]">
+              {category.text}
+            </p>
+            <Link
+              href={`/products?category=${category.id}#catalog`}
+              className="mt-6 rounded bg-[#c9510c] px-5 py-2.5 text-base text-white transition-colors hover:bg-[#a84308]"
+            >
+              View {category.label}
+            </Link>
+          </div>
+        </section>
+      ))}
+
+      {/* 4. Full product list. The id sits outside Suspense so links can find it. */}
+      <section
+        id="catalog"
+        className="bg-[#f2f2f2] px-5 py-14 sm:px-[4.7vw]"
+      >
+        <div className="text-center">
+          <CentredHeading>Our Products</CentredHeading>
+        </div>
+        <div className="mt-8">
+          <Suspense
+            fallback={<p className="text-base">Loading products...</p>}
+          >
+            <ProductsClient />
+          </Suspense>
+        </div>
+        <p className="mt-10 text-center text-base text-[#111]">
+          Need product details or a Certificate of Analysis?{" "}
+          <Link href="/contact" className="text-[#b04508] underline">
+            Contact us
+          </Link>
+          .
+        </p>
+      </section>
     </>
   );
 }

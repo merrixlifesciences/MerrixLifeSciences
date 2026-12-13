@@ -1,222 +1,287 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { CheckCircleIcon } from "./Icons";
+import { COMPANY } from "@/data/site";
+import { MailIcon, MapPinIcon, PhoneIcon } from "@/components/Icons";
 
 const INQUIRY_TOPICS = [
   "General Inquiry",
   "Product Portfolio & Supply",
-  "Analytical & Testing Services",
   "Regulatory & Dossier Support",
   "Distribution Partnership",
 ];
 
+const LABEL = "block text-sm font-bold text-[#0f2942]";
+const FIELD =
+  "mt-1.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-base text-[#111] transition-colors placeholder:text-slate-500 hover:border-slate-300 focus:border-[#c9510c] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#c9510c]/15";
+const PANEL_ICON =
+  "flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-[#ffb27a]";
+const PANEL_LINK = "underline-offset-2 hover:underline";
+
+function Required() {
+  return <span className="text-red-600"> *</span>;
+}
+
+/**
+ * There is no server yet, so sending opens the visitor's email app with the
+ * message filled in.
+ */
 export function ContactForm() {
   const searchParams = useSearchParams();
-  const prefilledProduct = searchParams.get("product");
-  const prefilledService = searchParams.get("service");
+  const product = searchParams.get("product")?.slice(0, 120);
+  const service = searchParams.get("service")?.slice(0, 120);
 
-  const initialTopic = prefilledProduct
-    ? "Product Portfolio & Supply"
-    : prefilledService
-    ? "Analytical & Testing Services"
-    : "General Inquiry";
+  const [mailUrl, setMailUrl] = useState("");
 
-  const initialMessage = prefilledProduct
-    ? `Please share product specifications, pricing, and availability for ${prefilledProduct}.`
-    : prefilledService
-    ? `We would like to discuss ${prefilledService} requirements with your technical team.`
+  const initialMessage = product
+    ? `Please share product specifications, pricing, and availability for ${product}.`
+    : service
+    ? `We would like to discuss ${service} requirements with your technical team.`
     : "";
 
-  const [submitted, setSubmitted] = useState(false);
-  const [name, setName] = useState("");
-  const [organization, setOrganization] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [topic, setTopic] = useState(initialTopic);
-  const [message, setMessage] = useState(initialMessage);
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const value = (name: string) => String(data.get(name) ?? "").trim();
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
+    const body = [
+      `Name: ${value("name")}`,
+      `Company: ${value("company")}`,
+      `Country: ${value("country")}`,
+      `City / District: ${value("city")}`,
+      `Email: ${value("email")}`,
+      `Phone: ${value("phone")}`,
+      "",
+      value("message"),
+    ].join("\n");
+
+    const url = `mailto:${COMPANY.email}?subject=${encodeURIComponent(
+      value("topic")
+    )}&body=${encodeURIComponent(body)}`;
+
+    setMailUrl(url);
+    window.location.assign(url);
   };
 
-  if (submitted) {
-    return (
-      <div className="rounded-3xl border border-teal-900/10 bg-[#f3fbfb] p-8 sm:p-12 text-center space-y-4 merrix-card-shadow">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#0d9b8c] text-white shadow-md shadow-teal-600/20">
-          <CheckCircleIcon className="h-8 w-8" />
-        </div>
-        <h3 className="text-2xl font-extrabold text-[#0f2942]">
-          Thank You, {name || "Partner"}!
-        </h3>
-        <p className="mx-auto max-w-md text-sm leading-relaxed text-[#486581]">
-          Your inquiry regarding <strong>{topic}</strong>
-          {organization ? ` from ${organization}` : ""} has been logged for our
-          New Delhi corporate desk. Our team will respond within 1 business day.
-        </p>
-        <button
-          type="button"
-          onClick={() => {
-            setSubmitted(false);
-            setMessage("");
-          }}
-          className="inline-flex items-center justify-center rounded-full bg-[#0d9b8c] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#0a8275] transition-colors cursor-pointer"
-        >
-          Send Another Message
-        </button>
-      </div>
-    );
-  }
-
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="rounded-3xl border border-teal-900/10 border-t-4 border-t-[#0d9b8c] bg-white p-6 sm:p-8 merrix-card-shadow space-y-5"
-    >
-      <div>
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#0d9b8c]">
-          <span className="h-0.5 w-5 bg-[#0d9b8c]" />
-          <span>Direct Inquiry</span>
-        </div>
-        <h2 className="mt-2 text-2xl font-extrabold text-[#0f2942] sm:text-3xl">
-          Send Us a Message
-        </h2>
-        <p className="mt-1 text-sm text-[#486581]">
-          Connect with our formulation, testing, or commercial distribution
-          specialists.
+    <div className="grid overflow-hidden rounded-2xl bg-white shadow-[0_24px_60px_-28px_rgba(15,41,66,0.35)] lg:grid-cols-[340px_1fr]">
+      <div className="relative overflow-hidden bg-[#0f2942] p-7 text-white sm:p-9">
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-20 -right-20 h-56 w-56 rounded-full bg-[#c9510c]/30"
+        />
+        <h2 className="text-2xl font-bold">Send us a message</h2>
+        <span aria-hidden="true" className="mt-3 block h-1 w-16 bg-[#c9510c]" />
+        <p className="mt-5 text-base leading-relaxed text-slate-200">
+          Fill in the form and tell us what you need. Fields marked * are
+          required.
+        </p>
+
+        <ul className="relative mt-8 space-y-5 text-base">
+          <li className="flex items-center gap-4">
+            <span className={PANEL_ICON}>
+              <PhoneIcon className="h-5 w-5" />
+            </span>
+            <a href={COMPANY.phoneHref} className={PANEL_LINK}>
+              {COMPANY.phone}
+            </a>
+          </li>
+          <li className="flex items-center gap-4">
+            <span className={PANEL_ICON}>
+              <MailIcon className="h-5 w-5" />
+            </span>
+            <a
+              href={`mailto:${COMPANY.email}`}
+              className={`min-w-0 break-all ${PANEL_LINK}`}
+            >
+              {COMPANY.email}
+            </a>
+          </li>
+          <li className="flex items-start gap-4">
+            <span className={PANEL_ICON}>
+              <MapPinIcon className="h-5 w-5" />
+            </span>
+            <address className="not-italic leading-relaxed">
+              {COMPANY.addressFormatted.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </address>
+          </li>
+        </ul>
+        <p className="relative mt-8 border-t border-white/15 pt-5 text-sm text-slate-300">
+          Mon – Sat, 9:30 AM – 6:30 PM
         </p>
       </div>
 
-      {/* Quick Topic Pills */}
-      <div>
-        <span className="block text-xs font-semibold text-[#0f2942] mb-2">
-          Select Inquiry Focus
-        </span>
-        <div className="flex flex-wrap gap-2">
-          {INQUIRY_TOPICS.map((item) => {
-            const active = topic === item;
-            return (
-              <button
-                key={item}
-                type="button"
-                onClick={() => setTopic(item)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
-                  active
-                    ? "merrix-3d-btn bg-[#0d9b8c] text-white"
-                    : "merrix-3d-btn-light border border-slate-200 bg-[#fafdfd] text-[#334e68] hover:border-[#0d9b8c] hover:text-[#0d9b8c]"
-                }`}
-              >
-                {item}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      <form onSubmit={handleSubmit} className="space-y-6 p-6 sm:p-9">
+        <fieldset>
+          <legend className={LABEL}>What is your query about?</legend>
+          <div className="mt-2.5 flex flex-wrap gap-2.5">
+            {INQUIRY_TOPICS.map((topic) => (
+              <label key={topic} className="cursor-pointer">
+                <input
+                  type="radio"
+                  name="topic"
+                  value={topic}
+                  defaultChecked={
+                    topic === INQUIRY_TOPICS[product ? 1 : 0]
+                  }
+                  className="peer sr-only"
+                />
+                <span className="block rounded-full border border-slate-300 px-4 py-2 text-sm text-[#333] transition-colors hover:border-[#c9510c] peer-checked:border-[#c9510c] peer-checked:bg-[#c9510c] peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-[#c9510c]/30">
+                  {topic}
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div>
-          <label
-            htmlFor="contact-name"
-            className="block text-xs font-semibold text-[#0f2942]"
-          >
-            Full Name *
-          </label>
-          <input
-            id="contact-name"
-            required
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Your full name"
-            className="mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm text-[#0f2942] focus:border-[#0d9b8c] focus:ring-2 focus:ring-[#0d9b8c]/15 focus:outline-none"
-          />
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div>
+            <label htmlFor="contact-name" className={LABEL}>
+              Name
+              <Required />
+            </label>
+            <input
+              id="contact-name"
+              name="name"
+              placeholder="Your full name"
+              required
+              maxLength={100}
+              autoComplete="name"
+              className={FIELD}
+            />
+          </div>
+          <div>
+            <label htmlFor="contact-company" className={LABEL}>
+              Company Name
+            </label>
+            <input
+              id="contact-company"
+              name="company"
+              placeholder="Your company"
+              maxLength={150}
+              autoComplete="organization"
+              className={FIELD}
+            />
+          </div>
+          <div>
+            <label htmlFor="contact-country" className={LABEL}>
+              Country
+              <Required />
+            </label>
+            <input
+              id="contact-country"
+              name="country"
+              placeholder="Your country"
+              required
+              maxLength={60}
+              autoComplete="country-name"
+              className={FIELD}
+            />
+          </div>
+          <div>
+            <label htmlFor="contact-city" className={LABEL}>
+              City / District
+              <Required />
+            </label>
+            <input
+              id="contact-city"
+              name="city"
+              placeholder="Your city"
+              required
+              maxLength={80}
+              autoComplete="address-level2"
+              className={FIELD}
+            />
+          </div>
+          <div>
+            <label htmlFor="contact-email" className={LABEL}>
+              Email Address
+              <Required />
+            </label>
+            <input
+              id="contact-email"
+              name="email"
+              placeholder="you@example.com"
+              type="email"
+              required
+              maxLength={150}
+              autoComplete="email"
+              className={FIELD}
+            />
+          </div>
+          <div>
+            <label htmlFor="contact-phone" className={LABEL}>
+              Phone
+            </label>
+            <input
+              id="contact-phone"
+              name="phone"
+              placeholder="Your phone number"
+              type="tel"
+              maxLength={20}
+              autoComplete="tel"
+              className={FIELD}
+            />
+          </div>
         </div>
-        <div>
-          <label
-            htmlFor="contact-org"
-            className="block text-xs font-semibold text-[#0f2942]"
-          >
-            Company / Institution
-          </label>
-          <input
-            id="contact-org"
-            type="text"
-            value={organization}
-            onChange={(e) => setOrganization(e.target.value)}
-            placeholder="Hospital, Pharma Co., or Lab"
-            className="mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm text-[#0f2942] focus:border-[#0d9b8c] focus:ring-2 focus:ring-[#0d9b8c]/15 focus:outline-none"
-          />
-        </div>
-      </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label
-            htmlFor="contact-email"
-            className="block text-xs font-semibold text-[#0f2942]"
-          >
-            Business Email *
+          <label htmlFor="contact-message" className={LABEL}>
+            Message
+            <Required />
           </label>
-          <input
-            id="contact-email"
+          {/* The key refills the box when a link brings a different product. */}
+          <textarea
+            key={initialMessage}
+            id="contact-message"
+            name="message"
+            placeholder="How can we help you?"
             required
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@company.com"
-            className="mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm text-[#0f2942] focus:border-[#0d9b8c] focus:ring-2 focus:ring-[#0d9b8c]/15 focus:outline-none"
+            rows={5}
+            maxLength={1200}
+            defaultValue={initialMessage}
+            className={FIELD}
           />
         </div>
-        <div>
-          <label
-            htmlFor="contact-phone"
-            className="block text-xs font-semibold text-[#0f2942]"
-          >
-            Phone Number *
-          </label>
-          <input
-            id="contact-phone"
-            required
-            type="tel"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            placeholder="+91 98XXXXXXXX"
-            className="mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm text-[#0f2942] focus:border-[#0d9b8c] focus:ring-2 focus:ring-[#0d9b8c]/15 focus:outline-none"
-          />
-        </div>
-      </div>
 
-      <div>
-        <label
-          htmlFor="contact-message"
-          className="block text-xs font-semibold text-[#0f2942]"
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-[#627d98]">
+            See our{" "}
+            <Link href="/privacy-policy" className="text-[#b04508] underline">
+              Privacy Policy
+            </Link>{" "}
+            for how we handle your details.
+          </p>
+          <button
+            type="submit"
+            className="merrix-3d-btn shrink-0 cursor-pointer rounded-full bg-[#c9510c] px-8 py-3.5 text-base font-bold uppercase text-white hover:bg-[#a84308]"
+          >
+            Send Message
+          </button>
+        </div>
+
+        <p
+          role="status"
+          className="rounded-lg bg-[#fff6f0] p-4 text-base leading-relaxed text-[#333] empty:hidden"
         >
-          Message *
-        </label>
-        <textarea
-          id="contact-message"
-          required
-          rows={4}
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          placeholder="Tell us about your pharmaceutical, testing, or distribution requirements..."
-          className="mt-1.5 w-full rounded-xl border border-slate-200 px-4 py-2.5 text-sm text-[#0f2942] focus:border-[#0d9b8c] focus:ring-2 focus:ring-[#0d9b8c]/15 focus:outline-none"
-        />
-      </div>
-
-      <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-        <span className="text-xs font-medium text-[#627d98]">
-          Typical response time: within 24 business hours
-        </span>
-        <button
-          type="submit"
-          className="merrix-3d-btn inline-flex w-full items-center justify-center rounded-full bg-[#0d9b8c] px-8 py-3.5 text-sm font-semibold text-white hover:bg-[#0a8275] cursor-pointer sm:w-auto"
-        >
-          Submit Inquiry
-        </button>
-      </div>
-    </form>
+          {mailUrl && (
+            <>
+              Your email app should now be open with the message filled in. Please
+              press send there. If nothing opened,{" "}
+              <a href={mailUrl} className="text-[#b04508] underline">
+                try again
+              </a>{" "}
+              or write to {COMPANY.email}.
+            </>
+          )}
+        </p>
+      </form>
+    </div>
   );
 }

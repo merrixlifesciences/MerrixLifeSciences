@@ -189,7 +189,7 @@ function HexProgramCard({ card }: { card: PtCard }) {
             style={{ clipPath: HEX_CLIP }}
           >
             <div
-              className="flex h-full w-full items-center justify-center bg-[#10b0a0] text-white"
+              className="flex h-full w-full items-center justify-center bg-[#dd5f14] text-white"
               style={{ clipPath: HEX_CLIP }}
             >
               <PtIcon name={card.icon} className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -198,7 +198,7 @@ function HexProgramCard({ card }: { card: PtCard }) {
         </div>
       </div>
 
-      <h3 className="mt-2.5 sm:mt-3 max-w-[175px] sm:max-w-[220px] text-[14.5px] sm:text-[17.5px] font-bold leading-snug text-[#0f2942] transition-colors group-hover:text-[#10b0a0]">
+      <h3 className="mt-2.5 sm:mt-3 max-w-[175px] sm:max-w-[220px] text-[14.5px] sm:text-[17.5px] font-bold leading-snug text-[#0f2942] transition-colors group-hover:text-[#dd5f14]">
         {card.title}
       </h3>
       <p className="mt-1 sm:mt-1.5 max-w-[180px] sm:max-w-[240px] text-[12.5px] sm:text-[14.5px] leading-relaxed text-[#486581]">
@@ -233,14 +233,14 @@ export function ProficiencyTestingSection() {
         <div className="flex items-center gap-3.5 sm:gap-4">
           <div className="merrix-3d-hex-sm shrink-0">
             <div
-              className="flex h-11 w-11 sm:h-13 sm:w-13 items-center justify-center bg-[#10b0a0] text-white"
+              className="flex h-11 w-11 sm:h-13 sm:w-13 items-center justify-center bg-[#dd5f14] text-white"
               style={{ clipPath: HEX_CLIP }}
             >
               <FlaskIcon className="h-5 w-5 sm:h-6 sm:w-6" />
             </div>
           </div>
           <div>
-            <h2 className="text-xl font-extrabold uppercase tracking-wide text-[#10b0a0] sm:text-[28px]">
+            <h2 className="text-xl font-extrabold uppercase tracking-wide text-[#dd5f14] sm:text-[28px]">
               Proficiency Testing
             </h2>
             <p className="mt-0.5 text-xs sm:text-sm text-[#486581]">
@@ -282,7 +282,7 @@ export function ProficiencyTestingSection() {
                   onClick={() => setMobileSlide(idx)}
                   className="h-2.5 w-2.5 rounded-full transition-transform duration-200 hover:scale-125 cursor-pointer"
                   style={{
-                    backgroundColor: isActive ? "#10b0a0" : "#cbd5e1",
+                    backgroundColor: isActive ? "#dd5f14" : "#cbd5e1",
                     transform: isActive ? "scale(1.15)" : undefined,
                   }}
                 />
@@ -325,7 +325,7 @@ export function ProficiencyTestingSection() {
                   onClick={() => setDesktopSlide(idx)}
                   className="h-2.5 w-2.5 rounded-full transition-transform duration-200 hover:scale-125 cursor-pointer"
                   style={{
-                    backgroundColor: isActive ? "#10b0a0" : "#cbd5e1",
+                    backgroundColor: isActive ? "#dd5f14" : "#cbd5e1",
                     transform: isActive ? "scale(1.15)" : undefined,
                   }}
                 />

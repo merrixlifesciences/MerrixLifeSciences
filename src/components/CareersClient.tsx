@@ -1,270 +1,240 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
+import Link from "next/link";
 import { CAREERS_LIST, COMPANY } from "@/data/site";
-import {
-  CheckCircleIcon,
-  CloseIcon,
-  MailIcon,
-  MapPinIcon,
-  PhoneIcon,
-} from "./Icons";
+import { Modal } from "./Modal";
+import { CloseIcon } from "./Icons";
 
-const DEPARTMENT_FILTERS = [
-  "All Departments",
-  "R&D",
-  "QA & Regulatory",
-  "Analytical Testing",
-  "Commercial",
-];
+const GENERAL = "General Application";
 
-export function CareersClient() {
-  const [selectedFilter, setSelectedFilter] = useState("All Departments");
-  const [applyingFor, setApplyingFor] = useState<string | null>(null);
-  const [submitted, setSubmitted] = useState(false);
+const LABEL = "block text-sm text-[#333]";
+const FIELD =
+  "mt-1 w-full rounded-sm border border-slate-300 bg-white px-3 py-2 text-base text-[#111] focus:border-[#c9510c] focus:outline-none focus:ring-2 focus:ring-[#c9510c]/20";
+const BUTTON =
+  "cursor-pointer rounded bg-[#c9510c] px-5 py-2.5 text-base text-white transition-colors hover:bg-[#a84308]";
 
-  const filteredRoles = useMemo(() => {
-    if (selectedFilter === "All Departments") return CAREERS_LIST;
-    return CAREERS_LIST.filter((role) =>
-      role.department.toLowerCase().includes(selectedFilter.toLowerCase())
-    );
-  }, [selectedFilter]);
+function Required() {
+  return <span className="text-red-600"> *</span>;
+}
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setSubmitted(true);
+/**
+ * There is no server yet, so applying opens the applicant's email app with the
+ * details filled in. The CV has to be attached there.
+ */
+function ApplicationForm({ role }: { role: string }) {
+  const [mailUrl, setMailUrl] = useState("");
+
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const value = (name: string) => String(data.get(name) ?? "").trim();
+
+    const body = [
+      "PLEASE ATTACH YOUR CV TO THIS EMAIL BEFORE SENDING.",
+      "",
+      `Applying for: ${role}`,
+      `Name: ${value("name")}`,
+      `Email: ${value("email")}`,
+      `Phone: ${value("phone")}`,
+      `City: ${value("city")}`,
+      "",
+      "Experience and qualifications:",
+      value("summary"),
+    ].join("\n");
+
+    const url = `mailto:${COMPANY.email}?subject=${encodeURIComponent(
+      `Job Application: ${role}`
+    )}&body=${encodeURIComponent(body)}`;
+
+    setMailUrl(url);
+    window.location.assign(url);
   };
 
   return (
+    <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+      <div>
+        <label htmlFor="apply-name" className={LABEL}>
+          Full Name
+          <Required />
+        </label>
+        <input
+          id="apply-name"
+          name="name"
+          required
+          maxLength={100}
+          autoComplete="name"
+          className={FIELD}
+        />
+      </div>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor="apply-email" className={LABEL}>
+            Email
+            <Required />
+          </label>
+          <input
+            id="apply-email"
+            name="email"
+            type="email"
+            required
+            maxLength={150}
+            autoComplete="email"
+            className={FIELD}
+          />
+        </div>
+        <div>
+          <label htmlFor="apply-phone" className={LABEL}>
+            Phone
+            <Required />
+          </label>
+          <input
+            id="apply-phone"
+            name="phone"
+            type="tel"
+            required
+            maxLength={20}
+            autoComplete="tel"
+            className={FIELD}
+          />
+        </div>
+      </div>
+      <div>
+        <label htmlFor="apply-city" className={LABEL}>
+          City
+        </label>
+        <input
+          id="apply-city"
+          name="city"
+          maxLength={80}
+          autoComplete="address-level2"
+          className={FIELD}
+        />
+      </div>
+      <div>
+        <label htmlFor="apply-summary" className={LABEL}>
+          Experience and qualifications
+          <Required />
+        </label>
+        <textarea
+          id="apply-summary"
+          name="summary"
+          required
+          rows={3}
+          maxLength={1000}
+          className={FIELD}
+        />
+      </div>
+
+      <p className="rounded bg-[#fff5ee] px-3 py-2.5 text-sm leading-relaxed">
+        <strong>Attach your CV in the email that opens</strong>, then press
+        send. It cannot be attached here. See our{" "}
+        <Link href="/privacy-policy" className="text-[#b04508] underline">
+          Privacy Policy
+        </Link>
+        .
+      </p>
+
+      <button type="submit" className={`w-full font-semibold ${BUTTON}`}>
+        Continue to Email
+      </button>
+
+      <p role="status" className="text-sm leading-relaxed">
+        {mailUrl && (
+          <>
+            Your email app should now be open. Your application is sent only
+            after you attach your CV and press send there. If nothing opened,{" "}
+            <a href={mailUrl} className="text-[#b04508] underline">
+              try again
+            </a>{" "}
+            or email your CV to {COMPANY.email}.
+          </>
+        )}
+      </p>
+    </form>
+  );
+}
+
+/** Current openings, with the application form in a dialog. */
+export function CareersClient() {
+  const [applyingFor, setApplyingFor] = useState<string | null>(null);
+
+  return (
     <>
-      <section className="bg-[#f3fbfb] py-14 lg:py-18">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.18em] text-[#0d9b8c]">
-                <span className="h-0.5 w-6 bg-[#0d9b8c]" />
-                <span>Open Positions</span>
-              </div>
-              <h2 className="mt-2.5 text-3xl font-extrabold tracking-tight text-[#0f2942]">
-                Current Opportunities ({filteredRoles.length})
-              </h2>
-            </div>
+      <h3 className="mt-10 text-xl font-bold text-[#0f2942]">
+        Current Openings
+      </h3>
 
-            <div className="flex flex-wrap gap-2">
-              {DEPARTMENT_FILTERS.map((dept) => {
-                const active = selectedFilter === dept;
-                return (
-                  <button
-                    key={dept}
-                    type="button"
-                    onClick={() => setSelectedFilter(dept)}
-                    className={`rounded-full px-4 py-2 text-xs font-semibold transition-all cursor-pointer ${
-                      active
-                        ? "merrix-3d-btn bg-[#0d9b8c] text-white"
-                        : "merrix-3d-btn-light border border-teal-900/10 bg-white text-[#243b53] hover:border-[#0d9b8c] hover:text-[#0d9b8c]"
-                    }`}
-                  >
-                    {dept}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 md:gap-6">
-            {filteredRoles.map((role) => (
-              <div
-                key={role.title}
-                className="group flex flex-col justify-between rounded-2xl border border-teal-900/10 border-t-4 sm:border-t sm:border-l-4 border-t-[#0d9b8c] sm:border-l-[#0d9b8c] bg-white p-3.5 sm:p-6 md:p-7 merrix-card-shadow transition-all duration-300 hover:-translate-y-0.5 hover:border-[#0d9b8c]/45"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
-                    <span className="rounded-full bg-[#e6f7f5] px-2.5 py-0.5 sm:px-3 sm:py-1 text-[10px] sm:text-xs font-bold text-[#0b8074]">
-                      {role.department}
-                    </span>
-                    <span className="hidden sm:inline-block rounded-full bg-[#f3fbfb] px-3 py-1 text-xs font-semibold text-[#486581]">
-                      {role.type} · {role.experience}
-                    </span>
-                  </div>
-                  <h3 className="mt-2.5 sm:mt-3.5 text-sm sm:text-xl font-extrabold leading-snug text-[#0f2942] transition-colors group-hover:text-[#0d9b8c]">
-                    {role.title}
-                  </h3>
-                  <p className="mt-1.5 sm:mt-2 line-clamp-3 sm:line-clamp-none text-[11.5px] sm:text-sm leading-snug sm:leading-relaxed text-[#486581]">
-                    {role.summary}
-                  </p>
-                </div>
-
-                <div className="mt-3.5 sm:mt-6 flex flex-col items-stretch gap-2 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-4">
-                  <div className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-[#334e68]">
-                    <MapPinIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-[#0d9b8c]" />
-                    <span className="truncate">{role.location}</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setApplyingFor(role.title);
-                      setSubmitted(false);
-                    }}
-                    className="merrix-3d-btn inline-flex w-full sm:w-auto items-center justify-center rounded-full bg-[#0d9b8c] px-4 py-1.5 sm:px-5 sm:py-2 text-xs font-semibold text-white hover:bg-[#0a8275] cursor-pointer"
-                  >
-                    Apply Now
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Open Talent Pool Banner */}
-      <section className="bg-gradient-to-r from-[#073a3e] via-[#0a6b63] to-[#0d9b8c] py-14 text-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
-            <div className="max-w-2xl">
-              <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.18em] text-teal-200">
-                <span className="h-0.5 w-6 bg-teal-200" />
-                <span>General Applications</span>
-              </div>
-              <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
-                Don&apos;t See a Matching Role Right Now?
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-teal-50/90 sm:text-base">
-                Share your CV directly with our HR &amp; Talent team in Okhla
-                Phase-1, New Delhi — we are always glad to connect with skilled
-                pharma and laboratory professionals.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3.5">
-              <a
-                href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(
-                  "Career Application - Merrix Life Sciences"
-                )}`}
-                className="merrix-3d-btn-light inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#073a3e] hover:bg-[#e6f7f5]"
-              >
-                <MailIcon className="h-4 w-4 text-[#0d9b8c]" />
-                <span>Send Your CV</span>
-              </a>
-              <a
-                href={COMPANY.phoneHref}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xs transition-colors hover:bg-white/20"
-              >
-                <PhoneIcon className="h-4 w-4" />
-                <span>{COMPANY.phone}</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Application Modal */}
-      {applyingFor && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-xs"
-          onClick={() => setApplyingFor(null)}
-        >
-          <div
-            className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-white p-6 sm:p-8 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+      {CAREERS_LIST.length === 0 ? (
+        <p className="mt-3 text-base">
+          There are no openings right now. You can still send us your CV.
+        </p>
+      ) : (
+        <ul className="mt-4 space-y-4">
+          {CAREERS_LIST.map((role) => (
+            <li
+              key={role.title}
+              className="flex flex-col gap-4 bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+            >
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#0d9b8c]">
-                  Apply at {COMPANY.name}
+                <h4 className="text-lg font-bold text-[#b04508]">
+                  {role.title}
+                </h4>
+                <p className="mt-1 text-sm text-[#486581]">
+                  {role.department} · {role.location} · {role.type} ·{" "}
+                  {role.experience}
                 </p>
-                <h3 className="mt-1 text-xl font-extrabold text-[#0f2942]">
-                  {applyingFor}
-                </h3>
+                <p className="mt-2 max-w-3xl text-base leading-relaxed">
+                  {role.summary}
+                </p>
               </div>
               <button
                 type="button"
-                aria-label="Close modal"
-                onClick={() => setApplyingFor(null)}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-[#0f2942] hover:bg-slate-200 cursor-pointer"
+                onClick={() => setApplyingFor(role.title)}
+                className={`shrink-0 ${BUTTON}`}
               >
-                <CloseIcon className="h-4 w-4" />
+                Apply Now
               </button>
-            </div>
+            </li>
+          ))}
+        </ul>
+      )}
 
-            {submitted ? (
-              <div className="py-8 text-center space-y-3">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#e6f7f5] text-[#0d9b8c]">
-                  <CheckCircleIcon className="h-7 w-7" />
-                </div>
-                <h4 className="text-lg font-bold text-[#0f2942]">
-                  Application Received
-                </h4>
-                <p className="text-sm text-[#486581]">
-                  Thank you for applying for <strong>{applyingFor}</strong>. Our
-                  recruitment team in New Delhi will review your profile and
-                  reach out shortly.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setApplyingFor(null)}
-                  className="mt-2 rounded-full bg-[#0d9b8c] px-6 py-2.5 text-xs font-semibold text-white cursor-pointer"
-                >
-                  Done
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-                <div>
-                  <label className="block text-xs font-semibold text-[#0f2942]">
-                    Full Name *
-                  </label>
-                  <input
-                    required
-                    type="text"
-                    placeholder="Dr. / Mr. / Ms. Your Name"
-                    className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0d9b8c] focus:outline-none"
-                  />
-                </div>
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
-                    <label className="block text-xs font-semibold text-[#0f2942]">
-                      Email *
-                    </label>
-                    <input
-                      required
-                      type="email"
-                      placeholder="name@example.com"
-                      className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0d9b8c] focus:outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-[#0f2942]">
-                      Phone *
-                    </label>
-                    <input
-                      required
-                      type="tel"
-                      placeholder="+91 98XXXXXXXX"
-                      className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0d9b8c] focus:outline-none"
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-[#0f2942]">
-                    Experience &amp; Qualification Summary *
-                  </label>
-                  <textarea
-                    required
-                    rows={3}
-                    placeholder="M.Pharm / B.Pharm / M.Sc, years of experience, core QA/R&D skills..."
-                    className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#0d9b8c] focus:outline-none"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="w-full rounded-full bg-[#0d9b8c] py-3 text-sm font-semibold text-white hover:bg-[#0a8275] transition-colors cursor-pointer"
-                >
-                  Submit Application
-                </button>
-              </form>
-            )}
+      <p className="mt-6 text-base">
+        No matching role?{" "}
+        <button
+          type="button"
+          onClick={() => setApplyingFor(GENERAL)}
+          className="cursor-pointer text-[#b04508] underline underline-offset-2"
+        >
+          Send a general application
+        </button>
+      </p>
+
+      {applyingFor && (
+        <Modal
+          labelledBy="apply-title"
+          onClose={() => setApplyingFor(null)}
+          className="max-w-lg rounded-xl"
+        >
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="text-sm text-[#486581]">Apply at {COMPANY.name}</p>
+              <h2 id="apply-title" className="mt-1 text-xl font-bold text-[#c9510c]">
+                {applyingFor}
+              </h2>
+            </div>
+            <button
+              type="button"
+              aria-label="Close"
+              onClick={() => setApplyingFor(null)}
+              className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-slate-100 hover:bg-slate-200"
+            >
+              <CloseIcon className="h-4 w-4" />
+            </button>
           </div>
-        </div>
+          <ApplicationForm role={applyingFor} />
+        </Modal>
       )}
     </>
   );

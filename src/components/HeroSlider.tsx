@@ -1,0 +1,239 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { COMPANY, GLOBAL_STATS, HERO_SLIDES } from "@/data/site";
+import { BoxIcon, MapPinIcon } from "./Icons";
+import { RayBadge } from "./RayBadge";
+
+/** The coloured sweep along the bottom of a text slide. */
+function Swoosh({ id }: { id: number }) {
+  // Each slide needs its own gradient ids.
+  const main = `swoosh-main-${id}`;
+  const light = `swoosh-light-${id}`;
+
+  return (
+    <svg
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%] w-full lg:h-full"
+      viewBox="0 0 1900 680"
+      preserveAspectRatio="none"
+    >
+      <defs>
+        <linearGradient id={main} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#8f2d14" />
+          <stop offset="0.5" stopColor="#c9510c" />
+          <stop offset="1" stopColor="#ff9d5c" />
+        </linearGradient>
+        <linearGradient id={light} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#c83a2e" />
+          <stop offset="0.55" stopColor="#f07a2a" />
+          <stop offset="1" stopColor="#ffd9b8" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M0 515C260 565 540 580 850 550C1280 505 1620 370 1900 175V680H0Z"
+        fill={`url(#${main})`}
+      />
+      <path
+        d="M0 590C380 650 860 655 1230 560C1540 480 1740 390 1900 300V680H0Z"
+        fill={`url(#${light})`}
+        opacity="0.55"
+      />
+      <path
+        d="M620 680C1120 660 1540 560 1900 430V680Z"
+        fill={`url(#${light})`}
+        opacity="0.8"
+      />
+      <path
+        d="M0 532C270 582 560 597 870 565C1290 520 1630 390 1900 205"
+        fill="none"
+        stroke="#fff"
+        strokeOpacity="0.5"
+        strokeWidth="3"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
+  );
+}
+
+/** Same width and side gaps as the page sections below the slider. */
+const BOX = "mx-auto w-full max-w-[1188px] px-4 sm:px-6";
+
+/** Headline, crowd graphic and a band of figures. */
+function CrowdSlide() {
+  return (
+    <div
+      className={`${BOX} grid h-full content-center gap-x-8 gap-y-6 pb-14 pt-10 lg:grid-cols-2`}
+    >
+      <h1 className="self-end text-[clamp(30px,3.5vw,52px)] font-extrabold uppercase leading-[1.08] tracking-tight text-black">
+        <span className="block">Every dose</span>
+        <span className="block">we make carries</span>
+        <span className="block">someone’s hope.</span>
+        <span className="mt-2 block text-[0.82em] leading-[1.15] text-[#c9510c]">
+          <span className="block">That is why we care</span>
+          <span className="block">about every detail.</span>
+        </span>
+      </h1>
+
+      <div className="relative aspect-[6/5] w-full lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
+        <Image
+          src="/images/crowd-caduceus.png"
+          alt="People standing together in the shape of a medical symbol with a cross"
+          fill
+          loading="eager"
+          fetchPriority="high"
+          sizes="(max-width: 1023px) 100vw, 560px"
+          className="object-contain object-right"
+        />
+      </div>
+
+      <dl className="flex flex-col gap-3 self-start rounded-3xl bg-[#c9510c] px-5 py-4 text-white sm:flex-row sm:gap-8 sm:justify-self-start sm:rounded-full sm:pl-6 sm:pr-10 lg:col-start-1">
+        {GLOBAL_STATS.map((stat) => (
+          <div key={stat.label} className="flex items-center gap-3">
+            <RayBadge className="h-12 w-12">
+              {stat.icon === "pin" ? (
+                <MapPinIcon className="h-5 w-5" />
+              ) : (
+                <BoxIcon className="h-5 w-5" />
+              )}
+            </RayBadge>
+            <div className="flex flex-col-reverse font-extrabold uppercase leading-tight">
+              <dt className="text-[13px] xl:text-[15px]">{stat.label}</dt>
+              <dd className="text-[22px] xl:text-[26px]">{stat.value}</dd>
+            </div>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+/** Large headline with the logo on the right and the swoosh below. */
+function TextSlide({
+  slide,
+  id,
+}: {
+  slide: (typeof HERO_SLIDES)[number];
+  id: number;
+}) {
+  return (
+    <div className="relative h-full">
+      <Swoosh id={id} />
+
+      <div className={`${BOX} relative h-full`}>
+        <div className="absolute right-4 top-8 hidden flex-col items-center leading-none sm:right-6 md:flex">
+          <Image
+            src="/images/merrix-logo.png"
+            alt=""
+            width={112}
+            height={112}
+            className="h-20 w-20 rounded-full object-cover lg:h-28 lg:w-28"
+          />
+          <span className="mt-3 text-2xl font-extrabold tracking-wide text-[#0f2942] lg:text-3xl">
+            {COMPANY.shortName}
+          </span>
+          <span className="mt-1.5 text-[11px] font-semibold tracking-[0.22em] text-[#486581] lg:text-[13px]">
+            {COMPANY.subtitle}
+          </span>
+        </div>
+
+        <div className="relative pt-10 lg:pt-20">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#b04508] lg:text-lg">
+            {slide.eyebrow}
+          </p>
+          <h2 className="mt-4 text-[clamp(40px,6.2vw,88px)] font-extrabold leading-[1.05] tracking-tight text-black">
+            {slide.title}
+          </h2>
+          <p className="mt-4 max-w-[720px] text-[clamp(18px,2.4vw,34px)] leading-snug text-black">
+            {slide.text}
+          </p>
+          <Link
+            href={slide.href}
+            className="mt-7 inline-flex items-center justify-center rounded-full bg-[#c9510c] px-[clamp(28px,2.6vw,42px)] py-[clamp(10px,0.9vw,14px)] text-[clamp(17px,1.9vw,30px)] text-white transition-colors hover:bg-[#a84308]"
+          >
+            Know More
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const SLIDE_COUNT = HERO_SLIDES.length + 1;
+
+export function HeroSlider() {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // `active` is a dependency so that picking a slide restarts the timer.
+    const timer = window.setTimeout(
+      () => setActive((active + 1) % SLIDE_COUNT),
+      6000
+    );
+    return () => window.clearTimeout(timer);
+  }, [active, paused]);
+
+  const slides = [
+    <CrowdSlide key="crowd" />,
+    ...HERO_SLIDES.map((slide, index) => (
+      <TextSlide key={slide.title} slide={slide} id={index} />
+    )),
+  ];
+
+  return (
+    <section
+      aria-roledescription="carousel"
+      aria-label="Highlights"
+      className="relative overflow-hidden bg-white"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      {/* All slides share one grid cell, so the tallest one sets the height. */}
+      <div className="grid min-h-[560px] lg:min-h-[580px]">
+        {slides.map((slide, index) => {
+          const isActive = index === active;
+          return (
+            // The old slide leaves before the new one appears, so headlines never overlap.
+            <div
+              key={slide.key}
+              inert={!isActive}
+              className={`col-start-1 row-start-1 transition-opacity ${
+                isActive
+                  ? "opacity-100 delay-300 duration-500"
+                  : "opacity-0 duration-300"
+              }`}
+            >
+              {slide}
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="absolute inset-x-0 bottom-2.5 z-20 flex justify-center">
+        {slides.map((slide, index) => (
+          <button
+            key={slide.key}
+            type="button"
+            aria-label={`Show slide ${index + 1}`}
+            aria-current={index === active}
+            onClick={() => setActive(index)}
+            className="flex h-6 w-6 cursor-pointer items-center justify-center"
+          >
+            <span
+              className={`h-3 w-3 rounded-full border border-[#c9510c] ${
+                index === active ? "bg-[#c9510c] ring-2 ring-white" : "bg-white"
+              }`}
+            />
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}

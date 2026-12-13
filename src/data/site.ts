@@ -66,13 +66,6 @@ export const CORE_SERVICES = [
     href: "/services#regulatory-support",
   },
   {
-    title: "Manufacturing & Sourcing",
-    description:
-      "WHO-GMP compliant manufacturing partnerships and qualified API & excipient sourcing.",
-    icon: "factory" as const,
-    href: "/services#manufacturing",
-  },
-  {
     title: "Distribution & Market Access",
     description:
       "Temperature-controlled logistics and reliable institutional supply across domestic and export markets.",
@@ -82,101 +75,87 @@ export const CORE_SERVICES = [
   {
     title: "Technical Consulting",
     description:
-      "Method transfer, analytical troubleshooting, and audit-readiness consulting for life science teams.",
+      "Technology transfer, process troubleshooting, and audit-readiness consulting for pharma teams.",
     icon: "consulting" as const,
     href: "/services#consulting",
   },
 ];
 
-export interface OfferingItem {
-  id: string;
-  title: string;
-  description: string;
-  image: string;
-  href: string;
-  column: "left" | "center-bottom" | "right";
-}
-
-export const KEY_OFFERINGS: OfferingItem[] = [
+export const HERO_SLIDES = [
   {
-    id: "pharmaceuticals",
-    title: "Pharmaceuticals",
-    description: "High-quality, compliant formulations.",
-    image: "/images/cat-pharmaceuticals.jpg",
-    href: "/products?category=pharmaceuticals",
-    column: "left",
+    eyebrow: "Merrix Life Sciences",
+    title: "Healthier Together.",
+    text: "Quality medicines and healthcare products from New Delhi.",
+    href: "/about",
   },
   {
-    id: "injectables",
-    title: "Injectables",
-    description: "Sterile & high-precision injectable products.",
-    image: "/images/cat-injectables.jpg",
-    href: "/products?category=injectables",
-    column: "left",
+    eyebrow: "Research & Development",
+    title: "Science First.",
+    text: "Formulation research for stable, dependable medicines.",
+    href: "/rd",
   },
   {
-    id: "testing-services",
-    title: "Testing Services",
-    description: "Comprehensive & accurate lab testing.",
-    image: "/images/cat-testing.jpg",
-    href: "/services#testing-services",
-    column: "left",
-  },
-  {
-    id: "analytical-services",
-    title: "Analytical Services",
-    description: "Advanced analysis with global standards.",
-    image: "/images/cat-analytical.jpg",
-    href: "/services#analytical-services",
-    column: "center-bottom",
-  },
-  {
-    id: "nutraceuticals",
-    title: "Nutraceuticals",
-    description: "Science-backed health solutions.",
-    image: "/images/cat-nutraceuticals.jpg",
-    href: "/products?category=nutraceuticals",
-    column: "right",
-  },
-  {
-    id: "research-reagents",
-    title: "Research Reagents",
-    description: "Reliable reagents for R&D and testing.",
-    image: "/images/cat-reagents.jpg",
-    href: "/products?category=reagents",
-    column: "right",
-  },
-  {
-    id: "healthcare-products",
-    title: "Healthcare Products",
-    description: "Trusted products for better patient care.",
-    image: "/images/cat-healthcare.jpg",
-    href: "/products?category=healthcare",
-    column: "right",
+    eyebrow: "Quality Commitment",
+    title: "Quality Always.",
+    text: "Every batch held to a documented standard.",
+    href: "/quality",
   },
 ];
 
-export const PROCESS_STEPS = [
+// TODO: confirm with the client before going live. Only the areas linking to a
+// product are backed by PRODUCT_CATALOG; the ones linking to /contact are not.
+export const THERAPIES = [
+  { title: "Neuropsychiatry", icon: "brain" as const, href: "/contact" },
+  { title: "Cardiovascular Diseases", icon: "heart" as const, href: "/products/mrx-nu-02" },
+  { title: "Gastroenterology", icon: "stomach" as const, href: "/products/mrx-ph-02" },
+  { title: "Pain and Surgery", icon: "joint" as const, href: "/contact" },
+  { title: "Ophthalmology", icon: "eye" as const, href: "/contact" },
+  { title: "Respiratory", icon: "lungs" as const, href: "/contact" },
+  { title: "Gynaecology", icon: "female" as const, href: "/contact" },
+  { title: "Urology", icon: "urinary" as const, href: "/contact" },
+  { title: "Oncology", icon: "cell" as const, href: "/contact" },
+  { title: "Dermatology", icon: "skin" as const, href: "/contact" },
+  { title: "Anti-infectives", icon: "shield" as const, href: "/products/mrx-ph-01" },
+  { title: "Nephrology", icon: "kidneys" as const, href: "/contact" },
+  { title: "Consumer Health Care", icon: "pills" as const, href: "/products?category=healthcare#catalog" },
+];
+
+export const FIND_OUT_MORE = [
   {
-    title: "Ideation & R&D",
-    icon: "lightbulb" as const,
+    title: "Innovation",
+    text: "Our formulation scientists work on stable, patient-friendly medicines, from early development to commercial scale-up.",
+    image: "/images/insight-rd.jpg",
+    imagePosition: "object-[75%_center]",
+    href: "/rd",
   },
   {
-    title: "Formulation Development",
-    icon: "flask" as const,
+    title: "Quality",
+    text: "Documented quality systems follow every batch from raw material to dispatch.",
+    image: "/images/pharma-vials.jpg",
+    imagePosition: "object-center",
+    href: "/quality",
   },
   {
-    title: "Testing & Validation",
-    icon: "clipboard-check" as const,
+    title: "Careers",
+    text: "Grow with our formulation, quality, regulatory and commercial teams in New Delhi.",
+    image: "/images/advantage-right.jpg",
+    imagePosition: "object-[center_18%]",
+    href: "/careers",
   },
   {
-    title: "Manufacturing & Quality Control",
-    icon: "gear" as const,
+    title: "Responsibility",
+    text: "We aim to put patient safety first, look after our people and use resources with care.",
+    image: "/images/insight-partnership.jpg",
+    imagePosition: "object-center",
+    href: "/responsibility",
   },
-  {
-    title: "Supply & Distribution",
-    icon: "box" as const,
-  },
+];
+
+export const BUSINESS_LINKS = [
+  { label: "Pharmaceuticals", href: "/products?category=pharmaceuticals#catalog" },
+  { label: "Injectables", href: "/products?category=injectables#catalog" },
+  { label: "Nutraceuticals", href: "/products?category=nutraceuticals#catalog" },
+  { label: "Healthcare Products", href: "/products?category=healthcare#catalog" },
 ];
 
 export const ADVANTAGE_POINTS = [
@@ -188,19 +167,14 @@ export const ADVANTAGE_POINTS = [
 
 export const GLOBAL_STATS = [
   {
-    value: "60+",
-    label: "Countries",
-    icon: "globe" as const,
-  },
-  {
-    value: "50+",
-    label: "Business Partners",
-    icon: "handshake" as const,
-  },
-  {
-    value: "10+",
+    value: "4",
     label: "Product Categories",
     icon: "cube" as const,
+  },
+  {
+    value: "New Delhi",
+    label: "Headquarters",
+    icon: "pin" as const,
   },
 ];
 
@@ -214,13 +188,15 @@ export interface InsightItem {
   fullText: string;
 }
 
+// TODO: placeholder news. Replace with real announcements (or remove) before launch.
+// In fullText, leave a blank line (\n\n) between paragraphs.
 export const LATEST_INSIGHTS: InsightItem[] = [
   {
     slug: "new-product-launch",
     tag: "Product Launch",
-    title: "New Product Launch",
+    title: "Merrix Life Sciences Launches New Range of Sterile Injectables and Nutraceuticals",
     summary: "Expanding our healthcare portfolio with innovative solutions.",
-    image: "/images/insight-launch.jpg",
+    image: "/images/news-launch.jpg",
     date: "November 2026",
     fullText:
       "Merrix Life Sciences has introduced a new line of stability-enhanced sterile formulations and targeted nutraceutical combinations developed at our New Delhi R&D hub to support hospital and specialty care partners.",
@@ -228,22 +204,22 @@ export const LATEST_INSIGHTS: InsightItem[] = [
   {
     slug: "rd-milestone",
     tag: "R&D",
-    title: "R&D Milestone",
+    title: "Merrix Life Sciences Completes Stability Studies for New Injectable and Oral Formulations",
     summary: "Achieved a key milestone in formulation development.",
-    image: "/images/insight-rd.jpg",
+    image: "/images/news-stability.jpg",
     date: "October 2026",
     fullText:
-      "Our analytical and formulation science teams successfully completed accelerated stability validation for multiple complex injectable and oral dosage platforms in alignment with ICH and WHO guidelines.",
+      "Our formulation science teams successfully completed accelerated stability validation for multiple complex injectable and oral dosage platforms in alignment with ICH and WHO guidelines.",
   },
   {
     slug: "strategic-partnership",
     tag: "Partnership",
-    title: "Strategic Partnership",
+    title: "Merrix Life Sciences Expands Distribution Partnerships to Widen Access to Medicines",
     summary: "Collaborating to enhance global healthcare access.",
-    image: "/images/insight-partnership.jpg",
+    image: "/images/news-partnership.jpg",
     date: "September 2026",
     fullText:
-      "Merrix Life Sciences continues to strengthen regional and international distribution alliances, bringing compliant pharmaceuticals and quality testing capabilities to partner networks across 60+ countries.",
+      "Merrix Life Sciences continues to strengthen regional and international distribution alliances, bringing compliant pharmaceuticals to healthcare networks in India and abroad.",
   },
 ];
 
@@ -270,13 +246,6 @@ export const QUALITY_PARTNERS = [
     image: "/images/partner-gmp.jpg",
   },
   {
-    name: "GLP COMPLIANT",
-    short: "GLP",
-    subtitle: "Good Laboratory Practice",
-    badgeType: "glp" as const,
-    image: "/images/partner-glp.jpg",
-  },
-  {
     name: "CDSCO",
     short: "CDSCO",
     subtitle: "Central Drugs Standard Control",
@@ -292,7 +261,6 @@ export interface ProductRecord {
     | "pharmaceuticals"
     | "injectables"
     | "nutraceuticals"
-    | "reagents"
     | "healthcare";
   categoryLabel: string;
   dosageForm: string;
@@ -300,6 +268,38 @@ export interface ProductRecord {
   compliance: string;
   description: string;
 }
+
+export const PRODUCT_CATEGORIES: Array<{
+  id: ProductRecord["category"];
+  label: string;
+  image: string;
+  text: string;
+}> = [
+  {
+    id: "pharmaceuticals",
+    label: "Pharmaceuticals",
+    image: "/images/category-pharmaceuticals.jpg",
+    text: "Oral medicines such as film-coated tablets and sustained release capsules, including anti-infective and gastro-protective formulations.",
+  },
+  {
+    id: "injectables",
+    label: "Injectables",
+    image: "/images/category-injectables.jpg",
+    text: "Sterile injections and infusions for hospital and critical care, including lyophilised powder for injection and ready-to-use intravenous solutions.",
+  },
+  {
+    id: "nutraceuticals",
+    label: "Nutraceuticals",
+    image: "/images/category-nutraceuticals.jpg",
+    text: "Supplements that support everyday health, such as vitamin D3 and K2 softgels and enteric-coated omega-3 softgels.",
+  },
+  {
+    id: "healthcare",
+    label: "Healthcare Products",
+    image: "/images/category-healthcare.jpg",
+    text: "Everyday essentials for hospitals and clinics, such as sterile saline and wound care packs and rapid screening kits.",
+  },
+];
 
 export const PRODUCT_CATALOG: ProductRecord[] = [
   {
@@ -331,7 +331,7 @@ export const PRODUCT_CATALOG: ProductRecord[] = [
     categoryLabel: "Injectables",
     dosageForm: "Lyophilized Powder for Injection",
     packSize: "Single Sterile Glass Vial + WFI",
-    compliance: "WHO-GMP / GLP Tested",
+    compliance: "WHO-GMP / Sterility Tested",
     description:
       "High-purity sterile injectable produced in ISO Class 5 aseptic filling zones with 100% particulate inspection.",
   },
@@ -367,28 +367,6 @@ export const PRODUCT_CATALOG: ProductRecord[] = [
     compliance: "GMP / Heavy-Metal Screened",
     description:
       "Molecularly distilled cardiovascular & cognitive wellness supplement with zero fishy aftertaste.",
-  },
-  {
-    id: "mrx-rg-01",
-    name: "MerriPure HPLC Acetonitrile",
-    category: "reagents",
-    categoryLabel: "Research Reagents",
-    dosageForm: "Ultra-Pure Gradient Solvent",
-    packSize: "2.5 L Amber Borosilicate Bottle",
-    compliance: "GLP / ACS / HPLC Grade",
-    description:
-      "Low-UV-absorbance chromatographic mobile phase reagent certified for reproducible pharmaceutical QC.",
-  },
-  {
-    id: "mrx-rg-02",
-    name: "MerriBuffer Reference Standards",
-    category: "reagents",
-    categoryLabel: "Research Reagents",
-    dosageForm: "Traceable Analytical Solutions",
-    packSize: "500 ml / 1 L Sealed Flasks",
-    compliance: "ISO/IEC 17025 Traceable",
-    description:
-      "Ready-to-use pH calibration and dissolution media buffers for analytical laboratories and R&D centers.",
   },
   {
     id: "mrx-hc-01",
@@ -432,15 +410,6 @@ export const CAREERS_LIST = [
     experience: "2–5 Years",
     summary:
       "Manage CTD dossier reviews, CDSCO filings, supplier qualification audits, and WHO-GMP documentation.",
-  },
-  {
-    title: "Analytical Method Validation Specialist (HPLC/GC)",
-    department: "Analytical Testing Services",
-    location: "Okhla Phase-1, New Delhi",
-    type: "Full-Time",
-    experience: "3–5 Years",
-    summary:
-      "Execute ICH Q2(R1) method development, validation, impurity profiling, and GLP laboratory compliance.",
   },
   {
     title: "Business Development Manager — Institutional & Export",

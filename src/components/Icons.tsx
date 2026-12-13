@@ -394,3 +394,247 @@ export function CloseIcon({ className = "w-6 h-6" }: IconProps) {
     </svg>
   );
 }
+
+export function SearchIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+    >
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-4-4" />
+    </svg>
+  );
+}
+
+export function StomachIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M9 3v4a3 3 0 0 0 3 3c1 0 1.500-.5 2-1.500.6-1.200 4.500-1 4.500 4.500 0 4-3.500 7-7.500 7-3 0-4.500-1.500-6-1.500-1 0-1.500.8-1.500 2.500" />
+      <path d="M13 3v3.500" />
+    </svg>
+  );
+}
+
+export function HeartIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M19 14c1.500-1.500 3-3.200 3-5.500A5.500 5.500 0 0 0 16.500 3c-1.800 0-3 .5-4.500 2-1.500-1.500-2.700-2-4.500-2A5.500 5.500 0 0 0 2 8.500c0 2.300 1.500 4 3 5.500l7 7Z" />
+    </svg>
+  );
+}
+
+export function BoneIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M17 10c.7-.7 1.700 0 2.500 0a2.500 2.500 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.500 2.500 0 1 0-5 0c0 .8.7 1.800 0 2.500l-7 7c-.7.7-1.700 0-2.500 0a2.500 2.500 0 0 0 0 5c.3 0 .5.2.5.5a2.500 2.500 0 1 0 5 0c0-.8-.7-1.800 0-2.500Z" />
+    </svg>
+  );
+}
+
+export function LungsIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M12 3v8m0 0-3 2m3-2 3 2" />
+      <path d="M9 8c-3 0-6 6-6 10 0 2 1 3 3 2.500s3-1.500 3-3.500Z" />
+      <path d="M15 8c3 0 6 6 6 10 0 2-1 3-3 2.500s-3-1.500-3-3.500Z" />
+    </svg>
+  );
+}
+
+export function BrainIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M12 5a3 3 0 0 0-6 .5A3 3 0 0 0 4 10a3 3 0 0 0 1 5 3.500 3.500 0 0 0 7 2Z" />
+      <path d="M12 5a3 3 0 0 1 6 .5A3 3 0 0 1 20 10a3 3 0 0 1-1 5 3.500 3.500 0 0 1-7 2" />
+    </svg>
+  );
+}
+
+export function SkinIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M3 11c3-2 6 2 9 0s6-2 9 0" />
+      <path d="M3 16c3-2 6 2 9 0s6-2 9 0M3 20h18" />
+      <path d="M9 10V5m6 5V3" />
+    </svg>
+  );
+}
+
+export function FemaleIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <circle cx="12" cy="9" r="6" />
+      <path d="M12 15v7m-3-3h6" />
+    </svg>
+  );
+}
+
+export function EyeIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7-10-7-10-7Z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  );
+}
+
+export function KidneyIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M9 3c-4 0-6 3.500-6 7.500S5 18 8 18c2.500 0 3-2 2-4-.8-1.500-.8-2.500.5-3.500C13 8.500 13 3 9 3Z" />
+      <path d="M10.500 12c3 0 4.500 3 4.500 9" />
+    </svg>
+  );
+}
+
+export function CellIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <circle cx="12" cy="12" r="7" />
+      <path d="M12 2v3m0 14v3M2 12h3m14 0h3" />
+      <circle cx="10" cy="10.500" r="1.500" />
+      <circle cx="14" cy="14" r="1" />
+    </svg>
+  );
+}
+
+export function UrinaryIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M7 3C3 3 3 11 7 11c2 0 2-2 1-3s0-2 0-3-0-2-1-2Z" />
+      <path d="M17 3c4 0 4 8 0 8-2 0-2-2-1-3s0-2 0-3 0-2 1-2Z" />
+      <path d="M8.500 9c3 2 2 5 2.500 7m4.500-7c-3 2-2 5-2.500 7" />
+      <path d="M9 16h6c0 3-1.500 4-3 4s-3-1-3-4Zm3 4v2" />
+    </svg>
+  );
+}
+
+export function KidneysIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M7.500 5C4.500 5 2 7.500 2 11.500S4 18 6.500 18c2 0 2.500-2 1.500-3.500-.6-1-.6-2 .5-3C10.500 9.500 10 5 7.500 5Z" />
+      <path d="M16.500 5c3 0 5.500 2.500 5.500 6.500S20 18 17.500 18c-2 0-2.500-2-1.500-3.500.6-1 .6-2-.5-3C13.500 9.500 14 5 16.500 5Z" />
+      <path d="M9 13c2 1 2 4 2 8m4-8c-2 1-2 4-2 8" />
+    </svg>
+  );
+}
+
+export function PillsIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect x="2" y="9" width="13" height="7" rx="3.500" transform="rotate(-35 8.500 12.500)" />
+      <path d="m6.500 9.500 4 6" />
+      <circle cx="17" cy="15" r="5" />
+      <path d="m13.500 18.500 7-7" />
+    </svg>
+  );
+}
