@@ -169,3 +169,18 @@ html:has(dialog[open]) {
     animation: merrix-drawer-in 0.25s ease-out;
   }
 }
+
+/* Admin panel: thin scrollbars without the arrow buttons. */
+html:has(.admin-root),
+.admin-root * {
+  scrollbar-width: thin;
+}
+.admin-root .admin-tabs-scroll {
+  scrollbar-width: none;
+}
+.admin-root .admin-tabs-scroll::-webkit-scrollbar {
+  display: none;
+}
+.admin-root .admin-dark-scroll {
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+}

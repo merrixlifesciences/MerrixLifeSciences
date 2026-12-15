@@ -4,21 +4,27 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { PRODUCT_CATALOG, PRODUCT_CATEGORIES } from "@/data/site";
-
-const FILTERS = [
-  { id: "all", label: "All Products" },
-  ...PRODUCT_CATEGORIES.map(({ id, label }) => ({ id: id as string, label })),
-];
+import type { ProductRecord } from "@/data/site";
+import type { CatalogCategory } from "@/lib/catalog";
 
 /** Searchable product list. The chosen category lives in the address bar. */
-export function ProductsClient() {
+export function ProductsClient({
+  products: catalog,
+  categories,
+}: {
+  products: ProductRecord[];
+  categories: CatalogCategory[];
+}) {
+  const FILTERS = [
+    { id: "all", label: "All Products" },
+    ...categories.map(({ id, label }) => ({ id, label })),
+  ];
   const requested = useSearchParams().get("category");
   const active = FILTERS.find((f) => f.id === requested)?.id ?? "all";
   const [query, setQuery] = useState("");
 
   const q = query.trim().toLowerCase();
-  const products = PRODUCT_CATALOG.filter(
+  const products = catalog.filter(
     (item) =>
       (active === "all" || item.category === active) &&
       (!q ||
@@ -68,7 +74,7 @@ export function ProductsClient() {
       </div>
 
       <p role="status" className="mt-4 text-sm text-[#486581]">
-        Showing {products.length} of {PRODUCT_CATALOG.length} products
+        Showing {products.length} of {catalog.length} products
       </p>
 
       {products.length === 0 ? (
@@ -85,8 +91,9 @@ export function ProductsClient() {
               <div className="relative aspect-[3/2] overflow-hidden bg-slate-100">
                 <Image
                   src={
-                    PRODUCT_CATEGORIES.find((c) => c.id === product.category)!
-                      .image
+                    product.image ??
+                    categories.find((c) => c.id === product.category)?.image ??
+                    "/images/products-hero.jpg"
                   }
                   alt=""
                   fill

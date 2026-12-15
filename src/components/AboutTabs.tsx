@@ -2,70 +2,11 @@
 
 import React, { useRef, useState } from "react";
 import Image from "next/image";
+import { useContent } from "./ContentProvider";
 
-const MERRIXOLOGY = [
-  {
-    title: "Humility",
-    points: [
-      "Listen before we answer",
-      "Let the work speak for itself",
-      "Put the team before the individual",
-      "Learn from every mistake",
-    ],
-  },
-  {
-    title: "Integrity",
-    points: [
-      "Do what is right, even when it is harder",
-      "Be honest and fair with everyone",
-      "Record work exactly as it was done",
-      "Speak up when something is wrong",
-    ],
-  },
-  {
-    title: "Passion",
-    points: [
-      "Remember the patient behind every pack",
-      "Own the task until it is finished",
-      "Help colleagues grow",
-      "Give our best every day",
-    ],
-  },
-  {
-    title: "Innovation",
-    points: [
-      "Look for better ways to formulate and deliver",
-      "Welcome new ideas",
-      "Question old habits",
-      "Keep raising the standard",
-    ],
-  },
-];
+const TAB_IDS = ["vision", "merrixology", "values"] as const;
 
-const VALUES = [
-  { title: "Quality", text: "Get it right the first time, in every batch." },
-  {
-    title: "Consistency",
-    text: "Deliver the same standard, order after order.",
-  },
-  {
-    title: "Innovation",
-    text: "Use new ideas and technology to meet patient needs.",
-  },
-  { title: "Trust", text: "Be open and straightforward in every dealing." },
-  {
-    title: "Reliability",
-    text: "Keep our processes disciplined and our promises kept.",
-  },
-];
-
-const TABS = [
-  { id: "vision", label: "Our Vision" },
-  { id: "merrixology", label: "Merrixology" },
-  { id: "values", label: "Values" },
-] as const;
-
-type TabId = (typeof TABS)[number]["id"];
+type TabId = (typeof TAB_IDS)[number];
 
 function Rule() {
   return <span className="mt-4 block h-0.5 w-[90px] bg-[#c9510c]" />;
@@ -96,6 +37,12 @@ function Picture({
 }
 
 export function AboutTabs() {
+  const { aboutTabs, aboutVision, aboutMerrixology, aboutValues } = useContent();
+  const TABS = [
+    { id: TAB_IDS[0], label: aboutTabs.tabVision },
+    { id: TAB_IDS[1], label: aboutTabs.tabMerrixology },
+    { id: TAB_IDS[2], label: aboutTabs.tabValues },
+  ];
   const [active, setActive] = useState<TabId>("vision");
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -152,14 +99,13 @@ export function AboutTabs() {
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-3">
           <div>
             <p className="text-xl leading-relaxed text-[#111]">
-              To be a trusted life sciences partner, making quality medicines
-              available to the patients who need them.
+              {aboutVision.text}
             </p>
             <Rule />
           </div>
           <Picture
-            src="/images/vision.jpg"
-            alt="A pharmacist handing a medicine box to an elderly woman at a pharmacy counter"
+            src={aboutVision.image}
+            alt={aboutVision.imageAlt}
             className="aspect-[3/2] lg:col-span-2"
           />
         </div>
@@ -173,13 +119,12 @@ export function AboutTabs() {
         className="pt-8"
       >
         <p className="text-base leading-relaxed text-[#111]">
-          Merrixology, a combination of Merrix and ideology, is the way we work
-          at Merrix Life Sciences.
+          {aboutMerrixology.intro}
         </p>
         <Rule />
         <div className="mt-8 grid grid-cols-1 items-center gap-10 lg:grid-cols-3">
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:col-span-2">
-            {MERRIXOLOGY.map((item) => (
+            {aboutMerrixology.items.map((item) => (
               <div key={item.title}>
                 <h3 className="text-xl text-[#b04508]">{item.title}</h3>
                 <ul className="mt-3 list-disc space-y-1.5 pl-5 text-base text-[#111]">
@@ -191,8 +136,8 @@ export function AboutTabs() {
             ))}
           </div>
           <Picture
-            src="/images/advantage-right.jpg"
-            alt="A member of the Merrix team"
+            src={aboutMerrixology.image}
+            alt={aboutMerrixology.imageAlt}
             className="aspect-[4/3]"
             position="object-[center_18%]"
           />
@@ -207,12 +152,12 @@ export function AboutTabs() {
         className="pt-8"
       >
         <p className="text-base leading-relaxed text-[#111]">
-          Our values are our promise to patients, partners and our people.
+          {aboutValues.intro}
         </p>
         <Rule />
         <div className="mt-8 grid grid-cols-1 items-center gap-10 lg:grid-cols-3">
           <dl className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:col-span-2">
-            {VALUES.map((value) => (
+            {aboutValues.items.map((value) => (
               <div key={value.title}>
                 <dt className="text-xl text-[#b04508]">{value.title}</dt>
                 <dd className="mt-3 text-base leading-relaxed text-[#111]">
@@ -222,8 +167,8 @@ export function AboutTabs() {
             ))}
           </dl>
           <Picture
-            src="/images/pharma-vials.jpg"
-            alt="Medicine vials"
+            src={aboutValues.image}
+            alt={aboutValues.imageAlt}
             className="aspect-[4/3]"
           />
         </div>

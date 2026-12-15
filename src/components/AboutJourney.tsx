@@ -2,33 +2,11 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-
-const STEPS = [
-  {
-    title: "Diversified Portfolio",
-    image: "/images/cat-nutraceuticals.jpg",
-    alt: "Tablets",
-    position: "object-center",
-    text: "Our portfolio covers pharmaceuticals, sterile injectables, nutraceuticals and healthcare products, in dosage forms such as film-coated tablets, sustained release capsules, softgels, injections and infusions.",
-  },
-  {
-    title: "Driven by Innovation",
-    image: "/images/insight-rd.jpg",
-    alt: "A scientist looking at a test tube",
-    position: "object-[75%_center]",
-    text: "Our formulation scientists work on stable, patient-friendly medicines, from pre-formulation studies and process validation to technology transfer and regulatory dossiers in CTD and ACTD formats.",
-  },
-  {
-    title: "Footprint",
-    image: "/images/story.jpg",
-    alt: "A team discussing medicine packaging in an office",
-    position: "object-center",
-    text: "From our corporate office in Okhla Phase-1, New Delhi, we work with hospitals, healthcare providers and distribution partners in India and abroad, with temperature-monitored packaging and dependable institutional supply.",
-  },
-];
+import { useContent } from "./ContentProvider";
 
 /** Three points along a line. All cards show on desktop, one at a time on mobile. */
 export function AboutJourney() {
+  const STEPS = useContent().aboutJourney.steps;
   const [active, setActive] = useState(0);
 
   return (
@@ -76,10 +54,10 @@ export function AboutJourney() {
             <div className="relative aspect-[3/2] overflow-hidden bg-slate-100">
               <Image
                 src={step.image}
-                alt={step.alt}
+                alt={step.imageAlt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 360px"
-                className={`object-cover ${step.position}`}
+                className="object-cover object-center"
               />
             </div>
             <p className="mt-4 text-base leading-relaxed text-[#333]">

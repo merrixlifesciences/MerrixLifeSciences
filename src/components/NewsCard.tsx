@@ -1,7 +1,9 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import type { InsightItem } from "@/data/site";
+import type { ContentMap } from "@/lib/content/defaults";
+
+type InsightItem = ContentMap["insights"]["items"][number];
 
 export function NewsCard({ item }: { item: InsightItem }) {
   return (

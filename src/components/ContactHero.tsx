@@ -1,24 +1,24 @@
 import Image from "next/image";
-import { COMPANY } from "@/data/site";
+import { getContent } from "@/lib/content/load";
 import { MailIcon, MapPinIcon, PhoneIcon } from "@/components/Icons";
 
-const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  COMPANY.addressLine
-)}`;
-
-const ACTIONS = [
-  { label: "Call us", href: COMPANY.phoneHref, Icon: PhoneIcon },
-  { label: "Email us", href: `mailto:${COMPANY.email}`, Icon: MailIcon },
-  { label: "Find us on Google Maps", href: MAPS_URL, Icon: MapPinIcon },
-];
 
 /** Contact page banner: photo fading into white, with orange curves. */
-export function ContactHero() {
+export async function ContactHero() {
+  const [COMPANY, hero] = await Promise.all([getContent("company"), getContent("contactHero")]);
+  const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    COMPANY.addressLine
+  )}`;
+  const ACTIONS = [
+    { label: "Call us", href: COMPANY.phoneHref, Icon: PhoneIcon },
+    { label: "Email us", href: `mailto:${COMPANY.email}`, Icon: MailIcon },
+    { label: "Find us on Google Maps", href: MAPS_URL, Icon: MapPinIcon },
+  ];
   return (
     <section className="relative overflow-hidden bg-white">
       <div className="relative h-52 sm:h-64 lg:absolute lg:inset-0 lg:h-auto">
         <Image
-          src="/images/contact-hero.jpg"
+          src={hero.image}
           alt=""
           fill
           loading="eager"
@@ -47,12 +47,10 @@ export function ContactHero() {
           <span className="h-1 w-7 rounded-r bg-[#c9510c]" />
         </span>
         <h1 className="mt-4 text-4xl font-black text-[#0f2942] sm:text-6xl">
-          Contact <span className="text-[#c9510c]">Us</span>
+          {hero.titleStart} <span className="text-[#c9510c]">{hero.titleGold}</span>
         </h1>
         <p className="mt-4 max-w-lg text-base text-[#0f2942] sm:text-lg">
-          We&rsquo;re here to listen, support and collaborate.
-          <br className="hidden sm:block" /> Get in touch with our team for any
-          queries or concerns.
+          {hero.text}
         </p>
         <ul className="mt-6 flex gap-5">
           {ACTIONS.map(({ label, href, Icon }) => (

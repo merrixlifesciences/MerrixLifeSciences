@@ -3,7 +3,8 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { COMPANY, GLOBAL_STATS, HERO_SLIDES } from "@/data/site";
+import { useContent } from "./ContentProvider";
+import type { ContentMap } from "@/lib/content/defaults";
 import { BoxIcon, MapPinIcon } from "./Icons";
 import { RayBadge } from "./RayBadge";
 
@@ -63,29 +64,31 @@ const BOX = "mx-auto w-full max-w-[1188px] px-4 sm:px-6";
 
 /** Headline, crowd graphic and a band of figures. */
 function CrowdSlide() {
+  const { hero, heroFirst } = useContent();
+  const GLOBAL_STATS = hero.stats;
   return (
     <div
       className={`${BOX} grid h-full content-center gap-x-8 gap-y-4 pb-12 pt-6 lg:grid-cols-2 lg:gap-y-6 lg:pb-14 lg:pt-10`}
     >
       <h1 className="self-end text-[clamp(30px,3.5vw,52px)] font-extrabold uppercase leading-[1.08] tracking-tight text-black">
-        <span className="block">Every dose</span>
-        <span className="block">we make carries</span>
-        <span className="block">someone’s hope.</span>
+        <span className="block">{heroFirst.line1}</span>
+        <span className="block">{heroFirst.line2}</span>
+        <span className="block">{heroFirst.line3}</span>
         <span className="mt-2 block text-[0.82em] leading-[1.15] text-[#c9510c]">
-          <span className="block">That is why we care</span>
-          <span className="block">about every detail.</span>
+          <span className="block">{heroFirst.gold1}</span>
+          <span className="block">{heroFirst.gold2}</span>
         </span>
       </h1>
 
-      <div className="relative mx-auto aspect-6/5 w-full max-w-[300px] sm:max-w-[420px] lg:max-w-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
+      <div className="relative aspect-5/4 w-full overflow-hidden rounded-2xl shadow-[0_20px_50px_-20px_rgba(15,41,66,0.5)] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
         <Image
-          src="/images/crowd-caduceus.png"
-          alt="People standing together in the shape of a medical symbol with a cross"
+          src={heroFirst.image}
+          alt={heroFirst.imageAlt}
           fill
           loading="eager"
           fetchPriority="high"
-          sizes="(max-width: 1023px) 100vw, 560px"
-          className="object-contain lg:object-right"
+          sizes="(max-width: 1023px) 100vw, 570px"
+          className="object-cover object-top"
         />
       </div>
 
@@ -115,9 +118,10 @@ function TextSlide({
   slide,
   id,
 }: {
-  slide: (typeof HERO_SLIDES)[number];
+  slide: ContentMap["hero"]["slides"][number];
   id: number;
 }) {
+  const COMPANY = useContent().company;
   return (
     <div className="relative h-full">
       <Swoosh id={id} />
@@ -137,25 +141,37 @@ function TextSlide({
             href={slide.href}
             className="mt-7 inline-flex items-center justify-center rounded-full bg-[#c9510c] px-[clamp(28px,2.6vw,42px)] py-[clamp(10px,0.9vw,14px)] text-[clamp(17px,1.9vw,30px)] text-white transition-colors hover:bg-[#a84308]"
           >
-            Know More
+            {slide.button}
           </Link>
         </div>
 
         {/* Phones show the logo under the text, wider screens at the top right. */}
         <div className="relative mb-16 flex flex-1 flex-col items-center justify-center pt-8 leading-none md:absolute md:right-6 md:top-8 md:mb-0 md:flex-none md:pt-0">
-          <Image
-            src="/images/merrix-logo.png"
-            alt=""
-            width={112}
-            height={112}
-            className="h-28 w-28 rounded-full object-cover md:h-20 md:w-20 lg:h-28 lg:w-28"
-          />
-          <span className="mt-3 text-3xl font-extrabold tracking-wide text-[#0f2942] md:text-2xl lg:text-3xl">
-            {COMPANY.shortName}
-          </span>
-          <span className="mt-1.5 text-[13px] font-semibold tracking-[0.22em] text-[#486581] md:text-[11px] lg:text-[13px]">
-            {COMPANY.subtitle}
-          </span>
+          {slide.image ? (
+            <Image
+              src={slide.image}
+              alt=""
+              width={320}
+              height={320}
+              className="h-40 w-40 rounded-2xl object-cover shadow-lg md:h-32 md:w-32 lg:h-44 lg:w-44"
+            />
+          ) : (
+            <>
+              <Image
+                src={COMPANY.logo}
+                alt=""
+                width={112}
+                height={112}
+                className="h-28 w-28 rounded-full object-cover md:h-20 md:w-20 lg:h-28 lg:w-28"
+              />
+              <span className="mt-3 text-3xl font-extrabold tracking-wide text-[#0f2942] md:text-2xl lg:text-3xl">
+                {COMPANY.shortName}
+              </span>
+              <span className="mt-1.5 text-[13px] font-semibold tracking-[0.22em] text-[#486581] md:text-[11px] lg:text-[13px]">
+                {COMPANY.subtitle}
+              </span>
+            </>
+          )}
         </div>
 
       </div>
@@ -163,9 +179,9 @@ function TextSlide({
   );
 }
 
-const SLIDE_COUNT = HERO_SLIDES.length + 1;
-
 export function HeroSlider() {
+  const HERO_SLIDES = useContent().hero.slides;
+  const SLIDE_COUNT = HERO_SLIDES.length + 1;
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -178,7 +194,7 @@ export function HeroSlider() {
       6000
     );
     return () => window.clearTimeout(timer);
-  }, [active, paused]);
+  }, [active, paused, SLIDE_COUNT]);
 
   const slides = [
     <CrowdSlide key="crowd" />,

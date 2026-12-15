@@ -4,25 +4,9 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BUSINESS_LINKS, COMPANY, CORE_SERVICES, NAV_LINKS } from "@/data/site";
+import { useContent } from "./ContentProvider";
+import { whatsappUrl } from "@/lib/content/helpers";
 import { CloseIcon, MailIcon, PhoneIcon } from "./Icons";
-
-const SECTIONS: Record<string, { label: string; href: string }[]> = {
-  "/about": [
-    { label: "About Us", href: "/about" },
-    { label: "Quality", href: "/quality" },
-    { label: "Responsibility", href: "/responsibility" },
-  ],
-  "/products": [{ label: "All Products", href: "/products" }, ...BUSINESS_LINKS],
-  "/services": [
-    { label: "All Services", href: "/services" },
-    ...CORE_SERVICES.map((s) => ({ label: s.title, href: s.href })),
-  ],
-};
-
-const WHATSAPP_URL = `https://wa.me/91${COMPANY.phone}?text=${encodeURIComponent(
-  "Hello Merrix Life Sciences, I would like to connect with your team."
-)}`;
 
 const ROW =
   "flex w-full items-center justify-between border-b border-slate-100 px-5 py-3.5 text-left text-base font-bold transition-colors";
@@ -36,6 +20,24 @@ export function MobileMenu({
   onClose: () => void;
 }) {
   const pathname = usePathname();
+  const { company: COMPANY, navigation, coreServices } = useContent();
+  const NAV_LINKS = navigation.links;
+  const SECTIONS: Record<string, { label: string; href: string }[]> = {
+    "/about": [
+      { label: "About Us", href: "/about" },
+      { label: "Quality", href: "/quality" },
+      { label: "Responsibility", href: "/responsibility" },
+    ],
+    "/products": [{ label: "All Products", href: "/products" }, ...navigation.business],
+    "/services": [
+      { label: "All Services", href: "/services" },
+      ...coreServices.items.map((s) => ({ label: s.title, href: s.href })),
+    ],
+  };
+  const WHATSAPP_URL = whatsappUrl(
+    COMPANY.phone,
+    "Hello Merrix Life Sciences, I would like to connect with your team."
+  );
   const dialog = useRef<HTMLDialogElement>(null);
   const [expanded, setExpanded] = useState<string | null>(null);
 
@@ -75,7 +77,7 @@ export function MobileMenu({
         <div className="flex h-16 shrink-0 items-center justify-between border-b-[3px] border-[#c9510c] px-5">
           <Link href="/" onClick={onClose} className="flex items-center gap-2.5">
             <Image
-              src="/images/merrix-logo.png"
+              src={COMPANY.logo}
               alt=""
               width={40}
               height={40}

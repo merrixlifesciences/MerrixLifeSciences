@@ -1,10 +1,13 @@
 import React from "react";
-import { COMPANY } from "@/data/site";
+import { getContent } from "@/lib/content/load";
+import { whatsappUrl as buildWhatsappUrl } from "@/lib/content/helpers";
 
-export function WhatsAppButton() {
-  const whatsappUrl = `https://wa.me/91${COMPANY.phone}?text=${encodeURIComponent(
+export async function WhatsAppButton() {
+  const COMPANY = await getContent("company");
+  const whatsappUrl = buildWhatsappUrl(
+    COMPANY.phone,
     "Hello Merrix Life Sciences, I would like to inquire about your products and services."
-  )}`;
+  );
 
   return (
     <a

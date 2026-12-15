@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { COMPANY } from "@/data/site";
+import { getContent } from "@/lib/content/load";
 
 const FOOTER_COLUMNS = [
   {
@@ -36,7 +36,8 @@ const FOOTER_COLUMNS = [
 
 const HEADING = "text-lg font-black uppercase text-[#ffab70]";
 
-export function Footer() {
+export async function Footer() {
+  const COMPANY = await getContent("company");
   return (
     <footer className="text-white">
       <div className="bg-[#0f2942]">

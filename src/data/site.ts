@@ -108,7 +108,7 @@ export const THERAPIES = [
   { title: "Neuropsychiatry", icon: "brain" as const, href: "/contact" },
   { title: "Cardiovascular Diseases", icon: "heart" as const, href: "/products/mrx-nu-02" },
   { title: "Gastroenterology", icon: "stomach" as const, href: "/products/mrx-ph-02" },
-  { title: "Pain and Surgery", icon: "joint" as const, href: "/contact" },
+  { title: "Pain and Surgery", icon: "bandage" as const, href: "/contact" },
   { title: "Ophthalmology", icon: "eye" as const, href: "/contact" },
   { title: "Respiratory", icon: "lungs" as const, href: "/contact" },
   { title: "Gynaecology", icon: "female" as const, href: "/contact" },
@@ -124,28 +124,28 @@ export const FIND_OUT_MORE = [
   {
     title: "Innovation",
     text: "Our formulation scientists work on stable, patient-friendly medicines, from early development to commercial scale-up.",
-    image: "/images/insight-rd.jpg",
-    imagePosition: "object-[75%_center]",
+    image: "/images/home-innovation.jpg",
+    imagePosition: "object-center",
     href: "/rd",
   },
   {
     title: "Quality",
     text: "Documented quality systems follow every batch from raw material to dispatch.",
-    image: "/images/pharma-vials.jpg",
+    image: "/images/home-quality.jpg",
     imagePosition: "object-center",
     href: "/quality",
   },
   {
     title: "Careers",
     text: "Grow with our formulation, quality, regulatory and commercial teams in New Delhi.",
-    image: "/images/advantage-right.jpg",
-    imagePosition: "object-[center_18%]",
+    image: "/images/home-careers.jpg",
+    imagePosition: "object-center",
     href: "/careers",
   },
   {
     title: "Responsibility",
     text: "We aim to put patient safety first, look after our people and use resources with care.",
-    image: "/images/insight-partnership.jpg",
+    image: "/images/home-responsibility.jpg",
     imagePosition: "object-center",
     href: "/responsibility",
   },
@@ -167,8 +167,8 @@ export const ADVANTAGE_POINTS = [
 
 export const GLOBAL_STATS = [
   {
-    value: "4",
-    label: "Product Categories",
+    value: "5+",
+    label: "Products",
     icon: "cube" as const,
   },
   {
@@ -257,20 +257,25 @@ export const QUALITY_PARTNERS = [
 export interface ProductRecord {
   id: string;
   name: string;
-  category:
-    | "pharmaceuticals"
-    | "injectables"
-    | "nutraceuticals"
-    | "healthcare";
+  /** Category address, e.g. "injectables". */
+  category: string;
   categoryLabel: string;
   dosageForm: string;
   packSize: string;
   compliance: string;
   description: string;
+  /** Main photo. Products added in the admin panel have their own. */
+  image?: string;
+  /** Pack sizes or variants, shown on the product page. */
+  sizes?: string[];
+  /** Short key points, shown on the product page. */
+  highlights?: string[];
+  /** Extra rows for the Product Details table. */
+  extraDetails?: { label: string; value: string }[];
 }
 
 export const PRODUCT_CATEGORIES: Array<{
-  id: ProductRecord["category"];
+  id: string;
   label: string;
   image: string;
   text: string;
@@ -408,8 +413,7 @@ export const CAREERS_LIST = [
     location: "Okhla Phase-1, New Delhi",
     type: "Full-Time",
     experience: "2–5 Years",
-    summary:
-      "Manage CTD dossier reviews, CDSCO filings, supplier qualification audits, and WHO-GMP documentation.",
+    summary: "",
   },
   {
     title: "Business Development Manager — Institutional & Export",

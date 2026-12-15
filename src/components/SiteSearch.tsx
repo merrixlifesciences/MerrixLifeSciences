@@ -3,7 +3,7 @@
 import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { searchSite } from "@/data/search";
+import { searchSite, type SearchEntry } from "@/data/search";
 import { CloseIcon, SearchIcon } from "./Icons";
 
 const QUICK_LINKS = [
@@ -17,15 +17,17 @@ const QUICK_LINKS = [
 export function SiteSearch({
   open,
   onOpenChange,
+  catalogEntries,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  catalogEntries: SearchEntry[];
 }) {
   const router = useRouter();
   const button = useRef<HTMLButtonElement>(null);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
-  const results = searchSite(query);
+  const results = searchSite(query, catalogEntries);
   const typed = query.trim().length > 0;
 
   const close = () => {

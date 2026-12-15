@@ -3,8 +3,9 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { COMPANY } from "@/data/site";
+import { useContent } from "./ContentProvider";
 import { MailIcon, MapPinIcon, PhoneIcon } from "@/components/Icons";
+import { submitEnquiry } from "@/app/(site)/contact/actions";
 
 const INQUIRY_TOPICS = [
   "General Inquiry",
@@ -25,15 +26,19 @@ function Required() {
 }
 
 /**
- * There is no server yet, so sending opens the visitor's email app with the
- * message filled in.
+ * Sends the message to our database, where the team reads it in the admin
+ * panel. If the database is not connected, it opens the visitor's email app
+ * with the message filled in instead.
  */
 export function ContactForm() {
+  const COMPANY = useContent().company;
   const searchParams = useSearchParams();
   const product = searchParams.get("product")?.slice(0, 120);
   const service = searchParams.get("service")?.slice(0, 120);
 
   const [mailUrl, setMailUrl] = useState("");
+  const [sending, setSending] = useState(false);
+  const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
 
   const initialMessage = product
     ? `Please share product specifications, pricing, and availability for ${product}.`
@@ -41,10 +46,32 @@ export function ContactForm() {
     ? `We would like to discuss ${service} requirements with your technical team.`
     : "";
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const data = new FormData(form);
     const value = (name: string) => String(data.get(name) ?? "").trim();
+
+    setFeedback(null);
+    setMailUrl("");
+    setSending(true);
+    let result: Awaited<ReturnType<typeof submitEnquiry>>;
+    try {
+      result = await submitEnquiry(data);
+    } catch {
+      result = { status: "error", message: "We could not send your message. Please try again or email us." };
+    }
+    setSending(false);
+
+    if (result.status === "saved") {
+      form.reset();
+      setFeedback({ ok: true, text: "Thank you! Your message has been sent. Our team will get back to you soon." });
+      return;
+    }
+    if (result.status === "error") {
+      setFeedback({ ok: false, text: result.message });
+      return;
+    }
 
     const body = [
       `Name: ${value("name")}`,
@@ -118,6 +145,13 @@ export function ContactForm() {
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6 p-6 sm:p-9">
+        {/* Bots fill this in, people never see it. */}
+        <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+          <label>
+            Website
+            <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+          </label>
+        </div>
         <fieldset>
           <legend className={LABEL}>What is your query about?</legend>
           <div className="mt-2.5 flex flex-wrap gap-2.5">
@@ -260,9 +294,10 @@ export function ContactForm() {
           </p>
           <button
             type="submit"
-            className="merrix-3d-btn shrink-0 cursor-pointer rounded-full bg-[#c9510c] px-8 py-3.5 text-base font-bold uppercase text-white hover:bg-[#a84308]"
+            disabled={sending}
+            className="merrix-3d-btn shrink-0 cursor-pointer rounded-full bg-[#c9510c] px-8 py-3.5 text-base font-bold uppercase text-white hover:bg-[#a84308] disabled:cursor-wait disabled:opacity-70"
           >
-            Send Message
+            {sending ? "Sending..." : "Send Message"}
           </button>
         </div>
 
@@ -270,6 +305,11 @@ export function ContactForm() {
           role="status"
           className="rounded-lg bg-[#fff6f0] p-4 text-base leading-relaxed text-[#333] empty:hidden"
         >
+          {feedback && (
+            <span className={feedback.ok ? "text-emerald-800" : "text-red-700"}>
+              {feedback.text}
+            </span>
+          )}
           {mailUrl && (
             <>
               Your email app should now be open with the message filled in. Please

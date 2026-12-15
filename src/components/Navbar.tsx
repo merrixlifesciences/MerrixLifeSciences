@@ -1,30 +1,32 @@
 "use client";
 
-import React, { useCallback, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { BUSINESS_LINKS, COMPANY, CORE_SERVICES, NAV_LINKS } from "@/data/site";
+import { useContent } from "./ContentProvider";
 import { MenuIcon } from "./Icons";
 import { MobileMenu } from "./MobileMenu";
 import { SiteSearch } from "./SiteSearch";
+import type { SearchEntry } from "@/data/search";
 
-// Dropdown entries, keyed by the nav link they hang from.
-const SUBMENUS: Record<string, { label: string; href: string }[]> = {
-  "/about": [
-    { label: "About Us", href: "/about" },
-    { label: "Quality", href: "/quality" },
-    { label: "Responsibility", href: "/responsibility" },
-  ],
-  "/products": BUSINESS_LINKS,
-  "/services": CORE_SERVICES.map((s) => ({ label: s.title, href: s.href })),
-};
-
-export function Navbar() {
+export function Navbar({ catalogEntries }: { catalogEntries: SearchEntry[] }) {
   const pathname = usePathname();
+  const { company: COMPANY, navigation, coreServices } = useContent();
+  const NAV_LINKS = navigation.links;
+  // Dropdown entries, keyed by the nav link they hang from.
+  const SUBMENUS: Record<string, { label: string; href: string }[]> = {
+    "/about": [
+      { label: "About Us", href: "/about" },
+      { label: "Quality", href: "/quality" },
+      { label: "Responsibility", href: "/responsibility" },
+    ],
+    "/products": navigation.business,
+    "/services": coreServices.items.map((s) => ({ label: s.title, href: s.href })),
+  };
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const closeMenu = useCallback(() => setMobileOpen(false), []);
+  const closeMenu = () => setMobileOpen(false);
   // The logo goes home, so the desktop bar does not repeat it.
   const desktopLinks = NAV_LINKS.filter((item) => item.href !== "/");
 
@@ -40,7 +42,7 @@ export function Navbar() {
           }}
         >
           <Image
-            src="/images/merrix-logo.png"
+            src={COMPANY.logo}
             alt=""
             width={44}
             height={44}
@@ -112,6 +114,7 @@ export function Navbar() {
           </nav>
 
           <SiteSearch
+            catalogEntries={catalogEntries}
             open={searchOpen}
             onOpenChange={(open) => {
               setSearchOpen(open);

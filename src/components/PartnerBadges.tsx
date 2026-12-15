@@ -1,8 +1,9 @@
 import React from "react";
 import Image from "next/image";
-import { QUALITY_PARTNERS } from "@/data/site";
+import { getContent } from "@/lib/content/load";
 
-export function PartnerBadges() {
+export async function PartnerBadges() {
+  const { items: QUALITY_PARTNERS } = await getContent("partners");
   // The animation scrolls by half the track, so each half must be wider than the screen.
   const half = [...QUALITY_PARTNERS, ...QUALITY_PARTNERS];
   const marqueeItems = [...half, ...half];

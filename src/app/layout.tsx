@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Lato } from "next/font/google";
 import "./globals.css";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { COMPANY } from "@/data/site";
 
 // Lato is the typeface sunpharma.com uses. Next serves it from our own domain.
@@ -38,10 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
     >
       <body className="min-h-full flex flex-col overflow-x-clip bg-white text-[#102a43]">
-        <Navbar />
-        <main className="flex-1 overflow-x-clip">{children}</main>
-        <Footer />
-        <WhatsAppButton />
+        {children}
       </body>
     </html>
   );

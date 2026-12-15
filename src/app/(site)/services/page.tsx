@@ -1,0 +1,87 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { getContent } from "@/lib/content/load";
+import { PhotoHero } from "@/components/PhotoHero";
+
+export const metadata: Metadata = {
+  title: "Services",
+  description:
+    "Merrix Life Sciences services: product development, regulatory support, distribution and market access, and technical consulting.",
+};
+
+export default async function ServicesPage() {
+  const [COMPANY, hero, intro, { items: SERVICES }, foot] = await Promise.all([
+    getContent("company"),
+    getContent("servicesHero"),
+    getContent("servicesIntro"),
+    getContent("servicesList"),
+    getContent("servicesFooter"),
+  ]);
+  return (
+    <>
+      <PhotoHero
+        title={hero.title}
+        image={hero.image}
+        imagePosition="object-[90%_top] lg:object-[right_top]"
+        panelClassName="lg:w-[38%] xl:w-[45%]"
+      />
+
+      <section className="bg-white py-12 text-base leading-relaxed text-[#111] lg:py-16">
+        <div className="mx-auto max-w-[1188px] px-4 sm:px-6">
+          <p>{intro.intro}</p>
+          <p className="mt-6">{intro.listLead}</p>
+          {SERVICES.map((service, index) => (
+            <div
+              key={service.id}
+              id={service.id}
+              className="mt-10 grid items-center gap-8 lg:grid-cols-2 lg:gap-12"
+            >
+              <div>
+                <h2 className="text-xl font-bold text-[#c9510c]">
+                  {service.title}
+                </h2>
+                <ul className="mt-3 list-disc space-y-1.5 pl-5">
+                  {service.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+                <Link
+                  href={`/contact?service=${encodeURIComponent(service.title)}`}
+                  className="mt-3 inline-block text-base text-[#b04508] underline"
+                >
+                  {intro.enquirePrefix} {service.title}
+                </Link>
+              </div>
+              <div
+                className={`relative aspect-4/3 overflow-hidden rounded-xl bg-slate-100 ${
+                  index % 2 ? "lg:order-first" : ""
+                }`}
+              >
+                <Image
+                  src={service.image}
+                  alt={service.imageAlt}
+                  fill
+                  sizes="(max-width: 1023px) 100vw, 570px"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          ))}
+
+          <p className="mt-12">
+            {foot.queryLead}{" "}
+            <a
+              href={`mailto:${COMPANY.email}`}
+              className="break-words text-[#b04508] underline"
+            >
+              {COMPANY.email}
+            </a>{" "}
+            {foot.querySuffix}
+          </p>
+          <p className="mt-6">{foot.closing}</p>
+        </div>
+      </section>
+    </>
+  );
+}

@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { CAREERS_LIST, COMPANY } from "@/data/site";
+import { useContent } from "./ContentProvider";
 import { Modal } from "./Modal";
 import { CloseIcon } from "./Icons";
 
@@ -23,6 +23,7 @@ function Required() {
  * details filled in. The CV has to be attached there.
  */
 function ApplicationForm({ role }: { role: string }) {
+  const COMPANY = useContent().company;
   const [mailUrl, setMailUrl] = useState("");
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -157,6 +158,8 @@ function ApplicationForm({ role }: { role: string }) {
 
 /** Current openings, with the application form in a dialog. */
 export function CareersClient() {
+  const { company: COMPANY, careers } = useContent();
+  const CAREERS_LIST = careers.jobs;
   const [applyingFor, setApplyingFor] = useState<string | null>(null);
 
   return (
@@ -184,9 +187,11 @@ export function CareersClient() {
                   {role.department} · {role.location} · {role.type} ·{" "}
                   {role.experience}
                 </p>
-                <p className="mt-2 max-w-3xl text-base leading-relaxed">
-                  {role.summary}
-                </p>
+                {role.summary && (
+                  <p className="mt-2 max-w-3xl text-base leading-relaxed">
+                    {role.summary}
+                  </p>
+                )}
               </div>
               <button
                 type="button"

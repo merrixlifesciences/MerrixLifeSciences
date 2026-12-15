@@ -17,6 +17,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  images: {
+    // Product photos are stored on ImageKit.
+    remotePatterns: [{ protocol: "https", hostname: "ik.imagekit.io" }],
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

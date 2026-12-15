@@ -1,9 +1,5 @@
-import {
-  CORE_SERVICES,
-  LATEST_INSIGHTS,
-  PRODUCT_CATALOG,
-  PRODUCT_CATEGORIES,
-} from "@/data/site";
+import type { ProductRecord } from "@/data/site";
+import type { ContentMap } from "@/lib/content/defaults";
 
 export interface SearchEntry {
   title: string;
@@ -31,30 +27,6 @@ const PAGES: Array<[title: string, href: string, keywords: string]> = [
 ];
 
 const INDEX: SearchEntry[] = [
-  ...PRODUCT_CATALOG.map(
-    (product): SearchEntry => ({
-      title: product.name,
-      href: `/products/${product.id}`,
-      group: "Product",
-      keywords: `${product.id} ${product.categoryLabel} ${product.dosageForm} ${product.description}`,
-    })
-  ),
-  ...PRODUCT_CATEGORIES.map(
-    (category): SearchEntry => ({
-      title: category.label,
-      href: `/products?category=${category.id}#catalog`,
-      group: "Category",
-      keywords: category.text,
-    })
-  ),
-  ...CORE_SERVICES.map(
-    (service): SearchEntry => ({
-      title: service.title,
-      href: service.href,
-      group: "Service",
-      keywords: service.description,
-    })
-  ),
   ...PAGES.map(
     ([title, href, keywords]): SearchEntry => ({
       title,
@@ -63,22 +35,69 @@ const INDEX: SearchEntry[] = [
       keywords,
     })
   ),
-  ...LATEST_INSIGHTS.map(
-    (news): SearchEntry => ({
-      title: news.title,
-      href: `/news/${news.slug}`,
-      group: "News",
-      keywords: `${news.tag} ${news.summary}`,
-    })
-  ),
 ];
 
+/** Search entries for the products, categories, services and news currently on the website. */
+export function catalogSearchEntries(
+  products: ProductRecord[],
+  categories: { id: string; label: string; text: string }[],
+  content: Pick<ContentMap, "coreServices" | "insights">
+): SearchEntry[] {
+  return [
+    ...content.coreServices.items.map(
+      (service): SearchEntry => ({
+        title: service.title,
+        href: service.href,
+        group: "Service",
+        keywords: service.description,
+      })
+    ),
+    ...content.insights.items.map(
+      (news): SearchEntry => ({
+        title: news.title,
+        href: `/news/${news.slug}`,
+        group: "News",
+        keywords: `${news.tag} ${news.summary}`,
+      })
+    ),
+    ...products.map(
+      (product): SearchEntry => ({
+        title: product.name,
+        href: `/products/${product.id}`,
+        group: "Product",
+        keywords: [
+          product.id,
+          product.categoryLabel,
+          product.dosageForm,
+          product.packSize,
+          product.description,
+          ...(product.sizes ?? []),
+          ...(product.highlights ?? []),
+          ...(product.extraDetails ?? []).map((d) => `${d.label} ${d.value}`),
+        ].join(" "),
+      })
+    ),
+    ...categories.map(
+      (category): SearchEntry => ({
+        title: category.label,
+        href: `/products?category=${category.id}#catalog`,
+        group: "Category",
+        keywords: category.text,
+      })
+    ),
+  ];
+}
+
 /** Entries holding every typed word; matches in the title come first. */
-export function searchSite(query: string, limit = 8): SearchEntry[] {
+export function searchSite(
+  query: string,
+  catalogEntries: SearchEntry[] = [],
+  limit = 8
+): SearchEntry[] {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   if (!words.length) return [];
 
-  return INDEX.map((entry) => {
+  return [...catalogEntries, ...INDEX].map((entry) => {
     const title = entry.title.toLowerCase();
     const all = `${title} ${entry.group} ${entry.keywords}`.toLowerCase();
     if (!words.every((word) => all.includes(word))) return null;
