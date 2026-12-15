@@ -12,10 +12,8 @@ import { sectionsOfPage } from "@/lib/content/sections";
 const BANNER_BTN =
   "inline-flex items-center gap-2 rounded-xl border border-[#ffb27a] bg-[#0b2036]/60 px-5 py-3 text-base font-semibold text-white transition hover:bg-[#ffb27a]/15";
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  return { title: getPage(slug)?.label ?? "Website pages" };
-}
+// A fixed title: a title built from the address would block prerendering and break the build.
+export const metadata = { title: "Website page" };
 
 export default async function PageSectionsScreen({
   params,

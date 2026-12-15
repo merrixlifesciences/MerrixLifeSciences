@@ -7,10 +7,8 @@ import { BTN_SOFT, PageHeader } from "@/components/admin/ui";
 import { isContentKey, mergeContent } from "@/lib/content/defaults";
 import { getSection } from "@/lib/content/sections";
 
-export async function generateMetadata({ params }: { params: Promise<{ key: string }> }) {
-  const { key } = await params;
-  return { title: getSection(key)?.label ?? "Website content" };
-}
+// A fixed title: a title built from the address would block prerendering and break the build.
+export const metadata = { title: "Website content" };
 
 export default async function ContentEditPage({ params }: { params: Promise<{ key: string }> }) {
   const { supabase } = await requireAdmin();
