@@ -14,7 +14,7 @@ const PAGES: Array<[title: string, href: string, keywords: string]> = [
   ["Products", "/products", "medicines portfolio catalogue catalog"],
   ["Services", "/services", "what we offer"],
   ["R&D and Innovation", "/rd", "research development formulation technology"],
-  ["Quality", "/quality", "gmp iso who cdsco batch traceability stability"],
+  ["Quality", "/quality", "gmp iso who batch traceability stability"],
   ["Responsibility", "/responsibility", "environment governance patient safety esg"],
   ["Careers", "/careers", "jobs openings hiring vacancy apply resume"],
   [

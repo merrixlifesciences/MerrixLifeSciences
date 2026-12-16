@@ -47,6 +47,7 @@ function StorySection({
   imageAlt,
   imagePosition = "object-center",
   outline = false,
+  dark = false,
   className,
 }: {
   title: string;
@@ -57,15 +58,17 @@ function StorySection({
   imageAlt: string;
   imagePosition?: string;
   outline?: boolean;
+  /** White text, for a dark background. */
+  dark?: boolean;
   className: string;
 }) {
   return (
     <section className={`py-16 lg:py-24 ${className}`}>
       <div className="mx-auto grid max-w-[1188px] grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
         <div>
-          <h2 className={HEADING}>{title}</h2>
+          <h2 className={dark ? `${HEADING} text-white!` : HEADING}>{title}</h2>
           <span className="mt-4 block h-px w-[70px] bg-[#c9510c]" />
-          <p className="mt-6 text-base leading-relaxed text-[#222]">{text}</p>
+          <p className={`mt-6 text-base leading-relaxed ${dark ? "text-slate-200" : "text-[#222]"}`}>{text}</p>
           <Link
             href={href}
             className={`mt-7 ${outline ? BUTTON_OUTLINE : BUTTON}`}
@@ -125,7 +128,8 @@ export default async function HomePage() {
         cta={purpose.button}
         image={purpose.image}
         imageAlt={purpose.imageAlt}
-        className="bg-gradient-to-r from-[#f6c3a0] via-white to-[#fbdcc6]"
+        dark
+        className="bg-gradient-to-br from-[#0a1d31] via-[#0f2942] to-[#1d4a73]"
       />
 
       {/* 5. THERAPIES */}

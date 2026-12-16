@@ -2,7 +2,7 @@ export const COMPANY = {
   name: "Merrix Life Sciences",
   shortName: "MERRIX",
   subtitle: "LIFE SCIENCES",
-  phone: "8755264338",
+  phone: "08755264338",
   phoneHref: "tel:+918755264338",
   email: "info@merrixlifesciences.com",
   addressLine:
@@ -35,7 +35,7 @@ export const HERO_TRUST_ITEMS = [
   },
   {
     title: "Regulatory Compliance",
-    subtitle: "WHO-GMP, ISO & CDSCO aligned",
+    subtitle: "WHO-GMP & ISO aligned",
     icon: "shield" as const,
   },
   {
@@ -61,7 +61,7 @@ export const CORE_SERVICES = [
   {
     title: "Regulatory Support",
     description:
-      "End-to-end CTD/ACTD documentation, CDSCO submissions, and international compliance advisory.",
+      "End-to-end CTD/ACTD documentation, regulatory submissions and compliance advisory.",
     icon: "cog-shield" as const,
     href: "/services#regulatory-support",
   },
@@ -215,11 +215,11 @@ export const LATEST_INSIGHTS: InsightItem[] = [
     slug: "strategic-partnership",
     tag: "Partnership",
     title: "Merrix Life Sciences Expands Distribution Partnerships to Widen Access to Medicines",
-    summary: "Collaborating to enhance global healthcare access.",
+    summary: "Collaborating to widen healthcare access across India.",
     image: "/images/news-partnership.jpg",
     date: "September 2026",
     fullText:
-      "Merrix Life Sciences continues to strengthen regional and international distribution alliances, bringing compliant pharmaceuticals to healthcare networks in India and abroad.",
+      "Merrix Life Sciences continues to strengthen its distribution alliances, bringing compliant pharmaceuticals to healthcare networks across India.",
   },
 ];
 
@@ -244,13 +244,6 @@ export const QUALITY_PARTNERS = [
     subtitle: "Good Manufacturing Practice",
     badgeType: "gmp" as const,
     image: "/images/partner-gmp.jpg",
-  },
-  {
-    name: "CDSCO",
-    short: "CDSCO",
-    subtitle: "Central Drugs Standard Control",
-    badgeType: "cdsco" as const,
-    image: "/images/partner-cdsco.jpg",
   },
 ];
 
@@ -325,7 +318,7 @@ export const PRODUCT_CATALOG: ProductRecord[] = [
     categoryLabel: "Pharmaceuticals",
     dosageForm: "Sustained Release Capsules",
     packSize: "10 x 10 Strip Pack",
-    compliance: "WHO-GMP / CDSCO",
+    compliance: "WHO-GMP",
     description:
       "Dual-release gastro-protective formulation engineered for predictable bioavailability and patient adherence.",
   },
@@ -380,7 +373,7 @@ export const PRODUCT_CATALOG: ProductRecord[] = [
     categoryLabel: "Healthcare Products",
     dosageForm: "Sterile Topical & Irrigation Pack",
     packSize: "100 ml / 500 ml Sterile Pack",
-    compliance: "ISO 13485 / CDSCO",
+    compliance: "ISO 13485",
     description:
       "Clinical-grade hospital hygiene and post-procedural care essentials built for everyday clinical reliability.",
   },
@@ -391,7 +384,7 @@ export const PRODUCT_CATALOG: ProductRecord[] = [
     categoryLabel: "Healthcare Products",
     dosageForm: "Point-of-Care Diagnostic Pack",
     packSize: "25 Tests / Box",
-    compliance: "CDSCO Approved / CE Marked",
+    compliance: "CE Marked",
     description:
       "High-sensitivity rapid screening kits designed for clinics, diagnostic centers, and hospital triage.",
   },
@@ -422,6 +415,6 @@ export const CAREERS_LIST = [
     type: "Full-Time",
     experience: "4–8 Years",
     summary:
-      "Expand hospital institutional accounts and international B2B pharma distribution partnerships.",
+      "Expand hospital institutional accounts and B2B pharma distribution partnerships across India.",
   },
 ];

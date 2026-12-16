@@ -79,9 +79,8 @@ export async function Footer() {
         </div>
       </div>
 
-      {/* Extra right padding on small screens keeps text clear of the WhatsApp button. */}
       <div className="bg-black">
-        <div className="mx-auto flex max-w-[1188px] flex-wrap items-center gap-x-6 gap-y-2 px-4 py-5 pr-20 text-sm sm:px-6">
+        <div className="mx-auto flex max-w-[1188px] flex-wrap items-center gap-x-6 gap-y-2 px-4 py-5 text-sm sm:px-6">
           <p>{COMPANY.copyright}</p>
           <p className="flex gap-2">
             <Link href="/privacy-policy" className="hover:underline">

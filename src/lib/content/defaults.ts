@@ -32,6 +32,11 @@ export const DEFAULTS = {
   hero: {
     slides: HERO_SLIDES.map((slide) => ({ ...slide, button: "Know More", image: "" })),
     stats: GLOBAL_STATS,
+    cards: [
+      { title: "Our Products", text: "Explore our range", href: "/products", icon: "box" },
+      { title: "Partner With Us", text: "Distribution enquiries", href: "/contact", icon: "handshake" },
+      { title: "Quality", text: "Documented standards", href: "/quality", icon: "shield" },
+    ],
   },
   coreServices: { items: CORE_SERVICES },
   therapies: { items: THERAPIES },

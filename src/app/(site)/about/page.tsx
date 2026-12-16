@@ -46,7 +46,7 @@ export default async function AboutPage() {
             </h1>
           </div>
 
-          <div className="relative mt-4 aspect-[5/4] w-full lg:absolute lg:right-[3vw] lg:top-3 lg:mt-0 lg:w-[48vw] lg:max-w-[860px]">
+          <div className="relative mt-4 aspect-[5/4] w-full lg:absolute lg:bottom-0 lg:right-[3vw] lg:mt-0 lg:w-[48vw] lg:max-w-[860px]">
             <Image
               src={hero.image}
               alt={hero.imageAlt}
@@ -58,19 +58,24 @@ export default async function AboutPage() {
             />
           </div>
 
-          <dl className="relative z-10 mb-10 mt-4 flex flex-col gap-3 self-start rounded-r-full bg-[#c9510c] py-4 pl-5 pr-14 text-white sm:flex-row sm:gap-[4vw] sm:pl-[4.7vw] lg:mt-auto lg:py-3 lg:pl-[8vw] lg:pr-[6vw]">
+          <dl className="relative z-10 mx-5 mb-10 -mt-6 grid grid-cols-2 gap-3 sm:mx-[4.7vw] sm:flex sm:gap-5 sm:self-start lg:ml-[8vw] lg:mr-0 lg:mt-auto">
             {GLOBAL_STATS.map((stat) => (
-              <div key={stat.label} className="flex items-center gap-3">
-                <RayBadge className="h-14 w-14 lg:h-[4.2vw] lg:max-h-[72px] lg:w-[4.2vw] lg:max-w-[72px]">
+              <div
+                key={stat.label}
+                className="flex min-w-0 flex-col items-start gap-3 rounded-2xl border border-slate-200 border-b-4 border-b-[#c9510c] bg-white p-4 shadow-[0_22px_44px_-24px_rgba(15,41,66,0.45)] transition hover:-translate-y-1 sm:flex-row sm:items-center sm:gap-4 sm:py-5 sm:pl-5 sm:pr-9"
+              >
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#16395c] to-[#0b2036] text-[#ffb27a] lg:h-16 lg:w-16">
                   {stat.icon === "pin" ? (
-                    <MapPinIcon className="h-6 w-6" />
+                    <MapPinIcon className="h-6 w-6 lg:h-7 lg:w-7" />
                   ) : (
-                    <BoxIcon className="h-6 w-6" />
+                    <BoxIcon className="h-6 w-6 lg:h-7 lg:w-7" />
                   )}
-                </RayBadge>
-                <div className="flex flex-col-reverse font-extrabold uppercase leading-tight">
-                  <dt className="text-[clamp(13px,1.2vw,22px)]">{stat.label}</dt>
-                  <dd className="text-[clamp(20px,1.9vw,34px)]">{stat.value}</dd>
+                </span>
+                <div className="flex min-w-0 flex-col-reverse leading-tight">
+                  <dt className="mt-1 text-xs font-bold uppercase tracking-[0.18em] text-[#486581] lg:text-sm">
+                    {stat.label}
+                  </dt>
+                  <dd className="text-[clamp(20px,2.2vw,38px)] font-extrabold uppercase text-[#0f2942]">{stat.value}</dd>
                 </div>
               </div>
             ))}

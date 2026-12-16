@@ -70,7 +70,7 @@ export const SECTIONS: SectionDef[] = [
     key: "company",
     page: "site",
     label: "Company and contact details",
-    help: "Name, phone, email and address. Shown in the header, footer, Contact page and WhatsApp button.",
+    help: "Name, phone, email and address. Shown in the header, footer, Contact page and WhatsApp links.",
     view: "/contact",
     fields: [
       image("logo", "Logo", "Round logo shown in the menu, the mobile menu and on the home banner. Square picture works best, for example 400 x 400."),
@@ -100,8 +100,8 @@ export const SECTIONS: SectionDef[] = [
   {
     key: "hero",
     page: "home",
-    label: "Banner: text slides and figures",
-    help: "The slides after the first one, and the orange figures under the banner.",
+    label: "Banner: text slides, cards and figures",
+    help: "The slides after the first one, the three cards at their bottom, and the figures under the first photo.",
     view: "/",
     fields: [
       list("slides", "Slides", "slide", "title", [
@@ -116,6 +116,12 @@ export const SECTIONS: SectionDef[] = [
         text("value", "Value"),
         text("label", "Label"),
         select("icon", "Icon", ["cube", "pin"]),
+      ]),
+      list("cards", "Cards at the bottom of the text slides", "card", "title", [
+        text("title", "Title"),
+        text("text", "Short line"),
+        link("href", "Card opens"),
+        select("icon", "Icon", ["box", "handshake", "shield", "bulb", "users", "truck", "heart", "pills", "phone", "mail", "pin"]),
       ]),
     ],
   },
@@ -201,7 +207,7 @@ export const SECTIONS: SectionDef[] = [
     key: "partners",
     page: "quality",
     label: "Quality badges",
-    help: "The WHO / ISO / GMP / CDSCO badges. Use only certificates the company really holds.",
+    help: "The WHO / ISO / GMP badges. Use only certificates the company really holds.",
     view: "/quality",
     fields: [
       list("items", "Badges", "badge", "name", [

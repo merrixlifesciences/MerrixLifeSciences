@@ -3,11 +3,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getContent } from "@/lib/content/load";
-import { whatsappUrl as buildWhatsappUrl } from "@/lib/content/helpers";
 import { ContactForm } from "@/components/ContactForm";
 import { PartnerBadges } from "@/components/PartnerBadges";
 import { ContactHero } from "@/components/ContactHero";
-import { ClipboardCheckIcon } from "@/components/Icons";
+import { ClipboardCheckIcon, PhoneIcon } from "@/components/Icons";
 
 export async function generateMetadata(): Promise<Metadata> {
   const COMPANY = await getContent("company");
@@ -124,11 +123,6 @@ export default async function ContactPage() {
   const REPORTS = buildReports(mailto, reports);
   const ADVERSE_EVENT_MAIL = adverseEventMail(mailto);
   const QUALITY_COMPLAINT_MAIL = qualityComplaintMail(mailto);
-  const whatsappUrl = buildWhatsappUrl(
-    COMPANY.phone,
-    "Hello Merrix Life Sciences, I would like to connect with your team."
-  );
-
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     "DLF Prime Tower Okhla Phase 1 New Delhi 110020"
   )}`;
@@ -218,11 +212,14 @@ export default async function ContactPage() {
               {COMPANY.addressFormatted.map((line) => (
                 <p key={line}>{line}</p>
               ))}
-              <p>
-                Tel:{" "}
-                <a href={COMPANY.phoneHref} className={TEXT_LINK}>
-                  {COMPANY.phone}
-                </a>
+              <p className="flex items-center gap-2">
+                <PhoneIcon className="h-4 w-4 shrink-0 text-[#c9510c]" />
+                <span>
+                  Tel:{" "}
+                  <a href={COMPANY.phoneHref} className={TEXT_LINK}>
+                    {COMPANY.phone}
+                  </a>
+                </span>
               </p>
               <p>
                 Email:{" "}
@@ -231,12 +228,9 @@ export default async function ContactPage() {
                 </a>
               </p>
               <p>{office.hours}</p>
-              <p className="flex gap-4 pt-1">
+              <p className="pt-1">
                 <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className={TEXT_LINK}>
                   {office.mapLabel}
-                </a>
-                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={TEXT_LINK}>
-                  {office.whatsappLabel}
                 </a>
               </p>
             </address>

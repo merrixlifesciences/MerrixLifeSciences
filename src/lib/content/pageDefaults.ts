@@ -26,7 +26,7 @@ export const PAGE_DEFAULTS = {
   },
   homeStory: {
     title: "The Merrix Story",
-    text: "Merrix Life Sciences is a pharmaceutical company based in Okhla Phase-1, New Delhi, serving the needs of patients and customers in India. We are building a portfolio across women’s health, gastroenterology, nephrology, cardiology, urology, dermatology, pain and surgical care, liver care and nutraceuticals, so that physicians and patients can rely on high-quality medicines.",
+    text: "Discover the inspiring growth story of Merrix – from humble beginnings in 2026, with just 2 employees and 5 gastroenterology products, to becoming an Indian pharmaceutical company, selling our products across India.",
     button: "About Merrix",
     href: "/about",
     image: "/images/story.jpg",
@@ -44,12 +44,12 @@ export const PAGE_DEFAULTS = {
     title: "Serving patients with medicines they can trust",
     goldLine1: "With a promise of care,",
     goldLine2: "every day.",
-    image: "/images/about-globe.png",
-    imageAlt: "People standing together in the shape of a globe",
+    image: "/images/about-family.jpg",
+    imageAlt: "A smiling doctor with a family: grandfather, mother and young daughter",
   },
   aboutIntro: {
     title: "About Us",
-    text: "Merrix Life Sciences is a pharmaceutical company based in Okhla Phase-1, New Delhi. Our portfolio covers pharmaceuticals, sterile injectables, nutraceuticals and healthcare products. We work with healthcare providers and distribution partners in India and abroad, with documented quality systems aligned to WHO, ISO, GMP and CDSCO guidelines.",
+    text: "Merrix Life Sciences is a pharmaceutical company based in Okhla Phase-1, New Delhi. Our portfolio covers pharmaceuticals, sterile injectables, nutraceuticals and healthcare products. We work with healthcare providers and distribution partners across India, with documented quality systems aligned to WHO, ISO and GMP guidelines.",
     highlights: ["5+ Products", "Built on Trust", "100% Batch Traceability", "Headquartered in New Delhi"],
   },
   aboutTabs: {
@@ -89,7 +89,7 @@ export const PAGE_DEFAULTS = {
     steps: [
       { title: "Diversified Portfolio", text: "Our portfolio covers pharmaceuticals, sterile injectables, nutraceuticals and healthcare products, in dosage forms such as film-coated tablets, sustained release capsules, softgels, injections and infusions.", image: "/images/cat-nutraceuticals.jpg", imageAlt: "Tablets" },
       { title: "Driven by Innovation", text: "Our formulation scientists work on stable, patient-friendly medicines, from pre-formulation studies and process validation to technology transfer and regulatory dossiers in CTD and ACTD formats.", image: "/images/insight-rd.jpg", imageAlt: "A scientist looking at a test tube" },
-      { title: "Footprint", text: "From our corporate office in Okhla Phase-1, New Delhi, we work with hospitals, healthcare providers and distribution partners in India and abroad, with temperature-monitored packaging and dependable institutional supply.", image: "/images/story.jpg", imageAlt: "A team discussing medicine packaging in an office" },
+      { title: "Footprint", text: "From our corporate office in Okhla Phase-1, New Delhi, we work with hospitals, healthcare providers and distribution partners across India, with temperature-monitored packaging and dependable institutional supply.", image: "/images/story.jpg", imageAlt: "A team discussing medicine packaging in an office" },
     ],
   },
   aboutConduct: {
@@ -111,7 +111,7 @@ export const PAGE_DEFAULTS = {
   },
   qualitySystem: {
     title: "Quality Management System",
-    text: "Our documented quality system covers formulation development, technology transfer, batch release and supply. It is aligned with WHO, ISO, GMP and CDSCO guidelines, so that medicines stay consistent from one batch to the next.",
+    text: "Our documented quality system covers formulation development, technology transfer, batch release and supply. It is aligned with WHO, ISO and GMP guidelines, so that medicines stay consistent from one batch to the next.",
     image: "/images/quality-system.jpg",
     imageAlt: "Hands checking a tablet blister strip against a printed checklist",
   },
@@ -180,7 +180,7 @@ export const PAGE_DEFAULTS = {
   servicesList: {
     items: [
       { id: "product-development", title: "Product Development", image: "/images/service-development.jpg", imageAlt: "A team discussing medicine packaging designs at a table", points: ["Dosage form design and optimisation for oral solids, liquids and sterile injectables", "Pre-formulation and excipient compatibility studies", "Real-time and accelerated stability studies as per ICH guidelines", "Pilot scale-up, technology transfer and commercial batch validation"] },
-      { id: "regulatory-support", title: "Regulatory Support", image: "/images/service-regulatory.jpg", imageAlt: "A woman reviewing a thick document file at her desk", points: ["CTD and ACTD dossier compilation and review", "CDSCO and state licensing documentation", "Post-approval variations and pharmacovigilance support"] },
+      { id: "regulatory-support", title: "Regulatory Support", image: "/images/service-regulatory.jpg", imageAlt: "A woman reviewing a thick document file at her desk", points: ["CTD and ACTD dossier compilation and review", "Central and state licensing documentation", "Post-approval variations and pharmacovigilance support"] },
       { id: "distribution", title: "Distribution & Market Access", image: "/images/service-distribution.jpg", imageAlt: "A worker loading medicine cartons into a refrigerated delivery van", points: ["Supply to hospitals, institutions and distributors", "Temperature-monitored storage, logistics and dispatch", "Tender fulfilment", "Export documentation and customs compliance"] },
       { id: "consulting", title: "Technical Consulting", image: "/images/service-consulting.jpg", imageAlt: "A senior consultant guiding a colleague on a medicine packing floor", points: ["Mock regulatory inspections and gap remediation", "Quality system procedures (SOPs) and staff training", "Root-cause analysis and corrective action support", "GMP readiness assessments"] },
     ],
@@ -259,7 +259,6 @@ export const PAGE_DEFAULTS = {
     title: "Corporate Office",
     hours: "Mon – Sat, 9:30 AM – 6:30 PM",
     mapLabel: "View on map",
-    whatsappLabel: "Chat on WhatsApp",
     image: "/images/story.jpg",
     imageAlt: "A team discussing medicine packaging in an office",
   },
