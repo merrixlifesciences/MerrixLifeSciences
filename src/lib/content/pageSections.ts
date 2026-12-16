@@ -459,6 +459,7 @@ export const PAGE_SECTIONS: SectionDef[] = [
       text("title", "Heading"),
       text("hours", "Opening hours"),
       text("mapLabel", "Map link label"),
+      text("mapAddress", "Address the map opens", "Leave empty to use the company address."),
       image("image", "Photo", "Best size: 16:10, for example 1600 x 1000."),
       text("imageAlt", "Photo description"),
     ],

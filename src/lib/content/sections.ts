@@ -1,5 +1,6 @@
 import { SECTIONS, type SectionDef } from "./schema";
 import { PAGE_SECTIONS } from "./pageSections";
+import { WORD_SECTIONS } from "./wordSections";
 
 /** Sections listed here appear in this order, which follows the page from top to bottom. */
 const ORDER = [
@@ -20,7 +21,7 @@ const rank = (key: string, fallback: number) => {
 };
 
 /** Every editable section of the website, in the order the admin shows them. */
-export const ALL_SECTIONS: SectionDef[] = [...PAGE_SECTIONS, ...SECTIONS]
+export const ALL_SECTIONS: SectionDef[] = [...PAGE_SECTIONS, ...SECTIONS, ...WORD_SECTIONS]
   .map((section, index) => ({ section, index }))
   .sort((a, b) => rank(a.section.key, a.index) - rank(b.section.key, b.index))
   .map(({ section }) => section);

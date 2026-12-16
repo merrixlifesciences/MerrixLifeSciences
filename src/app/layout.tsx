@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Lato } from "next/font/google";
 import "./globals.css";
 import { COMPANY } from "@/data/site";
+import { SITE_URL } from "@/lib/site-url";
 
 // Lato is the typeface sunpharma.com uses. Next serves it from our own domain.
 const lato = Lato({
@@ -12,6 +13,7 @@ const lato = Lato({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: `${COMPANY.name} | Advanced Pharma Solutions for a Healthier World`,
     template: `%s | ${COMPANY.name}`,

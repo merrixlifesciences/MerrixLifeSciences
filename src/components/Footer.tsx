@@ -2,53 +2,21 @@ import React from "react";
 import Link from "next/link";
 import { getContent } from "@/lib/content/load";
 
-const FOOTER_COLUMNS = [
-  {
-    title: "About Merrix",
-    links: [
-      { label: "Vision & Values", href: "/about#vision-values" },
-      { label: "Responsibility", href: "/responsibility" },
-    ],
-  },
-  {
-    title: "Operations",
-    links: [
-      { label: "Products", href: "/products" },
-      { label: "Innovation", href: "/rd" },
-      { label: "Quality", href: "/quality" },
-    ],
-  },
-  {
-    title: "Work With Us",
-    links: [
-      { label: "Careers", href: "/careers" },
-      { label: "Current Openings", href: "/careers#openings" },
-    ],
-  },
-  {
-    title: "Quick Links",
-    links: [
-      { label: "Contact Us", href: "/contact" },
-      { label: "Partner with us", href: "/contact" },
-    ],
-  },
-];
-
 const HEADING = "text-lg font-black uppercase text-[#ffab70]";
 
 export async function Footer() {
-  const COMPANY = await getContent("company");
+  const [COMPANY, footer] = await Promise.all([getContent("company"), getContent("footer")]);
   return (
     <footer className="text-white">
       <div className="bg-[#0f2942]">
         <div className="mx-auto grid max-w-[1188px] grid-cols-2 gap-x-6 gap-y-10 px-4 py-16 sm:grid-cols-3 sm:px-6 lg:grid-cols-5">
-          {FOOTER_COLUMNS.map((column) => (
-            <div key={column.title}>
+          {footer.columns.map((column, i) => (
+            <div key={i}>
               <h3 className={HEADING}>{column.title}</h3>
               <ul className="mt-5 space-y-3.5 text-sm">
-                {column.links.map((link) => (
-                  <li key={link.label}>
-                    <Link href={link.href} className="hover:underline">
+                {(column.links ?? []).map((link, j) => (
+                  <li key={j}>
+                    <Link href={link.href || "/"} className="hover:underline">
                       {link.label}
                     </Link>
                   </li>
@@ -58,7 +26,7 @@ export async function Footer() {
           ))}
 
           <div className="col-span-2 sm:col-span-1">
-            <h3 className={HEADING}>Get in Touch</h3>
+            <h3 className={HEADING}>{footer.contactTitle}</h3>
             <ul className="mt-5 space-y-3.5 text-sm">
               <li>
                 <a href={COMPANY.phoneHref} className="hover:underline">
@@ -84,11 +52,11 @@ export async function Footer() {
           <p>{COMPANY.copyright}</p>
           <p className="flex gap-2">
             <Link href="/privacy-policy" className="hover:underline">
-              Privacy Policy
+              {footer.privacyLabel}
             </Link>
             <span aria-hidden="true">|</span>
             <Link href="/disclaimer" className="hover:underline">
-              Disclaimer
+              {footer.disclaimerLabel}
             </Link>
           </p>
         </div>

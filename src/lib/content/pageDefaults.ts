@@ -229,7 +229,7 @@ export const PAGE_DEFAULTS = {
   },
 
   /* ---------------- Products page ---------------- */
-  productsHero: { image: "/images/products-hero.jpg" },
+  productsHero: { image: "/images/products-banner.jpg" },
   productsIntro: {
     title: "Products",
     text: "Merrix Life Sciences offers a focused portfolio of pharmaceuticals, injectables, nutraceuticals and healthcare products for hospitals, clinics, pharmacies and distributors.",
@@ -259,6 +259,7 @@ export const PAGE_DEFAULTS = {
     title: "Corporate Office",
     hours: "Mon – Sat, 9:30 AM – 6:30 PM",
     mapLabel: "View on map",
+    mapAddress: "",
     image: "/images/story.jpg",
     imageAlt: "A team discussing medicine packaging in an office",
   },

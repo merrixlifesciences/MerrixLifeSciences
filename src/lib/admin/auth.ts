@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getSupabaseEnv } from "@/lib/supabase/config";
@@ -16,6 +17,9 @@ export interface AdminSession {
  * read from the cookie) and must also be listed in the admin_users table.
  */
 export const getAdmin = cache(async (): Promise<AdminSession | null> => {
+  // Only ever worked out for a real request: Supabase reads the clock to check
+  // the session, which Next.js does not allow while it prepares a page early.
+  await connection();
   if (!getSupabaseEnv()) return null;
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.auth.getUser();

@@ -12,6 +12,7 @@ import {
   THERAPIES,
 } from "@/data/site";
 import { PAGE_DEFAULTS } from "./pageDefaults";
+import { WORD_DEFAULTS, WORD_KEYS } from "./wordDefaults";
 
 /**
  * What the website shows until an admin saves something different. The admin
@@ -20,6 +21,7 @@ import { PAGE_DEFAULTS } from "./pageDefaults";
  */
 export const DEFAULTS = {
   ...PAGE_DEFAULTS,
+  ...WORD_DEFAULTS,
   company: {
     ...COMPANY,
     addressFormatted: [...COMPANY.addressFormatted],
@@ -28,12 +30,25 @@ export const DEFAULTS = {
   navigation: {
     links: NAV_LINKS,
     business: BUSINESS_LINKS,
+    about: [
+      { label: "About Us", href: "/about" },
+      { label: "Quality", href: "/quality" },
+      { label: "Responsibility", href: "/responsibility" },
+    ],
+    ctaLabel: "Partner With Us",
+    ctaHref: "/contact",
   },
   hero: {
-    slides: HERO_SLIDES.map((slide) => ({ ...slide, button: "Know More", image: "" })),
+    slides: HERO_SLIDES.map((slide, i) => ({
+      ...slide,
+      button: "Know More",
+      button2: "Our Products",
+      href2: "/products",
+      image: ["/images/hero-slide-vials.jpg", "/images/hero-slide-research.jpg", "/images/hero-slide-quality.jpg"][i] ?? "",
+    })),
     stats: GLOBAL_STATS,
     cards: [
-      { title: "Our Products", text: "Explore our range", href: "/products", icon: "box" },
+      { title: "Our Products", text: "Explore our range", href: "/products", icon: "flask" },
       { title: "Partner With Us", text: "Distribution enquiries", href: "/contact", icon: "handshake" },
       { title: "Quality", text: "Documented standards", href: "/quality", icon: "shield" },
     ],
@@ -41,8 +56,15 @@ export const DEFAULTS = {
   coreServices: { items: CORE_SERVICES },
   therapies: { items: THERAPIES },
   findOutMore: { items: FIND_OUT_MORE },
-  insights: { items: LATEST_INSIGHTS },
-  partners: { show: "yes", items: QUALITY_PARTNERS },
+  insights: {
+    items: LATEST_INSIGHTS,
+    moreTitle: "More Press Releases",
+    contactTitle: "Media enquiries",
+    contactText: "For more details about this announcement, please write to us.",
+    contactButton: "Contact Our Team",
+    contactHref: "/contact",
+  },
+  partners: { show: "yes", heading: "Our Quality Standards", items: QUALITY_PARTNERS },
   careers: { jobs: CAREERS_LIST },
 };
 
@@ -59,7 +81,9 @@ export function mergeContent<K extends ContentKey>(key: K, saved: unknown): Cont
   const base = DEFAULTS[key] as Record<string, unknown>;
   if (!saved || typeof saved !== "object" || Array.isArray(saved)) return base as ContentMap[K];
   const out: Record<string, unknown> = { ...base };
+  const words = WORD_KEYS.includes(key);
   for (const [k, v] of Object.entries(saved as Record<string, unknown>)) {
+    if (words && (v === "" || (Array.isArray(v) && v.length === 0))) continue;
     if (k in base && v !== undefined && v !== null) out[k] = v;
   }
   return out as ContentMap[K];

@@ -7,6 +7,7 @@ import { useContent } from "./ContentProvider";
 import type { ContentMap } from "@/lib/content/defaults";
 import {
   BoxIcon,
+  FlaskIcon,
   HandshakeIcon,
   HeartIcon,
   LightbulbIcon,
@@ -20,53 +21,45 @@ import {
 } from "./Icons";
 import { RayBadge } from "./RayBadge";
 
-/** The coloured sweep along the bottom of a text slide. */
-function Swoosh({ id }: { id: number }) {
-  // Each slide needs its own gradient ids.
-  const main = `swoosh-main-${id}`;
-  const light = `swoosh-light-${id}`;
+/** Navy wave with an orange edge along the bottom of a text slide. */
+function Wave({ id }: { id: number }) {
+  // Each slide needs its own gradient id.
+  const navy = `wave-navy-${id}`;
 
   return (
     <svg
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] w-full lg:h-full"
-      viewBox="0 0 1900 680"
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10 w-full lg:h-[88px]"
+      viewBox="0 0 1900 90"
       preserveAspectRatio="none"
     >
       <defs>
-        <linearGradient id={main} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#8f2d14" />
-          <stop offset="0.5" stopColor="#c9510c" />
-          <stop offset="1" stopColor="#ff9d5c" />
-        </linearGradient>
-        <linearGradient id={light} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#c83a2e" />
-          <stop offset="0.55" stopColor="#f07a2a" />
-          <stop offset="1" stopColor="#ffd9b8" />
+        <linearGradient id={navy} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#0d3158" />
+          <stop offset="1" stopColor="#061c38" />
         </linearGradient>
       </defs>
-      <path
-        d="M0 515C260 565 540 580 850 550C1280 505 1620 370 1900 175V680H0Z"
-        fill={`url(#${main})`}
-      />
-      <path
-        d="M0 590C380 650 860 655 1230 560C1540 480 1740 390 1900 300V680H0Z"
-        fill={`url(#${light})`}
-        opacity="0.55"
-      />
-      <path
-        d="M620 680C1120 660 1540 560 1900 430V680Z"
-        fill={`url(#${light})`}
-        opacity="0.8"
-      />
-      <path
-        d="M0 532C270 582 560 597 870 565C1290 520 1630 390 1900 205"
-        fill="none"
-        stroke="#fff"
-        strokeOpacity="0.5"
-        strokeWidth="3"
-        vectorEffect="non-scaling-stroke"
-      />
+      <path d="M0 4C260 50 620 82 950 84C1300 82 1640 52 1900 30V90H0Z" fill={`url(#${navy})`} />
+      <path d="M1180 86C1460 68 1700 34 1900 2V24C1690 52 1460 78 1180 86Z" fill="#e8690f" />
+    </svg>
+  );
+}
+
+/** Faint molecule drawing behind the headline. */
+function Molecules({ className }: { className: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={`pointer-events-none absolute hidden text-slate-300/70 lg:block ${className}`}
+      viewBox="0 0 220 200"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+    >
+      <path d="M40 30 70 13l30 17v34L70 81 40 64ZM100 64l30 17v34l-30 17-30-17V81M130 81l30-17 30 17M40 30 14 18M70 132v30" />
+      {[[40, 30], [100, 30], [70, 81], [130, 115], [190, 81], [14, 18], [70, 162]].map(([cx, cy]) => (
+        <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="3.5" fill="currentColor" stroke="none" />
+      ))}
     </svg>
   );
 }
@@ -128,6 +121,7 @@ function CrowdSlide() {
 /** The icon names an admin can pick for a card (see the hero section in schema.ts). */
 const CARD_ICONS: Record<string, typeof BoxIcon> = {
   box: BoxIcon,
+  flask: FlaskIcon,
   handshake: HandshakeIcon,
   shield: ShieldCheckIcon,
   bulb: LightbulbIcon,
@@ -140,29 +134,32 @@ const CARD_ICONS: Record<string, typeof BoxIcon> = {
   pin: MapPinIcon,
 };
 
-/** Three white cards sitting on the sweep along the bottom of a text slide. */
-function CardDock() {
+/** Width of the text side of a slide. */
+const TEXT_BOX = "mx-auto w-full max-w-[1800px] px-4 sm:px-6 lg:px-[min(7vw,134px)]";
+
+/** The three short links under the buttons. */
+function FeatureRow() {
   const cards = useContent().hero.cards.slice(0, 3);
 
   return (
-    <div className="relative">
-      <ul className={`${BOX} relative grid grid-cols-3 gap-2 pb-11 md:gap-5`}>
+    <div className={`${TEXT_BOX} relative z-10 pb-14 lg:pb-[92px]`}>
+      <ul className="grid grid-cols-3 gap-2 lg:flex lg:w-[60%] lg:gap-0">
         {cards.map((card) => {
           const Icon = CARD_ICONS[card.icon] ?? BoxIcon;
           return (
-            <li key={card.title}>
-              <Link
-                href={card.href}
-                className="group flex h-full flex-col items-center gap-2 rounded-2xl bg-white p-3 text-center shadow-[0_20px_40px_-18px_rgba(11,32,54,0.55)] ring-1 ring-slate-100 transition hover:-translate-y-1 hover:ring-[#e8690f]/60 md:flex-row md:gap-4 md:p-5 md:text-left"
-              >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#16395c] to-[#0b2036] text-[#ffb27a] md:h-14 md:w-14">
-                  <Icon className="h-6 w-6 md:h-7 md:w-7" />
+            <li
+              key={card.title}
+              className="min-w-0 lg:border-l lg:border-slate-200 lg:px-4 lg:first:border-l-0 lg:first:pl-0 xl:px-4"
+            >
+              <Link href={card.href} className="group flex flex-col items-center gap-2 text-center lg:items-start lg:text-left xl:flex-row xl:items-center xl:gap-3">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#fdeee2] text-[#d45b0b] transition-colors group-hover:bg-[#c9510c] group-hover:text-white xl:h-12 xl:w-12">
+                  <Icon className="h-6 w-6 xl:h-7 xl:w-7" />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-[13px] font-bold leading-tight text-[#0f2942] group-hover:text-[#c9510c] md:text-xl">
+                  <span className="block text-[13px] font-bold leading-tight text-[#0a1f38] group-hover:text-[#c9510c] lg:text-base xl:text-lg">
                     {card.title}
                   </span>
-                  <span className="mt-0.5 hidden text-sm text-[#486581] md:block">{card.text}</span>
+                  <span className="mt-0.5 hidden text-sm leading-snug text-[#3f4752] lg:block">{card.text}</span>
                 </span>
               </Link>
             </li>
@@ -173,63 +170,67 @@ function CardDock() {
   );
 }
 
-/** Large headline with the logo on the right and the cards below. */
+/** Headline and buttons on the left, a slanted photo on the right. */
 function TextSlide({ slide, id }: { slide: ContentMap["hero"]["slides"][number]; id: number }) {
-  const COMPANY = useContent().company;
-  return (
-    <div className="relative flex h-full flex-col bg-white">
-      <Swoosh id={id} />
+  // A full stop at the end of the headline is picked out in orange.
+  const dotted = slide.title.endsWith(".");
+  const slant = "lg:[clip-path:polygon(22%_0,100%_0,100%_100%,0_100%)] xl:[clip-path:polygon(40%_0,100%_0,100%_100%,0_100%)]";
 
-      <div className={`${BOX} relative flex flex-1 flex-col`}>
-        <div className="relative pb-8 pt-8 lg:pt-12">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#b04508] lg:text-lg">
+  return (
+    <div className="relative flex h-full flex-col bg-gradient-to-br from-white via-white to-[#f1f5f9]">
+      <Molecules className="-left-6 top-2 w-44" />
+      <Molecules className="left-[50%] top-12 w-56 opacity-70" />
+
+      <div className={`${TEXT_BOX} relative z-10 flex flex-1 flex-col justify-center pb-8 pt-8 lg:pt-10`}>
+        <div className="lg:w-[60%]">
+          <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.3em] text-[#c9510c] lg:text-lg">
+            <span aria-hidden="true" className="h-0.5 w-10 bg-[#e8690f] lg:w-16" />
             {slide.eyebrow}
           </p>
-          <h2 className="mt-4 text-[clamp(40px,6.2vw,88px)] font-extrabold leading-[1.05] tracking-tight text-black">
-            {slide.title}
+          <h2 className="mt-4 text-[clamp(40px,4.9vw,92px)] font-extrabold leading-[1.05] tracking-tight text-[#051a34]">
+            {dotted ? slide.title.slice(0, -1) : slide.title}
+            {dotted && <span className="text-[#e8690f]">.</span>}
           </h2>
-          <p className="mt-4 max-w-[720px] text-[clamp(18px,2.4vw,34px)] leading-snug text-black">
-            {slide.text}
-          </p>
-          <Link
-            href={slide.href}
-            className="mt-7 inline-flex items-center justify-center rounded-full bg-[#c9510c] px-[clamp(28px,2.6vw,42px)] py-[clamp(10px,0.9vw,14px)] text-[clamp(17px,1.9vw,30px)] text-white transition-colors hover:bg-[#a84308]"
-          >
-            {slide.button}
-          </Link>
-        </div>
-
-        {/* Phones show the logo under the text, wider screens at the top right. */}
-        <div className="relative mb-8 flex flex-1 flex-col items-center justify-center leading-none md:absolute md:right-6 md:top-10 md:mb-0 md:flex-none">
-          {slide.image ? (
-            <Image
-              src={slide.image}
-              alt=""
-              width={320}
-              height={320}
-              className="h-40 w-40 rounded-2xl object-cover shadow-lg md:h-32 md:w-32 lg:h-44 lg:w-44"
-            />
-          ) : (
-            <>
-              <Image
-                src={COMPANY.logo}
-                alt=""
-                width={112}
-                height={112}
-                className="h-28 w-28 rounded-full object-cover md:h-20 md:w-20 lg:h-28 lg:w-28"
-              />
-              <span className="mt-3 text-3xl font-extrabold tracking-wide text-[#0f2942] md:text-2xl lg:text-3xl">
-                {COMPANY.shortName}
-              </span>
-              <span className="mt-1.5 text-[13px] font-semibold tracking-[0.22em] text-[#486581] md:text-[11px] lg:text-[13px]">
-                {COMPANY.subtitle}
-              </span>
-            </>
-          )}
+          <p className="mt-4 max-w-[22.5em] text-[clamp(17px,1.9vw,32px)] leading-snug text-[#3f4752]">{slide.text}</p>
+          <div className="mt-7 flex flex-wrap gap-3 lg:gap-5">
+            {slide.button && (
+              <Link
+                href={slide.href || "/about"}
+                className="inline-flex items-center gap-3 rounded-full bg-gradient-to-b from-[#e8690f] to-[#c9510c] px-7 py-3 text-base font-semibold text-white shadow-[0_10px_20px_-10px_rgba(201,81,12,0.8)] transition hover:brightness-95 xl:px-11 xl:py-4 xl:text-xl"
+              >
+                {slide.button}
+              </Link>
+            )}
+            {slide.button2 && (
+              <Link
+                href={slide.href2 || "/products"}
+                className="inline-flex items-center rounded-full border border-[#0f2942] bg-white px-7 py-3 text-base font-semibold text-[#0a1f38] transition-colors hover:bg-[#0f2942] hover:text-white xl:px-10 xl:py-4 xl:text-xl"
+              >
+                {slide.button2}
+              </Link>
+            )}
+          </div>
         </div>
       </div>
 
-      <CardDock />
+      {/* Under the text on phones, filling the right side on wide screens. */}
+      <div className="relative mb-8 aspect-[6/5] max-h-[420px] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:mb-0 lg:aspect-auto lg:max-h-none lg:w-[46%] xl:w-[44%]">
+        <div aria-hidden="true" className={`absolute inset-0 hidden -translate-x-10 bg-[#e9eff5] lg:block ${slant}`} />
+        <div className={`absolute inset-0 bg-[#e8690f] ${slant}`}>
+          <div className={`absolute inset-0 overflow-hidden bg-slate-100 lg:left-[7px] ${slant}`}>
+            <Image
+              src={slide.image || "/images/hero-slide-vials.jpg"}
+              alt=""
+              fill
+              sizes="(max-width: 1023px) 100vw, 44vw"
+              className="object-cover object-[50%_35%] lg:object-[55%_50%]"
+            />
+          </div>
+        </div>
+      </div>
+
+      <FeatureRow />
+      <Wave id={id} />
     </div>
   );
 }
@@ -269,7 +270,7 @@ export function HeroSlider() {
       onBlur={() => setPaused(false)}
     >
       {/* All slides share one grid cell, so the tallest one sets the height. */}
-      <div className="grid min-h-[560px] lg:min-h-[580px]">
+      <div className="grid min-h-[560px] lg:min-h-[clamp(580px,36vw,700px)]">
         {slides.map((slide, index) => {
           const isActive = index === active;
           return (
@@ -300,9 +301,7 @@ export function HeroSlider() {
             className="flex h-6 w-6 cursor-pointer items-center justify-center"
           >
             <span
-              className={`h-3 w-3 rounded-full border border-[#c9510c] ${
-                index === active ? "bg-[#c9510c] ring-2 ring-white" : "bg-white"
-              }`}
+              className={`h-3 w-3 rounded-full ${index === active ? "bg-[#e8690f]" : "bg-slate-300"}`}
             />
           </button>
         ))}

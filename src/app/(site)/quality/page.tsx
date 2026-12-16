@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getContent } from "@/lib/content/load";
@@ -13,12 +12,11 @@ import {
   ShieldCheckIcon,
   TruckIcon,
 } from "@/components/Icons";
+import { pageMeta } from "@/lib/content/seo";
 
-export const metadata: Metadata = {
-  title: "Quality",
-  description:
-    "How Merrix Life Sciences looks after quality: documented processes, batch traceability, stability studies and safe supply.",
-};
+export function generateMetadata() {
+  return pageMeta("quality");
+}
 
 // Icons stay fixed, in this order, beside the practice cards.
 const PRACTICE_ICONS = [ClipboardCheckIcon, BoxIcon, ShieldCheckIcon, HandshakeIcon, GearIcon, TruckIcon];

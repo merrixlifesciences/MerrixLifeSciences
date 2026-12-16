@@ -1,12 +1,16 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
+import { ProductGallery } from "@/components/ProductGallery";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ProductRecord } from "@/data/site";
 import { getContent } from "@/lib/content/load";
+import { social } from "@/lib/content/social";
+import { Breadcrumbs } from "@/components/JsonLd";
 import { whatsappUrl as buildWhatsappUrl } from "@/lib/content/helpers";
 import { CentredHeading } from "@/components/CentredHeading";
+import { CheckCircleIcon } from "@/components/Icons";
 import { getCatalog, type CatalogCategory } from "@/lib/catalog";
 
 const DEFAULT_IMAGE = "/images/products-hero.jpg";
@@ -39,9 +43,18 @@ export async function generateMetadata({
     };
   }
 
+  const { name: siteName } = await getContent("company");
+  const description = `${product.name} (${product.dosageForm}, ${product.packSize}) — ${product.description}`;
   return {
     title: product.name,
-    description: `${product.name} (${product.dosageForm}, ${product.packSize}) — ${product.description}`,
+    description,
+    ...social({
+      path: `/products/${encodeURIComponent(product.id)}`,
+      title: `${product.name} | ${siteName}`,
+      description,
+      siteName,
+      image: product.images?.[0] ?? product.image,
+    }),
   };
 }
 
@@ -64,180 +77,234 @@ async function ProductDetails({
       (p) => p.category === product.category && p.id !== product.id
     ),
     ...products.filter((p) => p.category !== product.category),
-  ].slice(0, 3);
+  ].slice(0, 4);
 
-  const COMPANY = await getContent("company");
+  const [COMPANY, words] = await Promise.all([getContent("company"), getContent("productWords")]);
   const whatsappUrl = buildWhatsappUrl(
     COMPANY.phone,
     `Hello Merrix Life Sciences, I would like details and pricing for ${product.name} (${product.id.toUpperCase()}).`
   );
 
   const details = [
-    ["Product code", product.id.toUpperCase()],
-    ["Category", product.categoryLabel],
-    ["Dosage form", product.dosageForm],
-    ["Pack size", product.packSize],
-    ["Standard", product.compliance],
+    [words.codeLabel, product.id.toUpperCase()],
+    [words.categoryLabel, product.categoryLabel],
+    [words.formLabel, product.dosageForm],
+    [words.packLabel, product.packSize],
+    [words.standardLabel, product.compliance],
     ...(product.extraDetails ?? []).map((d) => [d.label, d.value]),
   ].filter(([, value]) => value);
   const sizes = product.sizes ?? [];
   const highlights = product.highlights ?? [];
 
   const categoryHref = `/products?category=${product.category}#catalog`;
+  // What is in the medicine matters most, so it gets its own box near the top.
+  const composition = (product.extraDetails ?? []).find((d) => d.label.toLowerCase() === "composition")?.value;
+  const facts = [
+    [words.formLabel, product.dosageForm],
+    [words.packLabel, product.packSize],
+    [words.standardLabel, product.compliance],
+  ].filter(([, value]) => value);
 
   return (
     <>
-      <nav
-        aria-label="Breadcrumb"
-        className="flex flex-wrap gap-2 bg-white px-5 py-4 text-sm text-[#486581] sm:px-[4.7vw]"
-      >
-        <Link href="/products" className="hover:text-[#c9510c]">
-          Products
-        </Link>
-        <span aria-hidden="true">/</span>
-        <Link href={categoryHref} className="hover:text-[#c9510c]">
-          {product.categoryLabel}
-        </Link>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page" className="text-[#b04508]">
-          {product.name}
-        </span>
-      </nav>
-
-      {/* 1. Photo and introduction, side by side */}
-      <section className="grid grid-cols-1 bg-[#f4efec] md:grid-cols-2">
-        <div className={`relative min-h-[240px] md:min-h-[420px] ${product.image ? "bg-white" : ""}`}>
-          <Image
-            src={photoOf(product, categories)}
-            alt=""
-            fill
-            loading="eager"
-            fetchPriority="high"
-            sizes="(max-width: 768px) 100vw, 50vw"
-            className={product.image ? "object-contain" : "object-cover"}
-          />
-        </div>
-        <div className="flex flex-col items-start justify-center px-5 py-10 sm:px-[4.7vw]">
-          <p className="text-base text-[#486581]">{product.categoryLabel}</p>
-          <h1 className="mt-2 text-3xl sm:text-4xl font-bold text-[#c9510c]">
-            {product.name}
-          </h1>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#111]">
-            {product.description}
-          </p>
-          {highlights.length > 0 && (
-            <ul className="mt-4 max-w-xl space-y-2 text-base text-[#111]">
-              {highlights.map((point) => (
-                <li key={point} className="flex gap-2">
-                  <span aria-hidden="true" className="mt-[3px] text-[#c9510c]">&#10003;</span>
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-          {sizes.length > 0 && (
-            <div className="mt-5">
-              <p className="text-sm font-bold text-[#486581]">Available sizes</p>
-              <ul className="mt-2 flex flex-wrap gap-2">
-                {sizes.map((size) => (
-                  <li
-                    key={size}
-                    className="rounded-full border border-[#c9510c]/40 bg-white px-3.5 py-1 text-sm text-[#b04508]"
-                  >
-                    {size}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link
-              href={`/contact?product=${encodeURIComponent(product.name)}`}
-              className="rounded bg-[#c9510c] px-5 py-2.5 text-base text-white transition-colors hover:bg-[#a84308]"
-            >
-              Request Quote
+      <Breadcrumbs
+        trail={[
+          { name: "Home", path: "/" },
+          { name: "Products", path: "/products" },
+          { name: product.name, path: `/products/${encodeURIComponent(product.id)}` },
+        ]}
+      />
+      <div className="bg-[#f7f4f2]">
+        <div className="mx-auto max-w-[1188px] px-4 pb-12 sm:px-6">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap gap-2 py-4 text-sm text-[#486581]">
+            <Link href="/products" className="hover:text-[#c9510c]">
+              Products
             </Link>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded border border-[#c9510c] bg-white px-5 py-2.5 text-base text-[#b04508] transition-colors hover:bg-[#fdeee3]"
-            >
-              Ask on WhatsApp
-            </a>
-          </div>
+            <span aria-hidden="true">/</span>
+            <Link href={categoryHref} className="hover:text-[#c9510c]">
+              {product.categoryLabel}
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page" className="text-[#b04508]">
+              {product.name}
+            </span>
+          </nav>
+
+          {/* 1. Photos beside the introduction; the photos stay in view while reading. */}
+          <section className="grid grid-cols-1 items-start gap-6 md:grid-cols-2 lg:gap-10">
+            <div className="min-w-0 overflow-hidden rounded-2xl bg-white shadow-[0_10px_30px_-18px_rgba(15,41,66,0.35)] ring-1 ring-slate-100 md:sticky md:top-20">
+              {product.images?.length ? (
+                <ProductGallery key={product.id} images={product.images} name={product.name} />
+              ) : (
+                // No photo of its own yet: the category's photo fills the space.
+                <div className="relative aspect-[4/3]">
+                  <Image
+                    src={photoOf(product, categories)}
+                    alt=""
+                    fill
+                    loading="eager"
+                    fetchPriority="high"
+                    sizes="(max-width: 768px) 100vw, 580px"
+                    className="object-cover"
+                  />
+                </div>
+              )}
+            </div>
+
+            <div className="min-w-0">
+              <Link
+                href={categoryHref}
+                className="inline-block rounded-full bg-[#fff1e6] px-3.5 py-1 text-xs font-bold uppercase tracking-wide text-[#b04508] hover:bg-[#fde3cf]"
+              >
+                {product.categoryLabel}
+              </Link>
+              <h1 className="mt-3 text-[clamp(26px,3vw,40px)] font-extrabold leading-tight text-[#0f2942]">
+                {product.name}
+              </h1>
+              <p className="mt-3 text-base leading-relaxed text-[#334e68]">{product.description}</p>
+
+              {composition && (
+                <div className="mt-5 rounded-xl border-l-4 border-[#c9510c] bg-white px-4 py-3 shadow-[0_6px_18px_-12px_rgba(15,41,66,0.4)]">
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#486581]">{words.compositionLabel}</p>
+                  <p className="mt-1 text-base font-semibold text-[#0f2942]">{composition}</p>
+                </div>
+              )}
+
+              {facts.length > 0 && (
+                <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  {facts.map(([term, value]) => (
+                    <div key={term} className="rounded-xl bg-white px-4 py-3 ring-1 ring-slate-200">
+                      <dt className="text-xs text-[#486581]">{term}</dt>
+                      <dd className="mt-0.5 text-sm font-bold text-[#0f2942]">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+
+              {highlights.length > 0 && (
+                <ul className="mt-5 space-y-2.5 text-base text-[#111]">
+                  {highlights.map((point) => (
+                    <li key={point} className="flex gap-2.5">
+                      <CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-[#c9510c]" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {sizes.length > 0 && (
+                <div className="mt-5">
+                  <p className="text-sm font-bold text-[#486581]">{words.sizesLabel}</p>
+                  <ul className="mt-2 flex flex-wrap gap-2">
+                    {sizes.map((size) => (
+                      <li
+                        key={size}
+                        className="rounded-lg border-2 border-[#c9510c]/40 bg-white px-4 py-1.5 text-sm font-semibold text-[#b04508]"
+                      >
+                        {size}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <Link
+                  href={`/contact?product=${encodeURIComponent(product.name)}`}
+                  className="rounded-lg bg-[#c9510c] px-5 py-3 text-center text-base font-semibold text-white shadow-[0_12px_24px_-12px_rgba(201,81,12,0.8)] transition-colors hover:bg-[#a84308]"
+                >
+                  {words.quoteButton}
+                </Link>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg border-2 border-[#128c4b] bg-white px-5 py-3 text-center text-base font-semibold text-[#0f7a41] transition-colors hover:bg-[#eafaf1]"
+                >
+                  {words.whatsappButton}
+                </a>
+              </div>
+            </div>
+          </section>
         </div>
-      </section>
+      </div>
 
       {/* 2. Product details */}
-      <section className="bg-white px-5 py-14 sm:px-[4.7vw]">
-        <div className="text-center">
-          <CentredHeading>Product Details</CentredHeading>
-        </div>
-        <dl className="mx-auto mt-8 max-w-3xl border-t border-slate-200 text-base text-[#111]">
-          {details.map(([term, value]) => (
-            <div
-              key={term}
-              className="grid grid-cols-1 gap-1 border-b border-slate-200 py-3 sm:grid-cols-[220px_1fr] sm:gap-4"
+      <section className="bg-white py-14">
+        <div className="mx-auto grid max-w-[1188px] grid-cols-1 items-start gap-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <div>
+            <h2 className="text-2xl font-bold text-[#c9510c]">{words.detailsTitle}</h2>
+            <span className="mt-3 block h-px w-[70px] bg-[#c9510c]" />
+            <dl className="mt-6 overflow-hidden rounded-2xl border border-slate-200 text-base text-[#111]">
+              {details.map(([term, value]) => (
+                <div
+                  key={term}
+                  className="grid grid-cols-1 gap-1 px-5 py-3.5 odd:bg-[#f7f4f2] sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-4"
+                >
+                  <dt className="font-bold text-[#0f2942]">{term}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <aside className="rounded-2xl bg-gradient-to-br from-[#16395c] to-[#0b2036] p-6 text-white lg:mt-[3.75rem]">
+            <h3 className="text-lg font-bold">{words.helpTitle}</h3>
+            <p className="mt-3 text-sm leading-relaxed text-slate-200">
+              {words.helpText}
+            </p>
+            <Link
+              href="/contact"
+              className="mt-5 inline-block rounded-lg bg-[#c9510c] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#a84308]"
             >
-              <dt className="font-bold">{term}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="mx-auto mt-6 max-w-3xl text-base leading-relaxed text-[#111]">
-          Please read the product label and pack insert for storage, shelf life
-          and directions for use. Need a Certificate of Analysis or other
-          documents?{" "}
-          <Link href="/contact" className="text-[#b04508] underline">
-            Contact us
-          </Link>
-          .
-        </p>
+              {words.helpButton}
+            </Link>
+          </aside>
+        </div>
       </section>
 
       {/* 3. Related products */}
-      <section className="bg-[#f2f2f2] px-5 py-14 sm:px-[4.7vw]">
-        <div className="text-center">
-          <CentredHeading>Related Products</CentredHeading>
+      <section className="bg-[#f2f2f2] py-14">
+        <div className="mx-auto max-w-[1188px] px-4 sm:px-6">
+          <div className="text-center">
+            <CentredHeading>{words.relatedTitle}</CentredHeading>
+          </div>
+          <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            {related.map((item) => (
+              <li
+                key={item.id}
+                className="group relative min-w-0 overflow-hidden rounded-xl bg-white shadow-[0_6px_18px_rgba(0,0,0,0.08)] ring-1 ring-slate-100 transition hover:-translate-y-1 hover:ring-[#c9510c]/40"
+              >
+                <div className="relative aspect-[4/3] border-b border-slate-100">
+                  <Image
+                    src={photoOf(item, categories)}
+                    alt=""
+                    fill
+                    sizes="(max-width: 1024px) 50vw, 290px"
+                    className={item.image ? "object-contain p-1" : "object-cover"}
+                  />
+                </div>
+                <div className="p-3 sm:p-4">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-[#486581] sm:text-xs">
+                    {item.categoryLabel}
+                  </p>
+                  <h3 className="mt-1 line-clamp-2 break-words text-sm font-bold leading-snug text-[#0f2942] group-hover:text-[#c9510c] sm:text-base">
+                    {/* The link covers the whole card. */}
+                    <Link href={`/products/${item.id}`} className="after:absolute after:inset-0">
+                      {item.name}
+                    </Link>
+                  </h3>
+                  <p className="mt-2 text-xs text-[#486581] sm:text-sm">{item.dosageForm}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-10 text-center">
+            <Link href="/products#catalog" className="text-base text-[#b04508] underline">
+              {words.viewAll}
+            </Link>
+          </p>
         </div>
-        <ul className="mt-8 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {related.map((item) => (
-            <li
-              key={item.id}
-              className="group relative bg-white p-4 shadow-[0_6px_18px_rgba(0,0,0,0.12)]"
-            >
-              <div className="relative aspect-[3/2] overflow-hidden bg-slate-100">
-                <Image
-                  src={photoOf(item, categories)}
-                  alt=""
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
-                  className={item.image ? "object-contain" : "scale-[1.06] object-cover"}
-                />
-              </div>
-              <p className="mt-4 text-sm text-[#486581]">{item.categoryLabel}</p>
-              <h3 className="mt-1 text-xl font-bold leading-snug text-[#b04508] group-hover:underline">
-                {/* The link covers the whole card. */}
-                <Link
-                  href={`/products/${item.id}`}
-                  className="after:absolute after:inset-0"
-                >
-                  {item.name}
-                </Link>
-              </h3>
-              <p className="mt-2 text-base text-[#111]">{item.dosageForm}</p>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-10 text-center">
-          <Link
-            href="/products#catalog"
-            className="text-base text-[#b04508] underline"
-          >
-            View all products
-          </Link>
-        </p>
       </section>
     </>
   );

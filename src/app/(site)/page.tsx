@@ -5,6 +5,14 @@ import { getContent } from "@/lib/content/load";
 import { TherapyIcon } from "@/components/TherapyIcons";
 import { HeroSlider } from "@/components/HeroSlider";
 import { InsightsSection } from "@/components/InsightsSection";
+import { pageMeta } from "@/lib/content/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { SITE_URL, absoluteUrl } from "@/lib/site-url";
+import { FIND_OUT_MORE } from "@/data/site";
+
+export function generateMetadata() {
+  return pageMeta("home");
+}
 
 /** Short rays around a therapy icon. */
 function Rays() {
@@ -90,6 +98,10 @@ function StorySection({
   );
 }
 
+/** How a card's photo is framed. Saving in the admin panel drops it, so it is matched back by photo. */
+const positionOf = (card: { image: string; imagePosition?: string }) =>
+  card.imagePosition ?? FIND_OUT_MORE.find((item) => item.image === card.image)?.imagePosition ?? "object-center";
+
 export default async function HomePage() {
   const [{ items: THERAPIES }, { items: FIND_OUT_MORE }, intro, purpose, story, heads] = await Promise.all([
     getContent("therapies"),
@@ -99,8 +111,22 @@ export default async function HomePage() {
     getContent("homeStory"),
     getContent("homeHeadings"),
   ]);
+  const company = await getContent("company");
+
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: company.name,
+          url: SITE_URL,
+          logo: absoluteUrl(company.logo),
+          email: company.email,
+          telephone: company.phoneHref.replace("tel:", ""),
+          address: { "@type": "PostalAddress", streetAddress: company.addressLine, addressCountry: "IN" },
+        }}
+      />
       {/* 1. HERO BANNER */}
       <HeroSlider />
 
@@ -193,7 +219,7 @@ export default async function HomePage() {
                     alt=""
                     fill
                     sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 280px"
-                    className={`object-cover ${card.imagePosition}`}
+                    className={`object-cover ${positionOf(card)}`}
                   />
                 </div>
                 <h3 className="mt-5 text-xl text-[#c9510c]">

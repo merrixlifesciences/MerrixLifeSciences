@@ -23,7 +23,7 @@ function Required() {
  * details filled in. The CV has to be attached there.
  */
 function ApplicationForm({ role }: { role: string }) {
-  const COMPANY = useContent().company;
+  const { company: COMPANY, jobForm: words } = useContent();
   const [mailUrl, setMailUrl] = useState("");
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -56,7 +56,7 @@ function ApplicationForm({ role }: { role: string }) {
     <form onSubmit={handleSubmit} className="mt-5 space-y-4">
       <div>
         <label htmlFor="apply-name" className={LABEL}>
-          Full Name
+          {words.nameLabel}
           <Required />
         </label>
         <input
@@ -71,7 +71,7 @@ function ApplicationForm({ role }: { role: string }) {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="apply-email" className={LABEL}>
-            Email
+            {words.emailLabel}
             <Required />
           </label>
           <input
@@ -86,7 +86,7 @@ function ApplicationForm({ role }: { role: string }) {
         </div>
         <div>
           <label htmlFor="apply-phone" className={LABEL}>
-            Phone
+            {words.phoneLabel}
             <Required />
           </label>
           <input
@@ -102,7 +102,7 @@ function ApplicationForm({ role }: { role: string }) {
       </div>
       <div>
         <label htmlFor="apply-city" className={LABEL}>
-          City
+          {words.cityLabel}
         </label>
         <input
           id="apply-city"
@@ -114,7 +114,7 @@ function ApplicationForm({ role }: { role: string }) {
       </div>
       <div>
         <label htmlFor="apply-summary" className={LABEL}>
-          Experience and qualifications
+          {words.experienceLabel}
           <Required />
         </label>
         <textarea
@@ -128,8 +128,7 @@ function ApplicationForm({ role }: { role: string }) {
       </div>
 
       <p className="rounded bg-[#fff5ee] px-3 py-2.5 text-sm leading-relaxed">
-        <strong>Attach your CV in the email that opens</strong>, then press
-        send. It cannot be attached here. See our{" "}
+        <strong>{words.cvBold}</strong>, {words.cvText} See our{" "}
         <Link href="/privacy-policy" className="text-[#b04508] underline">
           Privacy Policy
         </Link>
@@ -137,7 +136,7 @@ function ApplicationForm({ role }: { role: string }) {
       </p>
 
       <button type="submit" className={`w-full font-semibold ${BUTTON}`}>
-        Continue to Email
+        {words.submitButton}
       </button>
 
       <p role="status" className="text-sm leading-relaxed">
@@ -158,19 +157,19 @@ function ApplicationForm({ role }: { role: string }) {
 
 /** Current openings, with the application form in a dialog. */
 export function CareersClient() {
-  const { company: COMPANY, careers } = useContent();
+  const { company: COMPANY, careers, jobForm: words } = useContent();
   const CAREERS_LIST = careers.jobs;
   const [applyingFor, setApplyingFor] = useState<string | null>(null);
 
   return (
     <>
       <h3 className="mt-10 text-xl font-bold text-[#0f2942]">
-        Current Openings
+        {words.openingsTitle}
       </h3>
 
       {CAREERS_LIST.length === 0 ? (
         <p className="mt-3 text-base">
-          There are no openings right now. You can still send us your CV.
+          {words.noOpenings}
         </p>
       ) : (
         <ul className="mt-4 space-y-4">
@@ -198,7 +197,7 @@ export function CareersClient() {
                 onClick={() => setApplyingFor(role.title)}
                 className={`shrink-0 ${BUTTON}`}
               >
-                Apply Now
+                {words.applyButton}
               </button>
             </li>
           ))}
@@ -206,13 +205,13 @@ export function CareersClient() {
       )}
 
       <p className="mt-6 text-base">
-        No matching role?{" "}
+        {words.noMatch}{" "}
         <button
           type="button"
           onClick={() => setApplyingFor(GENERAL)}
           className="cursor-pointer text-[#b04508] underline underline-offset-2"
         >
-          Send a general application
+          {words.generalLink}
         </button>
       </p>
 
@@ -224,7 +223,9 @@ export function CareersClient() {
         >
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm text-[#486581]">Apply at {COMPANY.name}</p>
+              <p className="text-sm text-[#486581]">
+                {words.applyAt} {COMPANY.name}
+              </p>
               <h2 id="apply-title" className="mt-1 text-xl font-bold text-[#c9510c]">
                 {applyingFor}
               </h2>

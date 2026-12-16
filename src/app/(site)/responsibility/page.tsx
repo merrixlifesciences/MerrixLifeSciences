@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getContent } from "@/lib/content/load";
@@ -9,12 +8,11 @@ import {
   ShieldCheckIcon,
   UsersIcon,
 } from "@/components/Icons";
+import { pageMeta } from "@/lib/content/seo";
 
-export const metadata: Metadata = {
-  title: "Responsibility",
-  description:
-    "Merrix Life Sciences' commitments on patient safety, people, the environment and fair business.",
-};
+export function generateMetadata() {
+  return pageMeta("responsibility");
+}
 
 function LeafIcon({ className }: { className?: string }) {
   return (

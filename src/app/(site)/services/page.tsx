@@ -1,14 +1,12 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getContent } from "@/lib/content/load";
 import { PhotoHero } from "@/components/PhotoHero";
+import { pageMeta } from "@/lib/content/seo";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description:
-    "Merrix Life Sciences services: product development, regulatory support, distribution and market access, and technical consulting.",
-};
+export function generateMetadata() {
+  return pageMeta("services");
+}
 
 export default async function ServicesPage() {
   const [COMPANY, hero, intro, { items: SERVICES }, foot] = await Promise.all([

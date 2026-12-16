@@ -1,17 +1,15 @@
 import React, { Suspense } from "react";
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ProductsClient } from "@/components/ProductsClient";
 import { CentredHeading } from "@/components/CentredHeading";
 import { getCatalog } from "@/lib/catalog";
 import { getContent } from "@/lib/content/load";
+import { pageMeta } from "@/lib/content/seo";
 
-export const metadata: Metadata = {
-  title: "Products",
-  description:
-    "Merrix Life Sciences products: pharmaceuticals, injectables, nutraceuticals and healthcare products.",
-};
+export function generateMetadata() {
+  return pageMeta("products");
+}
 
 export default async function ProductsPage() {
   const [{ categories, products }, hero, intro, list] = await Promise.all([
@@ -24,7 +22,7 @@ export default async function ProductsPage() {
   return (
     <>
       {/* 1. Wide photo, no text on it */}
-      <div className="relative h-[200px] bg-slate-100 sm:h-[320px] lg:h-[440px]">
+      <div className="relative h-[200px] bg-slate-100 sm:h-[320px] lg:h-[clamp(440px,28vw,560px)]">
         <Image
           src={hero.image}
           alt=""

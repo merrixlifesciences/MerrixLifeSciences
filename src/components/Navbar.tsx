@@ -16,11 +16,7 @@ export function Navbar({ catalogEntries }: { catalogEntries: SearchEntry[] }) {
   const NAV_LINKS = navigation.links;
   // Dropdown entries, keyed by the nav link they hang from.
   const SUBMENUS: Record<string, { label: string; href: string }[]> = {
-    "/about": [
-      { label: "About Us", href: "/about" },
-      { label: "Quality", href: "/quality" },
-      { label: "Responsibility", href: "/responsibility" },
-    ],
+    "/about": navigation.about,
     "/products": navigation.business,
     "/services": coreServices.items.map((s) => ({ label: s.title, href: s.href })),
   };
@@ -59,10 +55,10 @@ export function Navbar({ catalogEntries }: { catalogEntries: SearchEntry[] }) {
           </span>
         </Link>
 
-        <div className="flex items-center gap-7">
+        <div className="flex items-center gap-7 lg:gap-5 xl:gap-7">
           <nav
             aria-label="Primary Navigation"
-            className="hidden h-16 items-stretch gap-7 lg:flex"
+            className="hidden h-16 items-stretch gap-5 lg:flex xl:gap-7"
           >
             {desktopLinks.map((item) => {
               const submenu = SUBMENUS[item.href];
@@ -121,6 +117,15 @@ export function Navbar({ catalogEntries }: { catalogEntries: SearchEntry[] }) {
               if (open) setMobileOpen(false);
             }}
           />
+
+          {navigation.ctaLabel && (
+            <Link
+              href={navigation.ctaHref || "/contact"}
+              className="hidden items-center gap-2 whitespace-nowrap rounded-lg bg-[#0b2341] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#c9510c] lg:inline-flex xl:px-6"
+            >
+              {navigation.ctaLabel}
+            </Link>
+          )}
 
           <button
             type="button"

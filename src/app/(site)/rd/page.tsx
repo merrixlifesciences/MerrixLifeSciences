@@ -1,13 +1,11 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { getContent } from "@/lib/content/load";
 import { PhotoHero } from "@/components/PhotoHero";
+import { pageMeta } from "@/lib/content/seo";
 
-export const metadata: Metadata = {
-  title: "Innovation",
-  description:
-    "Formulation research and development at Merrix Life Sciences: our research philosophy, technology and regulatory readiness.",
-};
+export function generateMetadata() {
+  return pageMeta("rd");
+}
 
 export default async function RdPage() {
   const [hero, { items: CARDS }] = await Promise.all([getContent("rdHero"), getContent("rdCards")]);

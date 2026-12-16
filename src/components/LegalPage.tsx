@@ -26,8 +26,8 @@ export function LegalPage({
       <p className="mt-3 text-sm text-[#627d98]">Last updated: {updated}</p>
       <p className="mt-6 text-lg leading-relaxed text-[#111]">{intro}</p>
 
-      {sections.map((section) => (
-        <section key={section.heading} className="mt-10">
+      {sections.map((section, i) => (
+        <section key={i} className="mt-10">
           <h2 className="text-xl font-bold text-[#0f2942]">{section.heading}</h2>
           {section.paragraphs?.map((paragraph, index) => (
             <p key={index} className="mt-3 text-base leading-relaxed text-[#222]">

@@ -186,6 +186,16 @@ export interface InsightItem {
   image: string;
   date: string;
   fullText: string;
+  /** Short key points shown in a box above the text. */
+  points?: string[];
+  quote?: string;
+  quoteBy?: string;
+  /** More photos under the text. */
+  gallery?: { image: string; caption: string }[];
+  /** Extra rows for the "At a glance" card. */
+  facts?: { label: string; value: string }[];
+  buttonLabel?: string;
+  buttonHref?: string;
 }
 
 // TODO: placeholder news. Replace with real announcements (or remove) before launch.
@@ -259,6 +269,8 @@ export interface ProductRecord {
   description: string;
   /** Main photo. Products added in the admin panel have their own. */
   image?: string;
+  /** All its photos, the main one first. */
+  images?: string[];
   /** Pack sizes or variants, shown on the product page. */
   sizes?: string[];
   /** Short key points, shown on the product page. */

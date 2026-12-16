@@ -21,3 +21,17 @@ export function productMenu(categories: { id: string; label: string }[], saved: 
   const extra = saved.filter((link) => categoryOf(link.href) === null);
   return [...fromCategories, ...extra];
 }
+
+/** Puts the company details where a text says {name}, {email}, {phone} or {address}. */
+export function fillCompany(
+  text: string,
+  company: { name: string; email: string; phone: string; addressLine: string }
+) {
+  const values: Record<string, string> = {
+    name: company.name,
+    email: company.email,
+    phone: company.phone,
+    address: company.addressLine,
+  };
+  return text.replace(/\{(name|email|phone|address)\}/g, (_, key: string) => values[key]);
+}

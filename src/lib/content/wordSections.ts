@@ -1,0 +1,202 @@
+import { area, link, list, select, strings, text, type Field, type SectionDef } from "./schema";
+
+const KEEP = "A box left empty goes back to the standard wording.";
+const TOKENS = "You can write {name}, {email}, {phone} or {address} and the company details are filled in.";
+
+/** Plain one-line boxes, from [name, label] pairs. */
+const words = (pairs: [string, string][]): Field[] => pairs.map(([name, label]) => text(name, label));
+
+const legalFields: Field[] = [
+  text("title", "Page heading"),
+  text("updated", "Last updated", "For example: December 2026"),
+  area("intro", "Opening lines", TOKENS),
+  list(
+    "sections",
+    "Parts of the page",
+    "part",
+    "heading",
+    [
+      text("heading", "Heading"),
+      area("text", "Text", "Blank line between paragraphs. A link is written as [words](/contact)."),
+      strings("points", "Bullet points"),
+    ],
+    TOKENS
+  ),
+];
+
+export const WORD_SECTIONS: SectionDef[] = [
+  {
+    key: "footer",
+    page: "site",
+    label: "Footer",
+    help: "The link columns at the bottom of every page. Phone, email and address come from Company and contact details.",
+    view: "/",
+    fields: [
+      list("columns", "Link columns", "column", "title", [
+        text("title", "Column heading"),
+        list("links", "Links", "link", "label", [text("label", "Label"), link("href", "Opens")]),
+      ]),
+      text("contactTitle", "Contact column heading"),
+      text("privacyLabel", "Privacy Policy link name"),
+      text("disclaimerLabel", "Disclaimer link name"),
+    ],
+  },
+  {
+    key: "seo",
+    page: "site",
+    label: "Google titles and descriptions",
+    help: `What the browser tab and search results show for each page. ${TOKENS} ${KEEP}`,
+    view: "/",
+    fields: (
+      [
+        ["home", "Home"],
+        ["about", "About"],
+        ["products", "Products"],
+        ["services", "Services"],
+        ["rd", "R&D"],
+        ["quality", "Quality"],
+        ["responsibility", "Responsibility"],
+        ["careers", "Careers"],
+        ["contact", "Contact"],
+        ["privacy", "Privacy Policy"],
+        ["disclaimer", "Disclaimer"],
+      ] as const
+    ).flatMap(([name, label]) => [text(`${name}Title`, `${label}: title`), area(`${name}Description`, `${label}: description`)]),
+  },
+  {
+    key: "privacy",
+    page: "legal",
+    label: "Privacy Policy",
+    help: "The whole Privacy Policy page. Have a lawyer check any change.",
+    view: "/privacy-policy",
+    fields: legalFields,
+  },
+  {
+    key: "disclaimer",
+    page: "legal",
+    label: "Disclaimer",
+    help: "The whole Disclaimer page. Have a lawyer check any change.",
+    view: "/disclaimer",
+    fields: legalFields,
+  },
+  {
+    key: "contactSide",
+    page: "contact",
+    label: "“Click here” lines beside the office",
+    help: "Business development, careers, side effect and complaint lines.",
+    view: "/contact",
+    fields: [
+      list("blocks", "Lines", "line", "title", [
+        text("title", "Heading"),
+        text("before", "Words before the link"),
+        text("linkText", "Link words"),
+        text("after", "Words after the link"),
+        select("opens", "The link opens", ["Partnership email", "Side effect report email", "Quality complaint email", "Link below"]),
+        link("href", "Link (only used for “Link below”)"),
+      ]),
+    ],
+  },
+  {
+    key: "contactForm",
+    page: "contact",
+    label: "Contact form words",
+    help: `Headings, field names and button on the message form. ${KEEP}`,
+    view: "/contact#contact-form",
+    fields: [
+      text("heading", "Side panel heading"),
+      area("intro", "Side panel text"),
+      text("topicLabel", "Question above the topics"),
+      strings("topics", "Topics to pick from"),
+      ...words([
+        ["nameLabel", "Name: field name"],
+        ["namePlaceholder", "Name: hint inside the box"],
+        ["companyLabel", "Company: field name"],
+        ["companyPlaceholder", "Company: hint inside the box"],
+        ["countryLabel", "Country: field name"],
+        ["countryPlaceholder", "Country: hint inside the box"],
+        ["cityLabel", "City: field name"],
+        ["cityPlaceholder", "City: hint inside the box"],
+        ["emailLabel", "Email: field name"],
+        ["emailPlaceholder", "Email: hint inside the box"],
+        ["phoneLabel", "Phone: field name"],
+        ["phonePlaceholder", "Phone: hint inside the box"],
+        ["messageLabel", "Message: field name"],
+        ["messagePlaceholder", "Message: hint inside the box"],
+        ["privacyBefore", "Words before the Privacy Policy link"],
+        ["privacyAfter", "Words after the Privacy Policy link"],
+        ["button", "Send button"],
+        ["sending", "Button while sending"],
+      ]),
+      area("success", "Message after sending"),
+    ],
+  },
+  {
+    key: "jobForm",
+    page: "careers",
+    label: "Job list and application form words",
+    help: KEEP,
+    view: "/careers#openings",
+    fields: words([
+      ["openingsTitle", "Heading above the jobs"],
+      ["noOpenings", "Line when there are no jobs"],
+      ["applyButton", "Apply button"],
+      ["noMatch", "Line under the jobs"],
+      ["generalLink", "General application link"],
+      ["applyAt", "Words above the job title in the form"],
+      ["nameLabel", "Name: field name"],
+      ["emailLabel", "Email: field name"],
+      ["phoneLabel", "Phone: field name"],
+      ["cityLabel", "City: field name"],
+      ["experienceLabel", "Experience: field name"],
+      ["cvBold", "CV note: bold part"],
+      ["cvText", "CV note: rest"],
+      ["submitButton", "Submit button"],
+    ]),
+  },
+  {
+    key: "productWords",
+    page: "products",
+    label: "Product list and product page words",
+    help: `Buttons, labels and the help box. Product details themselves are under Products. ${KEEP}`,
+    view: "/products",
+    fields: [
+      ...words([
+        ["categoriesTitle", "List: categories heading"],
+        ["allProducts", "List: all products"],
+        ["searchPlaceholder", "List: search box hint"],
+        ["noMatch", "List: nothing found"],
+        ["showMore", "List: show more button"],
+        ["quoteButton", "Quote button"],
+        ["whatsappButton", "WhatsApp button"],
+        ["compositionLabel", "Composition label"],
+        ["sizesLabel", "Sizes label"],
+        ["detailsTitle", "Details heading"],
+        ["codeLabel", "Details: product code"],
+        ["categoryLabel", "Details: category"],
+        ["formLabel", "Details: dosage form"],
+        ["packLabel", "Details: pack size"],
+        ["standardLabel", "Details: standard"],
+        ["helpTitle", "Help box: heading"],
+      ]),
+      area("helpText", "Help box: text"),
+      ...words([
+        ["helpButton", "Help box: button"],
+        ["relatedTitle", "Related products heading"],
+        ["viewAll", "View all link"],
+      ]),
+    ],
+  },
+  {
+    key: "newsWords",
+    page: "news",
+    label: "News page headings",
+    help: KEEP,
+    view: "/",
+    fields: words([
+      ["highlightsTitle", "Highlights box heading"],
+      ["glanceTitle", "Side card heading"],
+      ["dateLabel", "Date row name"],
+      ["categoryLabel", "Category row name"],
+    ]),
+  },
+];

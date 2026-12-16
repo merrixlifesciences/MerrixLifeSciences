@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { Modal } from "./Modal";
 
 /** Warning about fake job offers, shown when the Careers page opens. */
-export function ScamNotice({ text }: { text: string }) {
+export function ScamNotice({ title, text }: { title: string; text: string }) {
   const [open, setOpen] = useState(true);
   if (!open) return null;
 
@@ -15,7 +15,7 @@ export function ScamNotice({ text }: { text: string }) {
       className="max-w-2xl rounded text-center"
     >
       <h2 id="scam-title" className="text-2xl font-bold text-[#c9510c]">
-        Beware of Job Scams and Fake Job Advertisements
+        {title}
       </h2>
       <p className="mt-4 text-left text-base leading-relaxed">{text}</p>
       <form method="dialog">

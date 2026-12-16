@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getContent } from "@/lib/content/load";
@@ -12,12 +11,11 @@ import {
   MapPinIcon,
   ShieldCheckIcon,
 } from "@/components/Icons";
+import { pageMeta } from "@/lib/content/seo";
 
-export const metadata: Metadata = {
-  title: "About Us",
-  description:
-    "About Merrix Life Sciences, a pharmaceutical company in Okhla Phase-1, New Delhi: our vision, values, portfolio and code of conduct.",
-};
+export function generateMetadata() {
+  return pageMeta("about");
+}
 
 // Icons stay fixed, in this order, beside the four highlight labels.
 const HIGHLIGHT_ICONS = [BoxIcon, HandshakeIcon, ShieldCheckIcon, MapPinIcon];

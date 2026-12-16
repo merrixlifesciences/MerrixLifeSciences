@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getContent } from "@/lib/content/load";
@@ -10,12 +9,11 @@ import {
   LightbulbIcon,
   UsersIcon,
 } from "@/components/Icons";
+import { pageMeta } from "@/lib/content/seo";
 
-export const metadata: Metadata = {
-  title: "Careers",
-  description:
-    "Work at Merrix Life Sciences in New Delhi: our employee promise, culture and current openings.",
-};
+export function generateMetadata() {
+  return pageMeta("careers");
+}
 
 // Icons stay fixed, in this order, beside the three pillars.
 const PILLAR_ICONS = [LightbulbIcon, ClipboardCheckIcon, UsersIcon];
@@ -35,7 +33,7 @@ export default async function CareersPage() {
   const PILLARS = pillars.items.map((p, i) => ({ ...p, Icon: PILLAR_ICONS[i % PILLAR_ICONS.length] }));
   return (
     <>
-      <ScamNotice text={work.scamWarning} />
+      <ScamNotice title={work.scamTitle} text={work.scamWarning} />
 
       {/* 1. HERO */}
       <PhotoHero

@@ -7,13 +7,6 @@ import { useContent } from "./ContentProvider";
 import { MailIcon, MapPinIcon, PhoneIcon } from "@/components/Icons";
 import { submitEnquiry } from "@/app/(site)/contact/actions";
 
-const INQUIRY_TOPICS = [
-  "General Inquiry",
-  "Product Portfolio & Supply",
-  "Regulatory & Dossier Support",
-  "Distribution Partnership",
-];
-
 const LABEL = "block text-sm font-bold text-[#0f2942]";
 const FIELD =
   "mt-1.5 w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-base text-[#111] transition-colors placeholder:text-slate-500 hover:border-slate-300 focus:border-[#c9510c] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#c9510c]/15";
@@ -31,7 +24,7 @@ function Required() {
  * with the message filled in instead.
  */
 export function ContactForm() {
-  const COMPANY = useContent().company;
+  const { company: COMPANY, contactForm: words, contactOffice } = useContent();
   const searchParams = useSearchParams();
   const product = searchParams.get("product")?.slice(0, 120);
   const service = searchParams.get("service")?.slice(0, 120);
@@ -65,7 +58,7 @@ export function ContactForm() {
 
     if (result.status === "saved") {
       form.reset();
-      setFeedback({ ok: true, text: "Thank you! Your message has been sent. Our team will get back to you soon." });
+      setFeedback({ ok: true, text: words.success });
       return;
     }
     if (result.status === "error") {
@@ -99,11 +92,10 @@ export function ContactForm() {
           aria-hidden="true"
           className="absolute -bottom-20 -right-20 h-56 w-56 rounded-full bg-[#c9510c]/30"
         />
-        <h2 className="text-2xl font-bold">Send us a message</h2>
+        <h2 className="text-2xl font-bold">{words.heading}</h2>
         <span aria-hidden="true" className="mt-3 block h-1 w-16 bg-[#c9510c]" />
         <p className="mt-5 text-base leading-relaxed text-slate-200">
-          Fill in the form and tell us what you need. Fields marked * are
-          required.
+          {words.intro}
         </p>
 
         <ul className="relative mt-8 space-y-5 text-base">
@@ -140,7 +132,7 @@ export function ContactForm() {
           </li>
         </ul>
         <p className="relative mt-8 border-t border-white/15 pt-5 text-sm text-slate-300">
-          Mon – Sat, 9:30 AM – 6:30 PM
+          {contactOffice.hours}
         </p>
       </div>
 
@@ -153,17 +145,16 @@ export function ContactForm() {
           </label>
         </div>
         <fieldset>
-          <legend className={LABEL}>What is your query about?</legend>
+          <legend className={LABEL}>{words.topicLabel}</legend>
           <div className="mt-2.5 flex flex-wrap gap-2.5">
-            {INQUIRY_TOPICS.map((topic) => (
+            {words.topics.map((topic, i) => (
               <label key={topic} className="cursor-pointer">
                 <input
                   type="radio"
                   name="topic"
                   value={topic}
-                  defaultChecked={
-                    topic === INQUIRY_TOPICS[product ? 1 : 0]
-                  }
+                  // A product enquiry starts on the second topic.
+                  defaultChecked={i === Math.min(product ? 1 : 0, words.topics.length - 1)}
                   className="peer sr-only"
                 />
                 <span className="block rounded-full border border-slate-300 px-4 py-2 text-sm text-[#333] transition-colors hover:border-[#c9510c] peer-checked:border-[#c9510c] peer-checked:bg-[#c9510c] peer-checked:text-white peer-focus-visible:ring-4 peer-focus-visible:ring-[#c9510c]/30">
@@ -177,13 +168,13 @@ export function ContactForm() {
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <label htmlFor="contact-name" className={LABEL}>
-              Name
+              {words.nameLabel}
               <Required />
             </label>
             <input
               id="contact-name"
               name="name"
-              placeholder="Your full name"
+              placeholder={words.namePlaceholder}
               required
               maxLength={100}
               autoComplete="name"
@@ -192,12 +183,12 @@ export function ContactForm() {
           </div>
           <div>
             <label htmlFor="contact-company" className={LABEL}>
-              Company Name
+              {words.companyLabel}
             </label>
             <input
               id="contact-company"
               name="company"
-              placeholder="Your company"
+              placeholder={words.companyPlaceholder}
               maxLength={150}
               autoComplete="organization"
               className={FIELD}
@@ -205,13 +196,13 @@ export function ContactForm() {
           </div>
           <div>
             <label htmlFor="contact-country" className={LABEL}>
-              Country
+              {words.countryLabel}
               <Required />
             </label>
             <input
               id="contact-country"
               name="country"
-              placeholder="Your country"
+              placeholder={words.countryPlaceholder}
               required
               maxLength={60}
               autoComplete="country-name"
@@ -220,13 +211,13 @@ export function ContactForm() {
           </div>
           <div>
             <label htmlFor="contact-city" className={LABEL}>
-              City / District
+              {words.cityLabel}
               <Required />
             </label>
             <input
               id="contact-city"
               name="city"
-              placeholder="Your city"
+              placeholder={words.cityPlaceholder}
               required
               maxLength={80}
               autoComplete="address-level2"
@@ -235,13 +226,13 @@ export function ContactForm() {
           </div>
           <div>
             <label htmlFor="contact-email" className={LABEL}>
-              Email Address
+              {words.emailLabel}
               <Required />
             </label>
             <input
               id="contact-email"
               name="email"
-              placeholder="you@example.com"
+              placeholder={words.emailPlaceholder}
               type="email"
               required
               maxLength={150}
@@ -251,12 +242,12 @@ export function ContactForm() {
           </div>
           <div>
             <label htmlFor="contact-phone" className={LABEL}>
-              Phone
+              {words.phoneLabel}
             </label>
             <input
               id="contact-phone"
               name="phone"
-              placeholder="Your phone number"
+              placeholder={words.phonePlaceholder}
               type="tel"
               maxLength={20}
               autoComplete="tel"
@@ -267,7 +258,7 @@ export function ContactForm() {
 
         <div>
           <label htmlFor="contact-message" className={LABEL}>
-            Message
+            {words.messageLabel}
             <Required />
           </label>
           {/* The key refills the box when a link brings a different product. */}
@@ -275,7 +266,7 @@ export function ContactForm() {
             key={initialMessage}
             id="contact-message"
             name="message"
-            placeholder="How can we help you?"
+            placeholder={words.messagePlaceholder}
             required
             rows={5}
             maxLength={1200}
@@ -286,18 +277,18 @@ export function ContactForm() {
 
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-[#627d98]">
-            See our{" "}
+            {words.privacyBefore}{" "}
             <Link href="/privacy-policy" className="text-[#b04508] underline">
               Privacy Policy
             </Link>{" "}
-            for how we handle your details.
+            {words.privacyAfter}
           </p>
           <button
             type="submit"
             disabled={sending}
             className="merrix-3d-btn shrink-0 cursor-pointer rounded-full bg-[#c9510c] px-8 py-3.5 text-base font-bold uppercase text-white hover:bg-[#a84308] disabled:cursor-wait disabled:opacity-70"
           >
-            {sending ? "Sending..." : "Send Message"}
+            {sending ? words.sending : words.button}
           </button>
         </div>
 

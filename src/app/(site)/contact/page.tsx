@@ -1,5 +1,4 @@
 import React, { Suspense } from "react";
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getContent } from "@/lib/content/load";
@@ -7,13 +6,10 @@ import { ContactForm } from "@/components/ContactForm";
 import { PartnerBadges } from "@/components/PartnerBadges";
 import { ContactHero } from "@/components/ContactHero";
 import { ClipboardCheckIcon, PhoneIcon } from "@/components/Icons";
+import { pageMeta } from "@/lib/content/seo";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const COMPANY = await getContent("company");
-  return {
-    title: "Contact",
-    description: `Contact ${COMPANY.name} at ${COMPANY.addressLine} or call ${COMPANY.phone}.`,
-  };
+export function generateMetadata() {
+  return pageMeta("contact");
 }
 
 const makeMailto = (email: string) => (subject: string, body = "") =>
@@ -114,17 +110,24 @@ const TEXT_LINK = "text-[#b04508] underline-offset-2 hover:underline";
 const CONTAINER = "mx-auto max-w-[1188px] px-4 sm:px-6";
 
 export default async function ContactPage() {
-  const [COMPANY, reports, office] = await Promise.all([
+  const [COMPANY, reports, office, side] = await Promise.all([
     getContent("company"),
     getContent("contactReports"),
     getContent("contactOffice"),
+    getContent("contactSide"),
   ]);
   const mailto = makeMailto(COMPANY.email);
   const REPORTS = buildReports(mailto, reports);
   const ADVERSE_EVENT_MAIL = adverseEventMail(mailto);
   const QUALITY_COMPLAINT_MAIL = qualityComplaintMail(mailto);
+  // What "click here" opens, by the choice made in the admin panel.
+  const MAILS: Record<string, string> = {
+    "Partnership email": mailto("Partnership Enquiry"),
+    "Side effect report email": ADVERSE_EVENT_MAIL,
+    "Quality complaint email": QUALITY_COMPLAINT_MAIL,
+  };
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    "DLF Prime Tower Okhla Phase 1 New Delhi 110020"
+    office.mapAddress || COMPANY.addressLine
   )}`;
 
   return (
@@ -237,46 +240,24 @@ export default async function ContactPage() {
           </div>
 
           <div className="space-y-7 text-base leading-relaxed text-[#111]">
-            <div>
-              <h2 className={BLOCK_HEADING}>Business Development</h2>
-              <p className="mt-2">
-                Please{" "}
-                <a href={mailto("Partnership Enquiry")} className={TEXT_LINK}>
-                  click here
-                </a>{" "}
-                to partner with Merrix.
-              </p>
-            </div>
-            <div>
-              <h2 className={BLOCK_HEADING}>Careers</h2>
-              <p className="mt-2">
-                Please{" "}
-                <Link href="/careers" className={TEXT_LINK}>
-                  click here
-                </Link>{" "}
-                to see current openings.
-              </p>
-            </div>
-            <div>
-              <h2 className={BLOCK_HEADING}>Adverse Event Reporting</h2>
-              <p className="mt-2">
-                Please{" "}
-                <a href={ADVERSE_EVENT_MAIL} className={TEXT_LINK}>
-                  click here
-                </a>{" "}
-                to email a report.
-              </p>
-            </div>
-            <div>
-              <h2 className={BLOCK_HEADING}>Product Quality Complaint</h2>
-              <p className="mt-2">
-                Please{" "}
-                <a href={QUALITY_COMPLAINT_MAIL} className={TEXT_LINK}>
-                  click here
-                </a>{" "}
-                to email a complaint.
-              </p>
-            </div>
+            {side.blocks.map((block, i) => (
+              <div key={i}>
+                <h2 className={BLOCK_HEADING}>{block.title}</h2>
+                <p className="mt-2">
+                  {block.before}{" "}
+                  {block.opens === "Link below" ? (
+                    <Link href={block.href || "/contact"} className={TEXT_LINK}>
+                      {block.linkText}
+                    </Link>
+                  ) : (
+                    <a href={MAILS[block.opens] ?? mailto("Enquiry")} className={TEXT_LINK}>
+                      {block.linkText}
+                    </a>
+                  )}{" "}
+                  {block.after}
+                </p>
+              </div>
+            ))}
           </div>
 
           <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-slate-100 md:col-span-2 lg:col-span-1 lg:self-start">

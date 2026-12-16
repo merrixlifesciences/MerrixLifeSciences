@@ -29,6 +29,7 @@ const NAV: { heading?: string; items: NavItem[] }[] = [
       { href: "/admin/pages/careers", label: "Careers", icon: "briefcase" },
       { href: "/admin/pages/news", label: "News", icon: "news" },
       { href: "/admin/pages/contact", label: "Contact", icon: "mail" },
+      { href: "/admin/pages/legal", label: "Privacy & Disclaimer", icon: "shield" },
     ],
   },
   {

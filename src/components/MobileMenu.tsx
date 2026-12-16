@@ -23,11 +23,7 @@ export function MobileMenu({
   const { company: COMPANY, navigation, coreServices } = useContent();
   const NAV_LINKS = navigation.links;
   const SECTIONS: Record<string, { label: string; href: string }[]> = {
-    "/about": [
-      { label: "About Us", href: "/about" },
-      { label: "Quality", href: "/quality" },
-      { label: "Responsibility", href: "/responsibility" },
-    ],
+    "/about": navigation.about,
     "/products": [{ label: "All Products", href: "/products" }, ...navigation.business],
     "/services": [
       { label: "All Services", href: "/services" },

@@ -85,6 +85,7 @@ export async function getCatalog(): Promise<Catalog> {
         compliance: p.compliance ?? "",
         description: p.description ?? "",
         image: images[0]?.url,
+        images: images.map((i) => i.url).filter(Boolean),
         sizes: asStrings(p.sizes),
         highlights: asStrings(p.highlights),
         extraDetails: asPairs(p.extra_details),

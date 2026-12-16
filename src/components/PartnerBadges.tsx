@@ -3,7 +3,7 @@ import Image from "next/image";
 import { getContent } from "@/lib/content/load";
 
 export async function PartnerBadges() {
-  const { show, items: QUALITY_PARTNERS } = await getContent("partners");
+  const { show, heading, items: QUALITY_PARTNERS } = await getContent("partners");
   // Hidden from the admin panel, or nothing to show.
   if (show === "no" || QUALITY_PARTNERS.length === 0) return null;
   // The animation scrolls by half the track, so each half must be wider than the screen.
@@ -13,10 +13,12 @@ export async function PartnerBadges() {
   return (
     <section className="bg-white py-14 border-t border-slate-100">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.18em] text-[#c9510c]">
-          <span className="h-0.5 w-6 bg-[#c9510c]" />
-          <span>Our Quality Standards</span>
-        </div>
+        {heading && (
+          <div className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.18em] text-[#c9510c]">
+            <span className="h-0.5 w-6 bg-[#c9510c]" />
+            <span>{heading}</span>
+          </div>
+        )}
 
         <div className="relative mt-7 overflow-hidden py-2">
           {/* Soft edge fade masks */}

@@ -90,18 +90,21 @@ export const SECTIONS: SectionDef[] = [
     key: "navigation",
     page: "site",
     label: "Menu links",
-    help: "Top menu and the Products drop-down. Every product category is listed in the drop-down by itself.",
+    help: "Top menu and its drop-downs. Every product category is listed in the drop-down by itself.",
     view: "/",
     fields: [
       list("links", "Main menu", "link", "label", [text("label", "Label"), link("href", "Opens")]),
+      list("about", "About Us drop-down", "link", "label", [text("label", "Label"), link("href", "Opens")]),
       list("business", "Products drop-down", "link", "label", [text("label", "Label"), link("href", "Opens")]),
+      text("ctaLabel", "Button at the right of the top menu", "Leave empty for no button."),
+      link("ctaHref", "Button opens"),
     ],
   },
   {
     key: "hero",
     page: "home",
     label: "Banner: text slides, cards and figures",
-    help: "The slides after the first one, the three cards at their bottom, and the figures under the first photo.",
+    help: "The slides after the first one, the three links under their buttons, and the figures under the first photo.",
     view: "/",
     fields: [
       list("slides", "Slides", "slide", "title", [
@@ -110,18 +113,20 @@ export const SECTIONS: SectionDef[] = [
         area("text", "Text"),
         text("button", "Button label"),
         link("href", "Button opens"),
-        image("image", "Picture on the right", "Leave empty to show the company logo. Best size: square, for example 800 x 800."),
+        text("button2", "Second button label", "Leave empty for one button."),
+        link("href2", "Second button opens"),
+        image("image", "Picture on the right", "Best ratio 6:5, for example 1200 x 1000 (up to 4 MB). Keep the face or product in the middle, slightly right: the left side is cut at a slant and the edges may be trimmed. If left empty, the vials photo is shown."),
       ]),
       list("stats", "Figures under the banner", "figure", "label", [
         text("value", "Value"),
         text("label", "Label"),
         select("icon", "Icon", ["cube", "pin"]),
       ]),
-      list("cards", "Cards at the bottom of the text slides", "card", "title", [
+      list("cards", "Three links under the buttons", "card", "title", [
         text("title", "Title"),
         text("text", "Short line"),
         link("href", "Card opens"),
-        select("icon", "Icon", ["box", "handshake", "shield", "bulb", "users", "truck", "heart", "pills", "phone", "mail", "pin"]),
+        select("icon", "Icon", ["flask", "box", "handshake", "shield", "bulb", "users", "truck", "heart", "pills", "phone", "mail", "pin"]),
       ]),
     ],
   },
@@ -172,8 +177,8 @@ export const SECTIONS: SectionDef[] = [
     key: "insights",
     page: "news",
     label: "News",
-    help: "Latest news on the home page and the news pages. Put a blank line between paragraphs in the full text.",
-    view: "/news",
+    help: "News on the home page and each news page. Anything you leave empty is simply not shown.",
+    view: "/",
     fields: [
       list("items", "News posts", "post", "title", [
         text("slug", "Web address word", "Lowercase letters, numbers and dashes, for example new-launch. Do not change it after publishing."),
@@ -182,8 +187,20 @@ export const SECTIONS: SectionDef[] = [
         area("summary", "Short summary"),
         image("image", "Photo"),
         text("date", "Date shown", "For example: November 2026"),
-        area("fullText", "Full text"),
+        area("fullText", "Full text", "Leave a blank line between paragraphs."),
+        strings("points", "Key highlights", "Short points shown in a box above the text."),
+        area("quote", "Quote", "Only words somebody really said."),
+        text("quoteBy", "Who said it", "For example: name and designation"),
+        list("gallery", "More photos", "photo", "caption", [image("image", "Photo"), text("caption", "Line under the photo")]),
+        list("facts", "At a glance rows", "row", "label", [text("label", "Label"), text("value", "Value")]),
+        text("buttonLabel", "Button under the text", "Leave empty for no button."),
+        link("buttonHref", "Button opens"),
       ]),
+      text("moreTitle", "Heading above the other news"),
+      text("contactTitle", "Side box heading"),
+      area("contactText", "Side box text"),
+      text("contactButton", "Side box button"),
+      link("contactHref", "Side box button opens"),
     ],
   },
   {
@@ -211,6 +228,7 @@ export const SECTIONS: SectionDef[] = [
     view: "/quality",
     fields: [
       select("show", "Show this section on the website", ["yes", "no"]),
+      text("heading", "Heading above the logos", "Leave empty for no heading."),
       list("items", "Badges", "badge", "name", [
         text("name", "Name"),
         text("short", "Short name"),
@@ -240,9 +258,10 @@ export const PAGES: PageDef[] = [
   { slug: "quality", label: "Quality", view: "/quality", text: "Quality systems and badges." },
   { slug: "responsibility", label: "Responsibility", view: "/responsibility", text: "Patients, people and planet." },
   { slug: "careers", label: "Careers", view: "/careers", text: "Job openings and hiring text." },
-  { slug: "news", label: "News", view: "/news", text: "Press releases." },
+  { slug: "news", label: "News", view: "/", text: "Press releases." },
   { slug: "contact", label: "Contact", view: "/contact", text: "Contact page text and reporting boxes." },
-  { slug: "site", label: "Site settings", view: "/", text: "Company details and menu shown on every page." },
+  { slug: "site", label: "Site settings", view: "/", text: "Company details, menu, footer and Google titles." },
+  { slug: "legal", label: "Privacy & Disclaimer", view: "/privacy-policy", text: "The two legal pages." },
 ];
 
 export const getPage = (slug: string) => PAGES.find((p) => p.slug === slug);
