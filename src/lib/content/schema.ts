@@ -90,7 +90,7 @@ export const SECTIONS: SectionDef[] = [
     key: "navigation",
     page: "site",
     label: "Menu links",
-    help: "Top menu and the Products drop-down.",
+    help: "Top menu and the Products drop-down. Every product category is listed in the drop-down by itself.",
     view: "/",
     fields: [
       list("links", "Main menu", "link", "label", [text("label", "Label"), link("href", "Opens")]),
@@ -206,10 +206,11 @@ export const SECTIONS: SectionDef[] = [
   {
     key: "partners",
     page: "quality",
-    label: "Quality badges",
+    label: "Quality badges (logo strip)",
     help: "The WHO / ISO / GMP badges. Use only certificates the company really holds.",
     view: "/quality",
     fields: [
+      select("show", "Show this section on the website", ["yes", "no"]),
       list("items", "Badges", "badge", "name", [
         text("name", "Name"),
         text("short", "Short name"),

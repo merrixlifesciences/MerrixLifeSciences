@@ -121,7 +121,7 @@ export function ProductsClient({
                   ["Dosage form", product.dosageForm],
                   ["Pack size", product.packSize],
                   ["Standard", product.compliance],
-                ].map(([term, value]) => (
+                ].filter(([, value]) => value).map(([term, value]) => (
                   <div key={term} className="flex gap-2">
                     <dt className="shrink-0 font-bold">{term}:</dt>
                     <dd>{value}</dd>

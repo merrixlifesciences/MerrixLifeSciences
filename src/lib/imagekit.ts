@@ -25,7 +25,7 @@ export interface MediaFile extends StoredImage {
 
 function config() {
   const privateKey = process.env.IMAGEKIT_PRIVATE_KEY;
-  const endpoint = process.env.IMAGEKIT_URL_ENDPOINT?.replace(/\/+$/, "");
+  const endpoint = (process.env.IMAGEKIT_URL_ENDPOINT || process.env.NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT)?.replace(/\/+$/, "");
   if (!privateKey || !endpoint) return null;
   return { privateKey, endpoint };
 }

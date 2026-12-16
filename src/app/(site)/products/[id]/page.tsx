@@ -106,7 +106,7 @@ async function ProductDetails({
 
       {/* 1. Photo and introduction, side by side */}
       <section className="grid grid-cols-1 bg-[#f4efec] md:grid-cols-2">
-        <div className="relative min-h-[240px] md:min-h-[420px]">
+        <div className={`relative min-h-[240px] md:min-h-[420px] ${product.image ? "bg-white" : ""}`}>
           <Image
             src={photoOf(product, categories)}
             alt=""
@@ -114,7 +114,7 @@ async function ProductDetails({
             loading="eager"
             fetchPriority="high"
             sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover"
+            className={product.image ? "object-contain" : "object-cover"}
           />
         </div>
         <div className="flex flex-col items-start justify-center px-5 py-10 sm:px-[4.7vw]">
@@ -213,7 +213,7 @@ async function ProductDetails({
                   alt=""
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
-                  className="scale-[1.06] object-cover"
+                  className={item.image ? "object-contain" : "scale-[1.06] object-cover"}
                 />
               </div>
               <p className="mt-4 text-sm text-[#486581]">{item.categoryLabel}</p>

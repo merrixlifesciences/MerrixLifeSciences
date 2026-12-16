@@ -20,6 +20,57 @@ import {
 } from "./Icons";
 import { RayBadge } from "./RayBadge";
 
+/** The coloured sweep along the bottom of a text slide. */
+function Swoosh({ id }: { id: number }) {
+  // Each slide needs its own gradient ids.
+  const main = `swoosh-main-${id}`;
+  const light = `swoosh-light-${id}`;
+
+  return (
+    <svg
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] w-full lg:h-full"
+      viewBox="0 0 1900 680"
+      preserveAspectRatio="none"
+    >
+      <defs>
+        <linearGradient id={main} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#8f2d14" />
+          <stop offset="0.5" stopColor="#c9510c" />
+          <stop offset="1" stopColor="#ff9d5c" />
+        </linearGradient>
+        <linearGradient id={light} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#c83a2e" />
+          <stop offset="0.55" stopColor="#f07a2a" />
+          <stop offset="1" stopColor="#ffd9b8" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M0 515C260 565 540 580 850 550C1280 505 1620 370 1900 175V680H0Z"
+        fill={`url(#${main})`}
+      />
+      <path
+        d="M0 590C380 650 860 655 1230 560C1540 480 1740 390 1900 300V680H0Z"
+        fill={`url(#${light})`}
+        opacity="0.55"
+      />
+      <path
+        d="M620 680C1120 660 1540 560 1900 430V680Z"
+        fill={`url(#${light})`}
+        opacity="0.8"
+      />
+      <path
+        d="M0 532C270 582 560 597 870 565C1290 520 1630 390 1900 205"
+        fill="none"
+        stroke="#fff"
+        strokeOpacity="0.5"
+        strokeWidth="3"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
+  );
+}
+
 /** Same width and side gaps as the page sections below the slider. */
 const BOX = "mx-auto w-full max-w-[1188px] px-4 sm:px-6";
 
@@ -89,16 +140,12 @@ const CARD_ICONS: Record<string, typeof BoxIcon> = {
   pin: MapPinIcon,
 };
 
-/** Three white cards sitting on a navy band along the bottom of a text slide. */
+/** Three white cards sitting on the sweep along the bottom of a text slide. */
 function CardDock() {
   const cards = useContent().hero.cards.slice(0, 3);
 
   return (
     <div className="relative">
-      <span
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-[64%] rounded-t-[32px] border-t-4 border-[#e8690f] bg-gradient-to-b from-[#16395c] to-[#0b2036] lg:rounded-t-[64px]"
-      />
       <ul className={`${BOX} relative grid grid-cols-3 gap-2 pb-11 md:gap-5`}>
         {cards.map((card) => {
           const Icon = CARD_ICONS[card.icon] ?? BoxIcon;
@@ -108,7 +155,7 @@ function CardDock() {
                 href={card.href}
                 className="group flex h-full flex-col items-center gap-2 rounded-2xl bg-white p-3 text-center shadow-[0_20px_40px_-18px_rgba(11,32,54,0.55)] ring-1 ring-slate-100 transition hover:-translate-y-1 hover:ring-[#e8690f]/60 md:flex-row md:gap-4 md:p-5 md:text-left"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#ff9d4d] to-[#c9510c] text-white md:h-14 md:w-14">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#16395c] to-[#0b2036] text-[#ffb27a] md:h-14 md:w-14">
                   <Icon className="h-6 w-6 md:h-7 md:w-7" />
                 </span>
                 <span className="min-w-0">
@@ -127,10 +174,12 @@ function CardDock() {
 }
 
 /** Large headline with the logo on the right and the cards below. */
-function TextSlide({ slide }: { slide: ContentMap["hero"]["slides"][number] }) {
+function TextSlide({ slide, id }: { slide: ContentMap["hero"]["slides"][number]; id: number }) {
   const COMPANY = useContent().company;
   return (
     <div className="relative flex h-full flex-col bg-white">
+      <Swoosh id={id} />
+
       <div className={`${BOX} relative flex flex-1 flex-col`}>
         <div className="relative pb-8 pt-8 lg:pt-12">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#b04508] lg:text-lg">
@@ -204,8 +253,8 @@ export function HeroSlider() {
 
   const slides = [
     <CrowdSlide key="crowd" />,
-    ...HERO_SLIDES.map((slide) => (
-      <TextSlide key={slide.title} slide={slide} />
+    ...HERO_SLIDES.map((slide, index) => (
+      <TextSlide key={slide.title} slide={slide} id={index} />
     )),
   ];
 

@@ -42,7 +42,7 @@ export const DEFAULTS = {
   therapies: { items: THERAPIES },
   findOutMore: { items: FIND_OUT_MORE },
   insights: { items: LATEST_INSIGHTS },
-  partners: { items: QUALITY_PARTNERS },
+  partners: { show: "yes", items: QUALITY_PARTNERS },
   careers: { jobs: CAREERS_LIST },
 };
 

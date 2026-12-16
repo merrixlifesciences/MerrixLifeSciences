@@ -26,7 +26,7 @@ export const PAGE_DEFAULTS = {
   },
   homeStory: {
     title: "The Merrix Story",
-    text: "Discover the inspiring growth story of Merrix – from humble beginnings in 2026, with just 2 employees and 5 gastroenterology products, to becoming an Indian pharmaceutical company, selling our products across India.",
+    text: "Learn about Merrix’s inspiring growth story—from our humble beginnings in 2006, when we had just 2 employees and 5 gastroenterology products, to our evolution into an Indian pharmaceutical company with a nationwide presence.",
     button: "About Merrix",
     href: "/about",
     image: "/images/story.jpg",

@@ -3,7 +3,9 @@ import Image from "next/image";
 import { getContent } from "@/lib/content/load";
 
 export async function PartnerBadges() {
-  const { items: QUALITY_PARTNERS } = await getContent("partners");
+  const { show, items: QUALITY_PARTNERS } = await getContent("partners");
+  // Hidden from the admin panel, or nothing to show.
+  if (show === "no" || QUALITY_PARTNERS.length === 0) return null;
   // The animation scrolls by half the track, so each half must be wider than the screen.
   const half = [...QUALITY_PARTNERS, ...QUALITY_PARTNERS];
   const marqueeItems = [...half, ...half];
