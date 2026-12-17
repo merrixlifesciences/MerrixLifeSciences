@@ -44,7 +44,7 @@ export const DEFAULTS = {
       button: "Know More",
       button2: "Our Products",
       href2: "/products",
-      image: ["/images/hero-slide-vials.jpg", "/images/hero-slide-research.jpg", "/images/hero-slide-quality.jpg"][i] ?? "",
+      image: ["/images/hero-slide-family.jpg", "/images/hero-slide-doctor.jpg", "/images/hero-slide-pharmacy.jpg"][i] ?? "",
     })),
     stats: GLOBAL_STATS,
     cards: [

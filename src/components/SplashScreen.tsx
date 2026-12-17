@@ -7,10 +7,10 @@ const STYLES = `
 @keyframes merrix-splash-out { to { opacity: 0; visibility: hidden; } }
 @keyframes merrix-splash-spin { to { transform: rotate(360deg); } }
 @keyframes merrix-splash-bar { from { transform: translateX(-100%); } }
-.merrix-splash { animation: merrix-splash-out 0.4s ease 1.3s forwards; }
+.merrix-splash { animation: merrix-splash-out 0.6s ease 2.2s forwards; }
 @media (prefers-reduced-motion: no-preference) {
-  .merrix-splash-ring { animation: merrix-splash-spin 0.9s linear infinite; }
-  .merrix-splash-bar { animation: merrix-splash-bar 1.3s ease-in-out both; }
+  .merrix-splash-ring { animation: merrix-splash-spin 1.4s linear infinite; }
+  .merrix-splash-bar { animation: merrix-splash-bar 2.2s ease-in-out both; }
 }
 `;
 

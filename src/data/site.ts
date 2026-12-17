@@ -89,16 +89,16 @@ export const HERO_SLIDES = [
     href: "/about",
   },
   {
-    eyebrow: "Research & Development",
-    title: "Science First.",
-    text: "Formulation research for stable, dependable medicines.",
-    href: "/rd",
+    eyebrow: "Patient Care",
+    title: "Care Comes First.",
+    text: "Medicines made for everyday healthcare needs.",
+    href: "/services",
   },
   {
-    eyebrow: "Quality Commitment",
-    title: "Quality Always.",
-    text: "Every batch held to a documented standard.",
-    href: "/quality",
+    eyebrow: "Distribution",
+    title: "Partner With Us.",
+    text: "Distribution enquiries are welcome.",
+    href: "/contact",
   },
 ];
 

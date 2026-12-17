@@ -1,8 +1,10 @@
 import React from "react";
 import Link from "next/link";
 import { getContent } from "@/lib/content/load";
+import { MailIcon, MapPinIcon, PhoneIcon } from "@/components/Icons";
 
 const HEADING = "text-lg font-black uppercase text-[#ffab70]";
+const CONTACT_ICON = "h-4 w-4 shrink-0 text-[#ffab70]";
 
 export async function Footer() {
   const [COMPANY, footer] = await Promise.all([getContent("company"), getContent("footer")]);
@@ -28,20 +30,25 @@ export async function Footer() {
           <div className="col-span-2 sm:col-span-1">
             <h3 className={HEADING}>{footer.contactTitle}</h3>
             <ul className="mt-5 space-y-3.5 text-sm">
-              <li>
+              <li className="flex items-start gap-3">
+                <PhoneIcon className={CONTACT_ICON} />
                 <a href={COMPANY.phoneHref} className="hover:underline">
                   {COMPANY.phone}
                 </a>
               </li>
-              <li>
+              <li className="flex items-start gap-3">
+                <MailIcon className={CONTACT_ICON} />
                 <a
                   href={`mailto:${COMPANY.email}`}
-                  className="break-all hover:underline"
+                  className="min-w-0 break-all hover:underline"
                 >
                   {COMPANY.email}
                 </a>
               </li>
-              <li className="leading-relaxed">{COMPANY.addressLine}</li>
+              <li className="flex items-start gap-3 leading-relaxed">
+                <MapPinIcon className={`${CONTACT_ICON} mt-1`} />
+                <span>{COMPANY.addressLine}</span>
+              </li>
             </ul>
           </div>
         </div>

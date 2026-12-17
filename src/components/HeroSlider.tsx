@@ -223,7 +223,7 @@ function TextSlide({ slide, id }: { slide: ContentMap["hero"]["slides"][number];
               alt=""
               fill
               sizes="(max-width: 1023px) 100vw, 44vw"
-              className="object-cover object-[50%_35%] lg:object-[55%_50%]"
+              className="object-cover object-[50%_35%] lg:object-[85%_50%]"
             />
           </div>
         </div>

@@ -14,31 +14,6 @@ export function generateMetadata() {
   return pageMeta("home");
 }
 
-/** Short rays around a therapy icon. */
-function Rays() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="absolute inset-0 h-full w-full"
-      viewBox="0 0 100 100"
-      stroke="currentColor"
-      strokeWidth={1.5}
-      strokeLinecap="round"
-    >
-      {Array.from({ length: 24 }, (_, i) => (
-        <line
-          key={i}
-          x1="50"
-          y1="4"
-          x2="50"
-          y2={i % 2 ? 11 : 16}
-          transform={`rotate(${i * 15} 50 50)`}
-        />
-      ))}
-    </svg>
-  );
-}
-
 const BUTTON_SHAPE =
   "inline-flex items-center justify-center rounded px-6 py-3 text-base transition-colors";
 const BUTTON = `${BUTTON_SHAPE} bg-[#c9510c] text-white hover:bg-[#a84308]`;
@@ -174,11 +149,8 @@ export default async function HomePage() {
                     href={therapy.href}
                     className="group relative flex h-full flex-col items-center gap-6 px-3 py-10 text-center transition-all hover:-my-2.5 hover:h-[calc(100%+1.25rem)] hover:bg-[#0f2942] hover:py-[3.125rem] focus-visible:bg-[#0f2942]"
                   >
-                    <span className="relative flex h-20 w-20 items-center justify-center text-[#2f6f8f] group-hover:text-white group-focus-visible:text-white">
-                      <Rays />
-                      <span className="text-[#0f2942] group-hover:text-white group-focus-visible:text-white">
-                        <TherapyIcon name={therapy.icon} className="h-9 w-9" />
-                      </span>
+                    <span className="flex h-20 w-20 items-center justify-center rounded-full bg-[#fdf0e7] text-[#0f2942] transition-colors group-hover:bg-white/10 group-hover:text-white group-focus-visible:bg-white/10 group-focus-visible:text-white">
+                      <TherapyIcon name={therapy.icon} className="h-12 w-12" />
                     </span>
                     <span className="text-base leading-snug text-[#111] group-hover:font-semibold group-hover:text-white group-focus-visible:text-white">
                       {therapy.title}
