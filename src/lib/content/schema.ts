@@ -155,12 +155,12 @@ export const SECTIONS: SectionDef[] = [
     key: "coreServices",
     page: "services",
     label: "Services in the menu",
-    help: "Service names in the Services drop-down menu and in site search. The description is also shown under the service name on the Services page, when \"Opens\" ends with the service's address (for example /services#regulatory-support).",
+    help: "Service names in the Services drop-down menu and in site search. The description is used only for site search and is not shown on the Services page. The text and bullet points on the Services page are edited in \"Services list\".",
     view: "/services",
     fields: [
       list("items", "Services", "service", "title", [
         text("title", "Title"),
-        area("description", "Description"),
+        area("description", "Description (only for SEO and site search)"),
         link("href", "Opens"),
       ]),
     ],
