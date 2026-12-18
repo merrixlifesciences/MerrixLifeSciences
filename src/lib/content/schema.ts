@@ -9,6 +9,8 @@ export type Field =
   | { type: "text" | "textarea" | "link" | "image"; name: string; label: string; hint?: string }
   | { type: "select"; name: string; label: string; options: string[]; hint?: string }
   | { type: "strings"; name: string; label: string; hint?: string }
+  /** Not an input: a title that groups the fields below it. Nothing is saved for it. */
+  | { type: "heading"; name: string; label: string; hint?: string }
   | {
       type: "list";
       name: string;
@@ -28,6 +30,12 @@ export const area = (name: string, label: string, hint?: string): Field => ({ ty
 export const link = (name: string, label: string, hint?: string): Field => ({ type: "link", name, label, hint });
 export const image = (name: string, label: string, hint?: string): Field => ({ type: "image", name, label, hint });
 export const select = (name: string, label: string, options: string[]): Field => ({ type: "select", name, label, options });
+export const heading = (label: string, hint?: string): Field => ({
+  type: "heading",
+  name: `_${label.toLowerCase().replace(/\W+/g, "-")}`,
+  label,
+  hint,
+});
 export const strings = (name: string, label: string, hint?: string): Field => ({ type: "strings", name, label, hint });
 export const list = (
   name: string,
@@ -106,10 +114,24 @@ export const SECTIONS: SectionDef[] = [
   {
     key: "hero",
     page: "home",
-    label: "Banner: text slides, cards and figures",
-    help: "The slides after the first one, the three links under their buttons, and the figures under the first photo.",
+    label: "Banner: all slides, cards and figures",
+    help: "The whole home banner: the first slide, the slides after it, the three links under their buttons, and the figures under the first photo.",
     view: "/",
     fields: [
+      heading("First slide", "The headline, the building photo and the figures under it."),
+      text("line1", "Headline line 1"),
+      text("line2", "Headline line 2"),
+      text("line3", "Headline line 3"),
+      text("gold1", "Orange line 1"),
+      text("gold2", "Orange line 2"),
+      image("image", "Photo", "Exact ratio 5:4, best size 1500 x 1200 px."),
+      text("imageAlt", "Photo description (for screen readers)"),
+      list("stats", "Figures under the banner", "figure", "label", [
+        text("value", "Value"),
+        text("label", "Label"),
+        select("icon", "Icon", ["cube", "pin"]),
+      ]),
+      heading("Slides after the first", "Add, reorder or remove the other banner slides."),
       list("slides", "Slides", "slide", "title", [
         text("eyebrow", "Small heading"),
         text("title", "Title"),
@@ -120,11 +142,7 @@ export const SECTIONS: SectionDef[] = [
         link("href2", "Second button opens"),
         image("image", "Picture on the right", "Best ratio 6:5, for example 1200 x 1000 (up to 4 MB). Keep the face or product in the middle, slightly right: the left side is cut at a slant and the edges may be trimmed. If left empty, the vials photo is shown."),
       ]),
-      list("stats", "Figures under the banner", "figure", "label", [
-        text("value", "Value"),
-        text("label", "Label"),
-        select("icon", "Icon", ["cube", "pin"]),
-      ]),
+      heading("Links under the buttons"),
       list("cards", "Three links under the buttons", "card", "title", [
         text("title", "Title"),
         text("text", "Short line"),

@@ -11,7 +11,7 @@ import {
   QUALITY_PARTNERS,
   THERAPIES,
 } from "@/data/site";
-import { PAGE_DEFAULTS } from "./pageDefaults";
+import { HERO_FIRST, PAGE_DEFAULTS } from "./pageDefaults";
 import { WORD_DEFAULTS, WORD_KEYS } from "./wordDefaults";
 
 /**
@@ -39,6 +39,7 @@ export const DEFAULTS = {
     ctaHref: "/contact",
   },
   hero: {
+    ...HERO_FIRST,
     slides: HERO_SLIDES.map((slide, i) => ({
       ...slide,
       button: "Know More",

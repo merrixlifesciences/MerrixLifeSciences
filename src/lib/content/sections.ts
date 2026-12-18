@@ -5,7 +5,6 @@ import { WORD_SECTIONS } from "./wordSections";
 /** Sections listed here appear in this order, which follows the page from top to bottom. */
 const ORDER = [
   // Home
-  "heroFirst",
   "hero",
   "homeIntro",
   "homePurpose",

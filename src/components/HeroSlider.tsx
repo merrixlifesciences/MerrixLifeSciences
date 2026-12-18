@@ -69,26 +69,26 @@ const BOX = "mx-auto w-full max-w-[1188px] px-4 sm:px-6";
 
 /** Headline, crowd graphic and a band of figures. */
 function CrowdSlide() {
-  const { hero, heroFirst } = useContent();
+  const { hero } = useContent();
   const GLOBAL_STATS = hero.stats;
   return (
     <div
       className={`${BOX} grid h-full content-center gap-x-8 gap-y-4 pb-12 pt-6 lg:grid-cols-2 lg:gap-y-6 lg:pb-14 lg:pt-10`}
     >
       <h1 className="self-end text-[clamp(30px,3.5vw,52px)] font-extrabold uppercase leading-[1.08] tracking-tight text-black">
-        <span className="block">{heroFirst.line1}</span>
-        <span className="block">{heroFirst.line2}</span>
-        <span className="block">{heroFirst.line3}</span>
+        <span className="block">{hero.line1}</span>
+        <span className="block">{hero.line2}</span>
+        <span className="block">{hero.line3}</span>
         <span className="mt-2 block text-[0.82em] leading-[1.15] text-[#c9510c]">
-          <span className="block">{heroFirst.gold1}</span>
-          <span className="block">{heroFirst.gold2}</span>
+          <span className="block">{hero.gold1}</span>
+          <span className="block">{hero.gold2}</span>
         </span>
       </h1>
 
       <div className="relative aspect-5/4 w-full overflow-hidden rounded-2xl shadow-[0_20px_50px_-20px_rgba(15,41,66,0.5)] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
         <Image
-          src={heroFirst.image}
-          alt={heroFirst.imageAlt}
+          src={hero.image}
+          alt={hero.imageAlt}
           fill
           loading="eager"
           fetchPriority="high"

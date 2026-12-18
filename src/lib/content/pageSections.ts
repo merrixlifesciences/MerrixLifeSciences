@@ -4,22 +4,6 @@ import { area, image, link, list, strings, text, type SectionDef } from "./schem
 export const PAGE_SECTIONS: SectionDef[] = [
   /* ---------------- Home ---------------- */
   {
-    key: "heroFirst",
-    page: "home",
-    label: "Banner: first slide",
-    help: "The first slide of the home banner: headline and building photo.",
-    view: "/",
-    fields: [
-      text("line1", "Headline line 1"),
-      text("line2", "Headline line 2"),
-      text("line3", "Headline line 3"),
-      text("gold1", "Orange line 1"),
-      text("gold2", "Orange line 2"),
-      image("image", "Photo", "Best size: 5:4, for example 1500 x 1200."),
-      text("imageAlt", "Photo description (for screen readers)"),
-    ],
-  },
-  {
     key: "homeIntro",
     page: "home",
     label: "Intro paragraph",

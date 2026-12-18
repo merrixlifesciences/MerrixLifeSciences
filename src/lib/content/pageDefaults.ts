@@ -1,17 +1,19 @@
+/** The first slide of the home banner. It is edited together with the other slides (the "hero" section). */
+export const HERO_FIRST = {
+  line1: "Every dose",
+  line2: "we make carries",
+  line3: "someone’s hope.",
+  gold1: "That is why we care",
+  gold2: "about every detail.",
+  image: "/images/hero-building.jpg",
+  imageAlt: "The Merrix Life Sciences building with the company logo",
+};
+
 /**
  * The text of each website page, exactly as it was written in the code.
  * Safe to import from both server and client code.
  */
 export const PAGE_DEFAULTS = {
-  heroFirst: {
-    line1: "Every dose",
-    line2: "we make carries",
-    line3: "someone’s hope.",
-    gold1: "That is why we care",
-    gold2: "about every detail.",
-    image: "/images/hero-building.jpg",
-    imageAlt: "The Merrix Life Sciences building with the company logo",
-  },
   homeIntro: {
     text: "Merrix Life Sciences is a Delhi-based pharmaceutical company, serving the needs of patients and customers in India. We are building our portfolio across therapy areas such as women’s health, gastroenterology, nephrology, cardiology, urology, dermatology, pain and surgical care and liver care, along with nutraceuticals. Our aim is to deliver high-quality medicines that physicians and patients can trust.",
     button: "Know More",

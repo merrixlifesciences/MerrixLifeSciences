@@ -214,6 +214,15 @@ function FieldInput({ field, value, onChange }: { field: Field; value: unknown; 
   const id = `f-${field.name}-${field.label.replace(/\W/g, "")}`;
   const str = typeof value === "string" ? value : "";
 
+  if (field.type === "heading") {
+    return (
+      <div className="border-t border-slate-200 pt-5 first:border-t-0 first:pt-0">
+        <h3 className="text-base font-bold text-[#0f2942]">{field.label}</h3>
+        {field.hint && <p className="mt-0.5 text-sm text-slate-500">{field.hint}</p>}
+      </div>
+    );
+  }
+
   return (
     <div>
       <label htmlFor={id} className={LABEL}>

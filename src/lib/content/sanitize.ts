@@ -31,6 +31,8 @@ export function sanitizeFields(fields: Field[], input: unknown, path = ""): Reco
     const v = src[f.name];
 
     switch (f.type) {
+      case "heading":
+        break;
       case "text":
         out[f.name] = clean(v, MAX_TEXT);
         break;
