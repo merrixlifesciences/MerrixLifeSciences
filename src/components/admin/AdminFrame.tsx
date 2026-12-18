@@ -38,7 +38,6 @@ const NAV: { heading?: string; items: NavItem[] }[] = [
     items: [
       { href: "/admin/products", label: "Products", icon: "box" },
       { href: "/admin/categories", label: "Categories", icon: "tag" },
-      { href: "/admin/media", label: "Media library", icon: "image" },
     ],
   },
   {
