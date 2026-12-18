@@ -228,7 +228,7 @@ export const PAGE_DEFAULTS = {
   },
 
   /* ---------------- Products page ---------------- */
-  productsHero: { image: "/images/products-banner.jpg" },
+  productsHero: { image: "/images/products-banner-logo.jpg" },
   productsIntro: {
     title: "Products",
     text: "Merrix Life Sciences offers a focused portfolio of pharmaceuticals, injectables, nutraceuticals and healthcare products for hospitals, clinics, pharmacies and distributors.",
