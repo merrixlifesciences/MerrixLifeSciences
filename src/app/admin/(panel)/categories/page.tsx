@@ -5,7 +5,7 @@ import type { Category } from "@/lib/admin/types";
 import { AdminIcon } from "@/components/admin/AdminIcons";
 import { ConfirmButton } from "@/components/admin/forms";
 import { SafeImage } from "@/components/admin/SafeImage";
-import { BTN_PRIMARY, BTN_SOFT, CARD, EmptyState, Notice, PageHeader, StatCard } from "@/components/admin/ui";
+import { BTN_PRIMARY, BTN_SOFT, Badge, CARD, EmptyState, Notice, PageHeader, StatCard } from "@/components/admin/ui";
 import { deleteCategory } from "./actions";
 
 type Search = Promise<Record<string, string | string[] | undefined>>;
@@ -26,13 +26,22 @@ export default async function CategoriesPage({ searchParams }: { searchParams: S
 
   const [catRes, prodRes] = await Promise.all([
     supabase.from("categories").select("*").order("sort_order").order("name"),
-    supabase.from("products").select("category_id").limit(5000),
+    supabase.from("products").select("category_id,status,extra_category_ids").limit(5000),
   ]);
   const categories = (catRes.data ?? []) as Category[];
   const counts = new Map<string, number>();
   for (const p of prodRes.data ?? []) {
     if (p.category_id) counts.set(p.category_id, (counts.get(p.category_id) ?? 0) + 1);
   }
+  // Published products per category (main or extra), as the website lists them.
+  const listed = new Map<string, number>();
+  for (const p of prodRes.data ?? []) {
+    if (p.status !== "published") continue;
+    const ids = new Set([p.category_id, ...((p.extra_category_ids as string[] | null) ?? [])]);
+    for (const id of ids) if (id) listed.set(id, (listed.get(id) ?? 0) + 1);
+  }
+  // "Hide while empty" categories are off the website until a published product is added.
+  const isHidden = (c: Category) => !!c.hide_if_empty && (listed.get(c.id) ?? 0) === 0;
   const withProducts = categories.filter((c) => (counts.get(c.id) ?? 0) > 0).length;
   const totalProducts = prodRes.data?.length ?? 0;
 
@@ -84,7 +93,16 @@ export default async function CategoriesPage({ searchParams }: { searchParams: S
                     )}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-semibold text-[#0f2942]">{c.name}</p>
+                    <p className="flex items-center gap-2">
+                      <span className="truncate font-semibold text-[#0f2942]">{c.name}</span>
+                      {isHidden(c) ? (
+                        <span title="Hidden on the website until a published product is added">
+                          <Badge tone="amber">Hidden</Badge>
+                        </span>
+                      ) : (
+                        <Badge tone="green">Visible</Badge>
+                      )}
+                    </p>
                     <p className="font-mono text-xs text-slate-500">/{c.slug}</p>
                     <p className="mt-1 text-xs text-slate-500">
                       {counts.get(c.id) ?? 0} product{(counts.get(c.id) ?? 0) === 1 ? "" : "s"} · order {c.sort_order}

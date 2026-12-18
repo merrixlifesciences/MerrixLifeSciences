@@ -156,10 +156,11 @@ export const SECTIONS: SectionDef[] = [
     fields: [
       list("items", "Therapy areas", "therapy area", "title", [
         text("title", "Name"),
+        text("tagline", "Line under the name"),
         image(
           "image",
           "Icon picture",
-          "Square picture on a white background, for example 240 x 240. If left empty, the built-in icon below is shown."
+          "Exact ratio 1:1 (square), best size 240 x 240 px, PNG or JPG. Keep a plain white background and leave a little space around the icon. If left empty, the built-in icon below is shown."
         ),
         select("icon", "Built-in icon (used when there is no picture)", THERAPY_ICON_OPTIONS),
         link("href", "Opens"),

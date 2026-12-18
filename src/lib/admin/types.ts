@@ -15,6 +15,8 @@ export interface Category {
   slug: string;
   name: string;
   description: string | null;
+  tagline?: string | null;
+  hide_if_empty?: boolean;
   image_url: string | null;
   image_file_id: string | null;
   sort_order: number;
@@ -26,6 +28,8 @@ export interface Product {
   code: string;
   name: string;
   category_id: string | null;
+  /** Other categories the product is also listed under. */
+  extra_category_ids?: string[];
   dosage_form: string | null;
   pack_size: string | null;
   compliance: string | null;

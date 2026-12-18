@@ -43,7 +43,7 @@ export function EnquiryTable({ enquiries, initialOpen }: { enquiries: Enquiry[];
             <div className="mt-3 flex items-center justify-between gap-2">
               <span className="min-w-0 truncate text-xs text-slate-500">{e.phone || e.email}</span>
               <button type="button" onClick={() => setOpenId(e.id)} className={BTN_SOFT}>
-                <AdminIcon name="search" className="h-4 w-4" />
+                <AdminIcon name="eye" className="h-4 w-4" />
                 View
               </button>
             </div>
@@ -85,7 +85,7 @@ export function EnquiryTable({ enquiries, initialOpen }: { enquiries: Enquiry[];
                   </td>
                   <td className={`${TD} text-right`}>
                     <button type="button" onClick={() => setOpenId(e.id)} className={BTN_SOFT}>
-                      <AdminIcon name="search" className="h-4 w-4" />
+                      <AdminIcon name="eye" className="h-4 w-4" />
                       View
                     </button>
                   </td>

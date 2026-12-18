@@ -6,6 +6,7 @@ import { createOrder } from "@/app/admin/(panel)/orders/actions";
 import { PAYMENT_METHODS, PAYMENT_STATUSES } from "@/lib/admin/constants";
 import { formatINR } from "@/lib/admin/format";
 import { AdminIcon } from "./AdminIcons";
+import { AdminSelect } from "./AdminSelect";
 import { SubmitButton } from "./forms";
 import { BTN_SOFT, CARD, FieldError, INPUT, LABEL, Notice } from "./ui";
 
@@ -102,9 +103,9 @@ export function OrderForm({ products }: { products: SellableProduct[] }) {
                 <li key={line.key} className="grid grid-cols-[1fr_auto] gap-3 rounded-xl border border-slate-200 bg-slate-50/60 p-3 sm:grid-cols-[1fr_110px_120px_auto] sm:items-center">
                   <label className="col-span-2 sm:col-span-1">
                     <span className="sr-only">Product</span>
-                    <select
+                    <AdminSelect
                       value={line.productId}
-                      onChange={(e) => update(line.key, { productId: e.target.value })}
+                      onChange={(id) => update(line.key, { productId: id })}
                       className={`${INPUT} mt-0`}
                     >
                       <option value="">Choose a product</option>
@@ -117,7 +118,7 @@ export function OrderForm({ products }: { products: SellableProduct[] }) {
                           </option>
                         );
                       })}
-                    </select>
+                    </AdminSelect>
                   </label>
                   <label>
                     <span className="sr-only">Quantity</span>
@@ -185,21 +186,21 @@ export function OrderForm({ products }: { products: SellableProduct[] }) {
           <h2 className="text-base font-semibold text-[#0f2942]">Payment</h2>
           <div>
             <label htmlFor="payment_status" className={LABEL}>Status</label>
-            <select id="payment_status" name="payment_status" defaultValue={v("payment_status", "unpaid")} className={INPUT}>
+            <AdminSelect id="payment_status" name="payment_status" defaultValue={v("payment_status", "unpaid")} className={INPUT}>
               {PAYMENT_STATUSES.filter((s) => s !== "refunded").map((s) => (
-                <option key={s} value={s}>{s}</option>
+                <option key={s} value={s} className="capitalize">{s}</option>
               ))}
-            </select>
+            </AdminSelect>
             <FieldError message={err.payment_status} />
           </div>
           <div>
             <label htmlFor="payment_method" className={LABEL}>Method</label>
-            <select id="payment_method" name="payment_method" defaultValue={v("payment_method")} className={INPUT}>
+            <AdminSelect id="payment_method" name="payment_method" defaultValue={v("payment_method")} className={INPUT}>
               <option value="">Not set</option>
               {PAYMENT_METHODS.map((m) => (
                 <option key={m} value={m}>{m}</option>
               ))}
-            </select>
+            </AdminSelect>
           </div>
         </section>
 

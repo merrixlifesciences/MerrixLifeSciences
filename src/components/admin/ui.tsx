@@ -111,7 +111,7 @@ export function StatCard({
     violet: "from-[#a78bfa] to-[#6d28d9]",
   }[tone];
   const body = (
-    <div className={`${CARD} relative overflow-hidden p-5 transition hover:-translate-y-0.5 hover:shadow-[0_12px_32px_-14px_rgba(15,41,66,0.28)]`}>
+    <div className={`${CARD} relative h-full overflow-hidden p-5 transition hover:-translate-y-0.5 hover:shadow-[0_12px_32px_-14px_rgba(15,41,66,0.28)]`}>
       <div
         aria-hidden="true"
         className={`absolute -right-6 -top-6 h-24 w-24 rounded-full bg-gradient-to-br ${chip} opacity-10`}
@@ -133,7 +133,7 @@ export function StatCard({
     </div>
   );
   return href ? (
-    <Link href={href} className="block focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#c9510c]/30 rounded-2xl">
+    <Link href={href} className="block h-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#c9510c]/30 rounded-2xl">
       {body}
     </Link>
   ) : (

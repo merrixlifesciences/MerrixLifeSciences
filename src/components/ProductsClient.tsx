@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import type { ProductRecord } from "@/data/site";
+import { productInCategory, type ProductRecord } from "@/data/site";
 import type { CatalogCategory } from "@/lib/catalog";
 import { SearchIcon } from "@/components/Icons";
 import { ThemeSelect } from "@/components/ThemeSelect";
@@ -35,9 +35,7 @@ export function ProductsClient({
 }) {
   const router = useRouter();
   const words = useContent().productWords;
-  // A product sits in one category, but every injection is also listed under Injectables.
-  const inCategory = (p: ProductRecord, id: string) =>
-    p.category === id || (id === "injectables" && /injection/i.test(p.dosageForm));
+  const inCategory = productInCategory;
   const FILTERS = [
     { id: "all", label: words.allProducts, count: catalog.length },
     ...categories.map(({ id, label }) => ({ id, label, count: catalog.filter((p) => inCategory(p, id)).length })),

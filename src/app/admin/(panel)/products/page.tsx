@@ -1,3 +1,4 @@
+import { AdminSelect } from "@/components/admin/AdminSelect";
 import { ListViews } from "@/components/admin/ListViews";
 import React from "react";
 import Link from "next/link";
@@ -101,22 +102,22 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
 
       <form method="get" className={`${CARD} mb-5 grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 lg:grid-cols-[1fr_180px_200px_150px_auto]`}>
         <input name="q" defaultValue={q} placeholder="Search name or code" aria-label="Search products" className={`${INPUT} mt-0`} />
-        <select name="status" defaultValue={status} aria-label="Status" className={`${INPUT} mt-0`}>
+        <AdminSelect name="status" defaultValue={status} aria-label="Status" className={`${INPUT} mt-0`}>
           <option value="">All statuses</option>
           {PRODUCT_STATUSES.map((s) => (
             <option key={s} value={s}>{s}</option>
           ))}
-        </select>
-        <select name="category" defaultValue={category} aria-label="Category" className={`${INPUT} mt-0`}>
+        </AdminSelect>
+        <AdminSelect name="category" defaultValue={category} aria-label="Category" className={`${INPUT} mt-0`}>
           <option value="">All categories</option>
           {categories.map((c) => (
             <option key={c.id} value={c.id}>{c.name}</option>
           ))}
-        </select>
-        <select name="stock" defaultValue={lowOnly ? "low" : ""} aria-label="Stock" className={`${INPUT} mt-0`}>
+        </AdminSelect>
+        <AdminSelect name="stock" defaultValue={lowOnly ? "low" : ""} aria-label="Stock" className={`${INPUT} mt-0`}>
           <option value="">Any stock</option>
           <option value="low">Low or out</option>
-        </select>
+        </AdminSelect>
         <div className="flex gap-2">
           <button type="submit" className={`${BTN_PRIMARY} flex-1`}>
             <AdminIcon name="search" className="h-4 w-4" /> Filter
@@ -164,7 +165,11 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
                       {p.stock === 0 ? "Out of stock" : `${p.stock} in stock`}
                     </Badge>
                     <Badge tone={PRODUCT_TONE[p.status]}>{p.status}</Badge>
-                    <span className="ml-auto text-sm font-semibold text-[#0f2942]">{formatINR(p.price)}</span>
+                    {p.price == null ? (
+                      <span className="ml-auto text-xs text-slate-400">No price</span>
+                    ) : (
+                      <span className="ml-auto text-sm font-semibold text-[#0f2942]">{formatINR(p.price)}</span>
+                    )}
                   </div>
                   <div className="mt-3 flex justify-end gap-2 border-t border-slate-100 pt-3">
                     <Link href={`/admin/products/${p.id}`} className={`${BTN_SOFT} px-3 py-2`} aria-label={`Edit ${p.name}`}>
@@ -208,8 +213,8 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
                   const cat = p.category as unknown as { name: string } | null;
                   return (
                     <tr key={p.id} className="transition hover:bg-slate-50/70">
-                      <td className={TD}>
-                        <Link href={`/admin/products/${p.id}`} className="flex items-center gap-3">
+                      <td className={`${TD} w-full max-w-0`}>
+                        <Link href={`/admin/products/${p.id}`} title={p.name} className="flex items-center gap-3">
                           <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-slate-100 text-slate-400">
                             {img ? (
                               <SafeImage src={img} width={48} height={48} className="h-full w-full object-cover" />
@@ -217,23 +222,23 @@ export default async function ProductsPage({ searchParams }: { searchParams: Sea
                               <AdminIcon name="image" />
                             )}
                           </span>
-                          <span className="min-w-0">
+                          <span className="min-w-0 flex-1">
                             <span className="flex items-center gap-1.5 font-semibold text-[#0f2942] hover:text-[#c9510c]">
                               <span className="truncate">{p.name}</span>
                               {p.featured && <AdminIcon name="star" className="h-3.5 w-3.5 shrink-0 text-amber-500" />}
                             </span>
-                            <span className="font-mono text-xs text-slate-500">{p.code.toUpperCase()}</span>
+                            <span className="block truncate font-mono text-xs text-slate-500">{p.code.toUpperCase()}</span>
                           </span>
                         </Link>
                       </td>
-                      <td className={TD}>{cat?.name ?? "—"}</td>
-                      <td className={`${TD} font-medium`}>{formatINR(p.price)}</td>
-                      <td className={TD}>
+                      <td className={`${TD} whitespace-nowrap`}>{cat?.name ?? "—"}</td>
+                      <td className={`${TD} whitespace-nowrap font-medium`}>{formatINR(p.price)}</td>
+                      <td className={`${TD} whitespace-nowrap`}>
                         <Badge tone={p.stock === 0 ? "red" : low ? "amber" : "green"}>
                           {p.stock === 0 ? "Out of stock" : `${p.stock} in stock`}
                         </Badge>
                       </td>
-                      <td className={TD}>
+                      <td className={`${TD} whitespace-nowrap`}>
                         <Badge tone={PRODUCT_TONE[p.status]}>{p.status}</Badge>
                       </td>
                       <td className={`${TD} text-right`}>

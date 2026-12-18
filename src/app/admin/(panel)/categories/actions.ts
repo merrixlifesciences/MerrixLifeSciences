@@ -25,6 +25,8 @@ export async function saveCategory(_prev: FormState, formData: FormData): Promis
   const baseSlug = slugify(name);
   if (name && !baseSlug) f.errors.name = "Use some letters or numbers in the name.";
   const description = f.text("description", "Description", { max: 600 });
+  const tagline = f.text("tagline", "Tagline", { max: 80 });
+  const hideIfEmpty = f.bool("hide_if_empty");
   const sort = f.number("sort_order", "Order", { min: 0, max: 9999, integer: true }) ?? 0;
   const images = parseImages(formData.get("image"), 1);
   if (images === null) f.errors.image = "The image is not valid. Remove it and upload again.";
@@ -51,6 +53,8 @@ export async function saveCategory(_prev: FormState, formData: FormData): Promis
     name,
     slug,
     description: description || null,
+    tagline: tagline || null,
+    hide_if_empty: hideIfEmpty,
     sort_order: sort,
     image_url: images[0]?.url ?? null,
     image_file_id: images[0]?.fileId ?? null,
@@ -79,6 +83,12 @@ export async function deleteCategory(formData: FormData) {
     .select("id", { count: "exact", head: true })
     .eq("category_id", id);
   if (count && count > 0) redirect("/admin/categories?notice=in-use");
+  // Also in use when products list it as an extra category (column may not exist yet: then no error is checked).
+  const { count: extraCount } = await supabase
+    .from("products")
+    .select("id", { count: "exact", head: true })
+    .contains("extra_category_ids", [id]);
+  if (extraCount && extraCount > 0) redirect("/admin/categories?notice=in-use");
 
   const { data: existing } = await supabase.from("categories").select("image_file_id").eq("id", id).maybeSingle();
   const { error } = await supabase.from("categories").delete().eq("id", id);

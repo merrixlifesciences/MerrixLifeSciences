@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState, useTransition } from "react";
 import type { Field } from "@/lib/content/schema";
 import { resetContent, saveContent } from "@/app/admin/(panel)/content/actions";
 import { AdminIcon } from "./AdminIcons";
+import { AdminSelect } from "./AdminSelect";
 import { BTN_DANGER, BTN_PRIMARY, BTN_SOFT, CARD, INPUT, LABEL, Notice } from "./ui";
 
 type Obj = Record<string, unknown>;
@@ -227,13 +228,13 @@ function FieldInput({ field, value, onChange }: { field: Field; value: unknown; 
         <textarea id={id} rows={4} className={INPUT} value={str} onChange={(e) => onChange(e.target.value)} />
       )}
       {field.type === "select" && (
-        <select id={id} className={INPUT} value={str} onChange={(e) => onChange(e.target.value)}>
+        <AdminSelect id={id} className={INPUT} value={str} onChange={onChange}>
           {field.options.map((o) => (
             <option key={o} value={o}>
               {o}
             </option>
           ))}
-        </select>
+        </AdminSelect>
       )}
       {field.type === "image" && <ImageField value={str} onChange={onChange} />}
       {field.type === "strings" && (

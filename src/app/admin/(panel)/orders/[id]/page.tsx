@@ -8,6 +8,7 @@ import { orderLabel, type Order, type OrderItem } from "@/lib/admin/types";
 import { isUuid } from "@/lib/admin/validate";
 import { AdminIcon } from "@/components/admin/AdminIcons";
 import { ConfirmButton, SubmitButton } from "@/components/admin/forms";
+import { AdminSelect } from "@/components/admin/AdminSelect";
 import { PrintButton } from "@/components/admin/PrintButton";
 import {
   BTN_SOFT,
@@ -153,13 +154,13 @@ export default async function OrderPage({
                   </SubmitButton>
                 </form>
               )}
-              <form action={updateOrderStatus} className="flex gap-2">
+              <form action={updateOrderStatus} className="flex items-start gap-2 [&>div:first-of-type]:min-w-0 [&>div:first-of-type]:flex-1">
                 <input type="hidden" name="id" value={order.id} />
-                <select name="status" defaultValue={order.status} aria-label="Order status" className={`${INPUT} mt-0 capitalize`}>
+                <AdminSelect name="status" defaultValue={order.status} aria-label="Order status" className={`${INPUT} mt-0 capitalize`}>
                   {ORDER_STATUSES.map((s) => (
-                    <option key={s} value={s}>{s}</option>
+                    <option key={s} value={s} className="capitalize">{s}</option>
                   ))}
-                </select>
+                </AdminSelect>
                 <SubmitButton pendingText="…" className={`${BTN_SOFT} shrink-0`}>Set</SubmitButton>
               </form>
               <p className="text-xs text-slate-500">Cancelling puts the stock back. Re-opening takes it again.</p>
@@ -172,20 +173,20 @@ export default async function OrderPage({
               <input type="hidden" name="id" value={order.id} />
               <div>
                 <label htmlFor="payment_status" className={LABEL}>Payment status</label>
-                <select id="payment_status" name="payment_status" defaultValue={order.payment_status} className={INPUT}>
+                <AdminSelect id="payment_status" name="payment_status" defaultValue={order.payment_status} className={INPUT}>
                   {PAYMENT_STATUSES.map((s) => (
-                    <option key={s} value={s}>{s}</option>
+                    <option key={s} value={s} className="capitalize">{s}</option>
                   ))}
-                </select>
+                </AdminSelect>
               </div>
               <div>
                 <label htmlFor="payment_method" className={LABEL}>Method</label>
-                <select id="payment_method" name="payment_method" defaultValue={order.payment_method ?? ""} className={INPUT}>
+                <AdminSelect id="payment_method" name="payment_method" defaultValue={order.payment_method ?? ""} className={INPUT}>
                   <option value="">Not set</option>
                   {PAYMENT_METHODS.map((m) => (
                     <option key={m} value={m}>{m}</option>
                   ))}
-                </select>
+                </AdminSelect>
               </div>
               <div>
                 <label htmlFor="notes" className={LABEL}>Notes</label>

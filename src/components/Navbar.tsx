@@ -90,7 +90,17 @@ export function Navbar({ catalogEntries }: { catalogEntries: SearchEntry[] }) {
                     )}
                   </Link>
                   {submenu && (
-                    <ul className="invisible absolute left-0 top-full w-60 border-t-[3px] border-[#c9510c] bg-white py-2 opacity-0 shadow-lg transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                    <ul
+                      // A long list is split into two columns, filled top to bottom, so it never runs off the screen.
+                      style={
+                        submenu.length > 8
+                          ? { gridAutoFlow: "column", gridTemplateRows: `repeat(${Math.ceil(submenu.length / 2)}, auto)` }
+                          : undefined
+                      }
+                      className={`invisible absolute left-0 top-full border-t-[3px] border-[#c9510c] bg-white py-2 opacity-0 shadow-lg transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100 ${
+                        submenu.length > 8 ? "grid w-[30rem] max-w-[calc(100vw-2rem)] grid-cols-2" : "w-60"
+                      }`}
+                    >
                       {submenu.map((sub) => (
                         <li key={sub.href}>
                           <Link

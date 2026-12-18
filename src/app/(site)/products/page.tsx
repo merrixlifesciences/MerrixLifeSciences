@@ -45,7 +45,7 @@ export default async function ProductsPage() {
       </section>
 
       {/* 3. One row per category, photo side alternating */}
-      {categories.map((category, index) => (
+      {categories.filter((c) => c.hasPhoto !== false).map((category, index) => (
         <section
           key={category.id}
           className="grid grid-cols-1 bg-[#f4efec] lg:grid-cols-2 lg:items-center"

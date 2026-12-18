@@ -5,6 +5,8 @@ import Link from "next/link";
 import { saveProduct } from "@/app/admin/(panel)/products/actions";
 import { PRODUCT_STATUSES } from "@/lib/admin/constants";
 import type { Category, Product } from "@/lib/admin/types";
+import { AdminSelect } from "./AdminSelect";
+import { CategoryPicker } from "./CategoryPicker";
 import { ImageUploader } from "./ImageUploader";
 import { SubmitButton } from "./forms";
 import { DetailRows, TextRows, readList, type DetailRow } from "./RepeatRows";
@@ -47,12 +49,12 @@ export function ProductForm({
 
             <div>
               <label htmlFor="category_id" className={LABEL}>Category *</label>
-              <select id="category_id" name="category_id" required defaultValue={v("category_id", product?.category_id)} className={INPUT}>
+              <AdminSelect id="category_id" name="category_id" defaultValue={v("category_id", product?.category_id)} className={INPUT}>
                 <option value="">Choose a category</option>
                 {categories.map((c) => (
                   <option key={c.id} value={c.id}>{c.name}</option>
                 ))}
-              </select>
+              </AdminSelect>
               <FieldError message={err.category_id} />
               {categories.length === 0 && (
                 <p className="mt-1 text-xs text-amber-700">
@@ -60,6 +62,25 @@ export function ProductForm({
                 </p>
               )}
             </div>
+
+            <fieldset className="sm:col-span-2">
+              <legend className={LABEL}>Also show in these categories</legend>
+              <p className="mb-2 text-xs text-slate-500">
+                The product is listed under its main category above and under every category chosen here.
+              </p>
+              <CategoryPicker
+                // A new key rebuilds the picker when the form hands back what was typed after a failed save.
+                key={state.values?.extra_category_ids ?? "saved"}
+                name="extra_category_ids"
+                options={categories.map((c) => ({ id: c.id, name: c.name }))}
+                initial={
+                  state.values
+                    ? (state.values.extra_category_ids ?? "").split(",").filter(Boolean)
+                    : (product?.extra_category_ids ?? [])
+                }
+              />
+              <FieldError message={err.extra_category_ids} />
+            </fieldset>
 
             <div>
               <label htmlFor="dosage_form" className={LABEL}>Dosage form</label>
@@ -148,11 +169,11 @@ export function ProductForm({
           <div className="mt-4 space-y-5">
             <div>
               <label htmlFor="status" className={LABEL}>Status</label>
-              <select id="status" name="status" defaultValue={v("status", product?.status ?? "draft")} className={INPUT}>
+              <AdminSelect id="status" name="status" defaultValue={v("status", product?.status ?? "draft")} className={INPUT}>
                 {PRODUCT_STATUSES.map((s) => (
                   <option key={s} value={s} className="capitalize">{s}</option>
                 ))}
-              </select>
+              </AdminSelect>
               <p className="mt-1 text-xs text-slate-500">Only <strong>published</strong> products show on the website.</p>
               <FieldError message={err.status} />
             </div>

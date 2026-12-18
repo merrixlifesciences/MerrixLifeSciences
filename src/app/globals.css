@@ -170,6 +170,71 @@ html:has(dialog[open]) {
   }
 }
 
+/* Admin panel loader: a gradient ring turning round the logo, a soft glow, and bouncing dots. */
+@keyframes merrix-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes merrix-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.12);
+  }
+}
+@keyframes merrix-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+@keyframes merrix-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+.merrix-loader-ring {
+  background: conic-gradient(from 0deg, rgba(201, 81, 12, 0) 0%, #ffb27a 45%, #c9510c 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  animation: merrix-spin 1.1s linear infinite;
+}
+.merrix-loader-glow {
+  background: radial-gradient(circle, rgba(201, 81, 12, 0.35), transparent 70%);
+  animation: merrix-glow 2.2s ease-in-out infinite;
+}
+.merrix-loader-dot {
+  animation: merrix-dot 1.2s ease-in-out infinite;
+}
+.merrix-loader-sweep {
+  animation: merrix-sweep 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .merrix-loader-ring {
+    animation-duration: 3s;
+  }
+  .merrix-loader-glow,
+  .merrix-loader-dot,
+  .merrix-loader-sweep {
+    animation: none;
+  }
+}
+
 /* Admin panel: thin scrollbars without the arrow buttons. */
 html:has(.admin-root),
 .admin-root * {

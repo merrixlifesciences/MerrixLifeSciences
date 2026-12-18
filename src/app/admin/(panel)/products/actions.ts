@@ -59,6 +59,14 @@ function parsePairs(raw: FormDataEntryValue | null, max: number): { label: strin
   }
 }
 
+/** Form values to show again after a failed save, with the ticked extra categories kept. */
+function productFormValues(formData: FormData): Record<string, string> {
+  return {
+    ...formValues(formData),
+    extra_category_ids: formData.getAll("extra_category_ids").filter((v) => typeof v === "string").join(","),
+  };
+}
+
 export async function saveProduct(_prev: FormState, formData: FormData): Promise<FormState> {
   const { supabase } = await requireAdmin();
   const f = new Fields(formData);
@@ -73,6 +81,15 @@ export async function saveProduct(_prev: FormState, formData: FormData): Promise
     f.errors.code = "Product code is required";
   }
   const categoryId = f.uuid("category_id", "Category");
+  // Other categories the product is also listed under: only valid ids, not the main one, no repeats.
+  const extraCategoryIds = [
+    ...new Set(
+      formData
+        .getAll("extra_category_ids")
+        .filter((v): v is string => typeof v === "string" && isUuid(v) && v !== categoryId)
+    ),
+  ];
+  if (extraCategoryIds.length > 8) f.errors.extra_category_ids = "Choose up to 8 extra categories.";
   const dosageForm = f.text("dosage_form", "Dosage form", { max: 120 });
   const packSize = f.text("pack_size", "Pack size", { max: 120 });
   const compliance = f.text("compliance", "Standards", { max: 120 });
@@ -92,13 +109,14 @@ export async function saveProduct(_prev: FormState, formData: FormData): Promise
   if (extra === null) f.errors.extra_details = "Each detail needs a name (up to 40) and a value (up to 200). Up to 12 details.";
 
   if (!f.ok || images === null || sizes === null || highlights === null || extra === null) {
-    return { error: "Please fix the highlighted fields.", fieldErrors: f.errors, values: formValues(formData) };
+    return { error: "Please fix the highlighted fields.", fieldErrors: f.errors, values: productFormValues(formData) };
   }
 
   const row = {
     code,
     name,
     category_id: categoryId,
+    extra_category_ids: extraCategoryIds,
     dosage_form: dosageForm || null,
     pack_size: packSize || null,
     compliance: compliance || null,
@@ -125,7 +143,7 @@ export async function saveProduct(_prev: FormState, formData: FormData): Promise
     : await supabase.from("products").insert(row);
 
   if (error) {
-    return { error: dbMessage(error, "Could not save the product. Try again."), values: formValues(formData) };
+    return { error: dbMessage(error, "Could not save the product. Try again."), values: productFormValues(formData) };
   }
 
   // Remove photos that were taken off this product from ImageKit.

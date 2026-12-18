@@ -138,23 +138,24 @@ export default async function HomePage() {
         <div className="mx-auto max-w-[1188px] px-4 sm:px-6">
           <h2 className={`text-center ${HEADING}`}>{heads.therapies}</h2>
           <ul className="mt-10 flex flex-wrap justify-center bg-white px-4 shadow-[0_2px_18px_rgba(0,0,0,0.3)]">
-            {THERAPIES.map((therapy, index) => (
+            {THERAPIES.map((therapy) => (
               <Fragment key={therapy.title}>
-                {/* Rule between the two desktop rows of the grid. */}
-                {index === 7 && (
-                  <li aria-hidden="true" className="mx-6 hidden w-full border-t border-slate-200 lg:block" />
-                )}
-                <li className="w-1/2 sm:w-1/4 lg:w-[14.28%]">
+                <li className="w-1/2 sm:w-1/4">
                   <Link
                     href={therapy.href}
-                    className="group relative flex h-full flex-col items-center gap-6 px-3 py-10 text-center transition-all hover:-my-2.5 hover:h-[calc(100%+1.25rem)] hover:bg-[#0f2942] hover:py-[3.125rem] focus-visible:bg-[#0f2942]"
+                    className="group relative flex h-full flex-col items-center gap-2 px-3 py-8 text-center transition-all hover:-my-2.5 hover:h-[calc(100%+1.25rem)] hover:bg-gradient-to-b hover:from-[#e06a17] hover:to-[#c9510c] hover:py-[2.625rem] focus-visible:bg-[#c9510c] hover:shadow-[0_14px_30px_-12px_rgba(201,81,12,0.65)]"
                   >
-                    {/* The pictures have a white background, so they stay on a white card when the tile turns navy. */}
-                    <span className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl bg-white">
+                    {/* The pictures have a white background, so they stay on a white card when the tile turns orange. */}
+                    <span className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-2xl bg-white">
                       <TherapyIcon name={therapy.icon} image={therapy.image} className="h-full w-full object-contain" />
                     </span>
-                    <span className="text-base leading-snug text-[#111] group-hover:font-semibold group-hover:text-white group-focus-visible:text-white">
+                    <span className="text-xl font-bold leading-tight text-[#12286b] group-hover:text-white group-focus-visible:text-white">
                       {therapy.title}
+                      {therapy.tagline && (
+                        <span className="mt-0.5 block text-base font-normal leading-tight text-[#12286b] group-hover:text-white/90 group-focus-visible:text-white/90">
+                          {therapy.tagline}
+                        </span>
+                      )}
                     </span>
                   </Link>
                 </li>

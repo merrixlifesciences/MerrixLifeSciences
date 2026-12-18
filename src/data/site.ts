@@ -103,21 +103,24 @@ export const HERO_SLIDES = [
 ];
 
 // TODO: confirm with the client before going live. Only the areas linking to a
-// product are backed by PRODUCT_CATALOG; the ones linking to /contact are not.
+// category are backed by products; the ones linking to /contact have none yet.
 export const THERAPIES = [
-  { title: "Neuropsychiatry", icon: "brain" as const, image: "", href: "/contact" },
-  { title: "Cardiovascular Diseases", icon: "heart" as const, image: "", href: "/products/mrx-nu-02" },
-  { title: "Gastroenterology", icon: "stomach" as const, image: "", href: "/products?category=gastroenterology#catalog" },
-  { title: "Pain and Surgery", icon: "bandage" as const, image: "", href: "/contact" },
-  { title: "Ophthalmology", icon: "eye" as const, image: "", href: "/contact" },
-  { title: "Respiratory", icon: "lungs" as const, image: "", href: "/contact" },
-  { title: "Gynaecology", icon: "female" as const, image: "", href: "/contact" },
-  { title: "Urology", icon: "urinary" as const, image: "", href: "/contact" },
-  { title: "Oncology", icon: "cell" as const, image: "", href: "/contact" },
-  { title: "Dermatology", icon: "skin" as const, image: "", href: "/contact" },
-  { title: "Anti-infectives", icon: "shield" as const, image: "", href: "/products/mrx-ph-01" },
-  { title: "Nephrology", icon: "kidneys" as const, image: "", href: "/contact" },
-  { title: "Consumer Health Care", icon: "pills" as const, image: "", href: "/products?category=healthcare#catalog" },
+  { title: "Neurology", tagline: "Brain & Nerve Care", icon: "brain" as const, image: "/images/category-icons/neurology.png", href: "/contact" },
+  { title: "Cardiology", tagline: "Precision & Flow", icon: "heart" as const, image: "/images/category-icons/cardiology.png", href: "/products?category=cardiology#catalog" },
+  { title: "Gastroenterology", tagline: "Relief & Science", icon: "stomach" as const, image: "/images/category-icons/gastroenterology.png", href: "/products?category=gastroenterology#catalog" },
+  { title: "Pain and Surgery", tagline: "Heal & Restore", icon: "bandage" as const, image: "/images/category-icons/pain-and-surgery.png", href: "/contact" },
+  { title: "Ophthalmology", tagline: "Vision for Life", icon: "eye" as const, image: "/images/category-icons/ophthalmology.png", href: "/contact" },
+  { title: "Respiratory", tagline: "Breathe Better", icon: "lungs" as const, image: "/images/category-icons/respiratory.png", href: "/contact" },
+  { title: "Gynecology", tagline: "Women’s Wellness", icon: "female" as const, image: "/images/category-icons/gynaecology.png", href: "/products?category=gynaecology#catalog" },
+  { title: "Urology", tagline: "Better Care", icon: "urinary" as const, image: "/images/category-icons/urology.png", href: "/contact" },
+  { title: "Oncology", tagline: "Hope & Healing", icon: "cell" as const, image: "/images/category-icons/oncology.png", href: "/contact" },
+  { title: "Dermatology", tagline: "Healthy Skin", icon: "skin" as const, image: "/images/category-icons/dermatology.png", href: "/contact" },
+  { title: "Nephrology", tagline: "Kidney Care", icon: "kidneys" as const, image: "/images/category-icons/nephrology.png", href: "/contact" },
+  { title: "Diabetology", tagline: "Management & Lifestyle", icon: "pills" as const, image: "/images/category-icons/diabetology.png", href: "/contact" },
+  { title: "Critical Care", tagline: "Urgency & Efficacy", icon: "shield" as const, image: "/images/category-icons/critical-care.png", href: "/contact" },
+  { title: "Nutraceuticals", tagline: "Wellness & Growth", icon: "pills" as const, image: "/images/category-icons/nutraceuticals.png", href: "/products?category=nutraceuticals#catalog" },
+  { title: "Vaccines", tagline: "Protection & Trust", icon: "shield" as const, image: "/images/category-icons/vaccines.png", href: "/contact" },
+  { title: "OTC & Wellness", tagline: "Consumer-friendly recall", icon: "pills" as const, image: "/images/category-icons/otc-wellness.png", href: "/contact" },
 ];
 
 export const FIND_OUT_MORE = [
@@ -263,6 +266,8 @@ export interface ProductRecord {
   /** Category address, e.g. "injectables". */
   category: string;
   categoryLabel: string;
+  /** Other category addresses this product is also listed under. */
+  alsoIn?: string[];
   dosageForm: string;
   packSize: string;
   compliance: string;
@@ -277,6 +282,18 @@ export interface ProductRecord {
   highlights?: string[];
   /** Extra rows for the Product Details table. */
   extraDetails?: { label: string; value: string }[];
+}
+
+/**
+ * Is the product listed under this category? Its main category, any extra categories
+ * set in the admin panel, and every injection also under Injectables.
+ */
+export function productInCategory(p: ProductRecord, categoryId: string): boolean {
+  return (
+    p.category === categoryId ||
+    !!p.alsoIn?.includes(categoryId) ||
+    (categoryId === "injectables" && /injection/i.test(p.dosageForm))
+  );
 }
 
 export const PRODUCT_CATEGORIES: Array<{
