@@ -9,13 +9,18 @@ export function generateMetadata() {
 }
 
 export default async function ServicesPage() {
-  const [COMPANY, hero, intro, { items: SERVICES }, foot] = await Promise.all([
+  const [COMPANY, hero, intro, { items: SERVICES }, foot, menu] = await Promise.all([
     getContent("company"),
     getContent("servicesHero"),
     getContent("servicesIntro"),
     getContent("servicesList"),
     getContent("servicesFooter"),
+    getContent("coreServices"),
   ]);
+  // The one-line description of each service is written in "Services in the menu" and matched by its
+  // link ("/services#regulatory-support" belongs to the service whose id is "regulatory-support").
+  const describe = (id: string) =>
+    menu.items.find((item) => item.href.split("#")[1] === id)?.description?.trim() ?? "";
   return (
     <>
       <PhotoHero
@@ -39,6 +44,7 @@ export default async function ServicesPage() {
                 <h2 className="text-xl font-bold text-[#c9510c]">
                   {service.title}
                 </h2>
+                {describe(service.id) && <p className="mt-2">{describe(service.id)}</p>}
                 <ul className="mt-3 list-disc space-y-1.5 pl-5">
                   {service.points.map((point) => (
                     <li key={point}>{point}</li>

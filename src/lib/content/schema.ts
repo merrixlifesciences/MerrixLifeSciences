@@ -155,7 +155,7 @@ export const SECTIONS: SectionDef[] = [
     key: "coreServices",
     page: "services",
     label: "Services in the menu",
-    help: "Service names in the Services drop-down menu and in site search. The long text on the Services page itself comes in the next update.",
+    help: "Service names in the Services drop-down menu and in site search. The description is also shown under the service name on the Services page, when \"Opens\" ends with the service's address (for example /services#regulatory-support).",
     view: "/services",
     fields: [
       list("items", "Services", "service", "title", [

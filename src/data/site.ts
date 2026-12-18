@@ -249,7 +249,7 @@ export const QUALITY_PARTNERS = [
     short: "ISO 9001:2015",
     subtitle: "Quality Management System",
     badgeType: "iso" as const,
-    image: "/images/partner-iso.jpg",
+    image: "/images/partner-iso-9001.jpg",
   },
   {
     name: "GMP CERTIFIED",

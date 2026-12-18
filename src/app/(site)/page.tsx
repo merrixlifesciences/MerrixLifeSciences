@@ -142,16 +142,16 @@ export default async function HomePage() {
                 <li className="w-1/2 sm:w-1/4">
                   <Link
                     href={therapy.href}
-                    className="group relative flex h-full flex-col items-center gap-2 px-3 py-8 text-center transition-all hover:-my-2.5 hover:h-[calc(100%+1.25rem)] hover:bg-gradient-to-b hover:from-[#e06a17] hover:to-[#c9510c] hover:py-[2.625rem] focus-visible:bg-[#c9510c] hover:shadow-[0_14px_30px_-12px_rgba(201,81,12,0.65)]"
+                    className="group relative flex h-full flex-col items-center gap-2 px-3 py-8 text-center transition-all hover:-my-2.5 hover:h-[calc(100%+1.25rem)] hover:bg-gradient-to-b hover:from-[#fff4ea] hover:to-[#ffd9bd] hover:py-[2.625rem] focus-visible:bg-[#ffe6d1] hover:shadow-[0_14px_30px_-14px_rgba(201,81,12,0.45)]"
                   >
-                    {/* The pictures have a white background, so they stay on a white card when the tile turns orange. */}
-                    <span className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-2xl bg-white">
+                    {/* The pictures have a white background, so they stay on a white card when the tile turns light orange. */}
+                    <span className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-2xl bg-white group-hover:shadow-[0_8px_20px_-10px_rgba(201,81,12,0.5)]">
                       <TherapyIcon name={therapy.icon} image={therapy.image} className="h-full w-full object-contain" />
                     </span>
-                    <span className="text-xl font-bold leading-tight text-[#12286b] group-hover:text-white group-focus-visible:text-white">
+                    <span className="text-xl font-bold leading-tight text-[#12286b]">
                       {therapy.title}
                       {therapy.tagline && (
-                        <span className="mt-0.5 block text-base font-normal leading-tight text-[#12286b] group-hover:text-white/90 group-focus-visible:text-white/90">
+                        <span className="mt-0.5 block text-base font-normal leading-tight text-[#12286b] group-hover:text-[#b04508] group-focus-visible:text-[#b04508]">
                           {therapy.tagline}
                         </span>
                       )}
