@@ -34,11 +34,8 @@ export const PAGE_DEFAULTS = {
     image: "/images/story.jpg",
     imageAlt: "A team discussing medicine packaging in an office",
   },
-  homeHeadings: {
-    press: "Press Release",
-    therapies: "Therapies We Are Present In",
-    findOut: "Find Out More",
-    readMore: "Read More",
+  homeNews: {
+    heading: "Press Release",
   },
 
   /* ---------------- About ---------------- */

@@ -12,6 +12,14 @@ export const PAGE_SECTIONS: SectionDef[] = [
     fields: [area("text", "Text"), text("button", "Button label")],
   },
   {
+    key: "homeNews",
+    page: "home",
+    label: "News (press release)",
+    help: "The heading above the latest news on the home page. The news posts themselves are under News in the left menu.",
+    view: "/",
+    fields: [text("heading", "Heading above the news")],
+  },
+  {
     key: "homePurpose",
     page: "home",
     label: "Touching Lives (photo and text)",
@@ -39,19 +47,6 @@ export const PAGE_SECTIONS: SectionDef[] = [
       link("href", "Button opens"),
       image("image", "Photo", "Best size: 16:10, for example 1600 x 1000."),
       text("imageAlt", "Photo description (for screen readers)"),
-    ],
-  },
-  {
-    key: "homeHeadings",
-    page: "home",
-    label: "Section headings",
-    help: "Headings above the news, therapy tiles and photo cards.",
-    view: "/",
-    fields: [
-      text("press", "News heading"),
-      text("therapies", "Therapy tiles heading"),
-      text("findOut", "Photo cards heading"),
-      text("readMore", "Photo card button label"),
     ],
   },
 

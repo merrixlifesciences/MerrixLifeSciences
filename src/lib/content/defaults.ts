@@ -55,8 +55,8 @@ export const DEFAULTS = {
     ],
   },
   coreServices: { items: CORE_SERVICES },
-  therapies: { items: THERAPIES },
-  findOutMore: { items: FIND_OUT_MORE },
+  therapies: { heading: "Therapies We Are Present In", items: THERAPIES },
+  findOutMore: { heading: "Find Out More", readMore: "Read More", items: FIND_OUT_MORE },
   insights: {
     items: LATEST_INSIGHTS,
     moreTitle: "More Press Releases",

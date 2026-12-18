@@ -78,13 +78,12 @@ const positionOf = (card: { image: string; imagePosition?: string }) =>
   card.imagePosition ?? FIND_OUT_MORE.find((item) => item.image === card.image)?.imagePosition ?? "object-center";
 
 export default async function HomePage() {
-  const [{ items: THERAPIES }, { items: FIND_OUT_MORE }, intro, purpose, story, heads] = await Promise.all([
+  const [{ heading: THERAPIES_HEADING, items: THERAPIES }, { heading: FIND_OUT_HEADING, readMore: READ_MORE, items: FIND_OUT_MORE }, intro, purpose, story] = await Promise.all([
     getContent("therapies"),
     getContent("findOutMore"),
     getContent("homeIntro"),
     getContent("homePurpose"),
     getContent("homeStory"),
-    getContent("homeHeadings"),
   ]);
   const company = await getContent("company");
 
@@ -136,7 +135,7 @@ export default async function HomePage() {
       {/* 5. THERAPIES */}
       <section className="bg-[#e3e3e3] py-16 lg:py-24">
         <div className="mx-auto max-w-[1188px] px-4 sm:px-6">
-          <h2 className={`text-center ${HEADING}`}>{heads.therapies}</h2>
+          <h2 className={`text-center ${HEADING}`}>{THERAPIES_HEADING}</h2>
           <ul className="mt-10 flex flex-wrap justify-center bg-white px-4 shadow-[0_2px_18px_rgba(0,0,0,0.3)]">
             {THERAPIES.map((therapy) => (
               <Fragment key={therapy.title}>
@@ -180,7 +179,7 @@ export default async function HomePage() {
       {/* 7. FIND OUT MORE */}
       <section className="bg-[#e6e8e9] py-16 lg:py-24">
         <div className="mx-auto max-w-[1188px] px-4 sm:px-6">
-          <h2 className={HEADING}>{heads.findOut}</h2>
+          <h2 className={HEADING}>{FIND_OUT_HEADING}</h2>
           <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {FIND_OUT_MORE.map((card) => (
               <article
@@ -207,7 +206,7 @@ export default async function HomePage() {
                   aria-label={`Read more about ${card.title}`}
                   className={`mt-auto self-center ${BUTTON}`}
                 >
-                  {heads.readMore}
+                  {READ_MORE}
                 </Link>
               </article>
             ))}

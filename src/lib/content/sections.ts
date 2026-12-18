@@ -7,11 +7,11 @@ const ORDER = [
   // Home
   "hero",
   "homeIntro",
+  "homeNews",
   "homePurpose",
   "therapies",
   "homeStory",
   "findOutMore",
-  "homeHeadings",
 ];
 
 const rank = (key: string, fallback: number) => {

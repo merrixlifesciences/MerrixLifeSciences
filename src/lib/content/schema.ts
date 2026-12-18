@@ -169,9 +169,10 @@ export const SECTIONS: SectionDef[] = [
     key: "therapies",
     page: "home",
     label: "Therapy areas",
-    help: "The therapy tiles with icons.",
+    help: "The heading and the therapy tiles with icons.",
     view: "/",
     fields: [
+      text("heading", "Heading above the tiles"),
       list("items", "Therapy areas", "therapy area", "title", [
         text("title", "Name"),
         text("tagline", "Line under the name"),
@@ -189,9 +190,11 @@ export const SECTIONS: SectionDef[] = [
     key: "findOutMore",
     page: "home",
     label: "Find out more (4 cards)",
-    help: "The four photo cards near the bottom of the home page.",
+    help: "The heading, the four photo cards and their button label near the bottom of the home page.",
     view: "/",
     fields: [
+      text("heading", "Heading above the cards"),
+      text("readMore", "Card button label"),
       list("items", "Cards", "card", "title", [
         text("title", "Title"),
         area("text", "Text"),
