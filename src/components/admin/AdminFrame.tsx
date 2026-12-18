@@ -30,6 +30,7 @@ const NAV: { heading?: string; items: NavItem[] }[] = [
       { href: "/admin/pages/news", label: "News", icon: "news" },
       { href: "/admin/pages/contact", label: "Contact", icon: "mail" },
       { href: "/admin/pages/legal", label: "Privacy & Disclaimer", icon: "shield" },
+      { href: "/admin/custom-pages", label: "Custom pages", icon: "layout" },
     ],
   },
   {
