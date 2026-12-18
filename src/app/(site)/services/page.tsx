@@ -46,7 +46,7 @@ export default async function ServicesPage() {
                 </ul>
                 <Link
                   href={`/contact?service=${encodeURIComponent(service.title)}`}
-                  className="mt-3 inline-block text-base text-[#b04508] underline"
+                  className="mt-5 inline-flex items-center rounded-lg bg-[#c9510c] px-5 py-2.5 text-sm font-semibold text-white no-underline shadow-[0_6px_16px_-8px_rgba(201,81,12,0.8)] transition-colors hover:bg-[#a84308] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#c9510c]/30"
                 >
                   {intro.enquirePrefix} {service.title}
                 </Link>
