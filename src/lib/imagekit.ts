@@ -117,7 +117,9 @@ export async function listImages(limit = 60): Promise<MediaFile[]> {
   if (!cfg) return [];
   try {
     const params = new URLSearchParams({
-      path: ROOT_FOLDER,
+      // ImageKit lists one folder at a time. The library uploads into "media", so list that one;
+      // listing the root folder returns nothing because every file is inside a sub-folder.
+      path: `${ROOT_FOLDER}/media`,
       type: "file",
       sort: "DESC_CREATED",
       limit: String(limit),
