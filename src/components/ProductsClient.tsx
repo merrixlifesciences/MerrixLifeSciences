@@ -35,9 +35,12 @@ export function ProductsClient({
 }) {
   const router = useRouter();
   const words = useContent().productWords;
+  // A product sits in one category, but every injection is also listed under Injectables.
+  const inCategory = (p: ProductRecord, id: string) =>
+    p.category === id || (id === "injectables" && /injection/i.test(p.dosageForm));
   const FILTERS = [
     { id: "all", label: words.allProducts, count: catalog.length },
-    ...categories.map(({ id, label }) => ({ id, label, count: catalog.filter((p) => p.category === id).length })),
+    ...categories.map(({ id, label }) => ({ id, label, count: catalog.filter((p) => inCategory(p, id)).length })),
   ];
   const requested = useSearchParams().get("category");
   const active = FILTERS.find((f) => f.id === requested)?.id ?? "all";
@@ -50,7 +53,7 @@ export function ProductsClient({
   const q = query.trim().toLowerCase();
   const matches = catalog.filter(
     (item) =>
-      (active === "all" || item.category === active) &&
+      (active === "all" || inCategory(item, active)) &&
       (!q ||
         [
           item.name,

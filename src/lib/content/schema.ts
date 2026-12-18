@@ -52,6 +52,9 @@ export const THERAPY_ICON_OPTIONS = [
   "shield",
   "kidneys",
   "pills",
+  "diabetes",
+  "critical",
+  "nutra",
 ];
 
 export interface SectionDef {
@@ -153,7 +156,12 @@ export const SECTIONS: SectionDef[] = [
     fields: [
       list("items", "Therapy areas", "therapy area", "title", [
         text("title", "Name"),
-        select("icon", "Icon", THERAPY_ICON_OPTIONS),
+        image(
+          "image",
+          "Icon picture",
+          "Square picture on a white background, for example 240 x 240. If left empty, the built-in icon below is shown."
+        ),
+        select("icon", "Built-in icon (used when there is no picture)", THERAPY_ICON_OPTIONS),
         link("href", "Opens"),
       ]),
     ],

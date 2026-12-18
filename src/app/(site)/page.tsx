@@ -149,8 +149,9 @@ export default async function HomePage() {
                     href={therapy.href}
                     className="group relative flex h-full flex-col items-center gap-6 px-3 py-10 text-center transition-all hover:-my-2.5 hover:h-[calc(100%+1.25rem)] hover:bg-[#0f2942] hover:py-[3.125rem] focus-visible:bg-[#0f2942]"
                   >
-                    <span className="flex h-20 w-20 items-center justify-center rounded-full bg-[#fdf0e7] text-[#0f2942] transition-colors group-hover:bg-white/10 group-hover:text-white group-focus-visible:bg-white/10 group-focus-visible:text-white">
-                      <TherapyIcon name={therapy.icon} className="h-12 w-12" />
+                    {/* The pictures have a white background, so they stay on a white card when the tile turns navy. */}
+                    <span className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl bg-white">
+                      <TherapyIcon name={therapy.icon} image={therapy.image} className="h-full w-full object-contain" />
                     </span>
                     <span className="text-base leading-snug text-[#111] group-hover:font-semibold group-hover:text-white group-focus-visible:text-white">
                       {therapy.title}

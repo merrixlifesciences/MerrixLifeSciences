@@ -105,19 +105,19 @@ export const HERO_SLIDES = [
 // TODO: confirm with the client before going live. Only the areas linking to a
 // product are backed by PRODUCT_CATALOG; the ones linking to /contact are not.
 export const THERAPIES = [
-  { title: "Neuropsychiatry", icon: "brain" as const, href: "/contact" },
-  { title: "Cardiovascular Diseases", icon: "heart" as const, href: "/products/mrx-nu-02" },
-  { title: "Gastroenterology", icon: "stomach" as const, href: "/products/mrx-ph-02" },
-  { title: "Pain and Surgery", icon: "bandage" as const, href: "/contact" },
-  { title: "Ophthalmology", icon: "eye" as const, href: "/contact" },
-  { title: "Respiratory", icon: "lungs" as const, href: "/contact" },
-  { title: "Gynaecology", icon: "female" as const, href: "/contact" },
-  { title: "Urology", icon: "urinary" as const, href: "/contact" },
-  { title: "Oncology", icon: "cell" as const, href: "/contact" },
-  { title: "Dermatology", icon: "skin" as const, href: "/contact" },
-  { title: "Anti-infectives", icon: "shield" as const, href: "/products/mrx-ph-01" },
-  { title: "Nephrology", icon: "kidneys" as const, href: "/contact" },
-  { title: "Consumer Health Care", icon: "pills" as const, href: "/products?category=healthcare#catalog" },
+  { title: "Neuropsychiatry", icon: "brain" as const, image: "", href: "/contact" },
+  { title: "Cardiovascular Diseases", icon: "heart" as const, image: "", href: "/products/mrx-nu-02" },
+  { title: "Gastroenterology", icon: "stomach" as const, image: "", href: "/products?category=gastroenterology#catalog" },
+  { title: "Pain and Surgery", icon: "bandage" as const, image: "", href: "/contact" },
+  { title: "Ophthalmology", icon: "eye" as const, image: "", href: "/contact" },
+  { title: "Respiratory", icon: "lungs" as const, image: "", href: "/contact" },
+  { title: "Gynaecology", icon: "female" as const, image: "", href: "/contact" },
+  { title: "Urology", icon: "urinary" as const, image: "", href: "/contact" },
+  { title: "Oncology", icon: "cell" as const, image: "", href: "/contact" },
+  { title: "Dermatology", icon: "skin" as const, image: "", href: "/contact" },
+  { title: "Anti-infectives", icon: "shield" as const, image: "", href: "/products/mrx-ph-01" },
+  { title: "Nephrology", icon: "kidneys" as const, image: "", href: "/contact" },
+  { title: "Consumer Health Care", icon: "pills" as const, image: "", href: "/products?category=healthcare#catalog" },
 ];
 
 export const FIND_OUT_MORE = [
